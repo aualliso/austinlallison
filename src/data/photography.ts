@@ -30,6 +30,11 @@
  *  w      printed width, also optional; omit for a seeded default.
  *  after  place this plate directly beneath another, by filename, for
  *         pairs that have to be read together.
+ *  verso  the BACK of the print — a scan of the real back, relative to
+ *         src/assets/photography, shown when a reader turns the plate
+ *         over. Omit it and the back is drawn from this record instead.
+ *  versoNote  a line pencilled on that drawn back. Ignored once there
+ *         is a scan, which carries its own handwriting.
  *
  * Height is never authored: it comes from the real image's aspect ratio.
  *
@@ -167,6 +172,15 @@ export type PlateInput = {
   /** Fulfillment checkout URL — a Stripe Payment Link tied to a
    *  Prodigi print product. Empty means no Order a print button. */
   printLink?: string;
+  /** The back of the print: a scan or photograph of the real back,
+   *  relative to src/assets/photography ('escarpments/escarpment1-back.jpg').
+   *  Shown when a reader turns the plate over on the desk or in the
+   *  viewing station. Omit it and the back is drawn from this record —
+   *  title and place in pencil, the exposure, the stamp. */
+  verso?: string;
+  /** One line pencilled on the drawn back ('the 200 ft. drop'). Only
+   *  used when there is no `verso` scan. */
+  versoNote?: string;
 };
 
 export type GalleryInput = {
@@ -1403,6 +1417,22 @@ async function resolveImage(file: string): Promise<ResolvedImage> {
   };
 }
 
+/* The back of a print is read, never inspected with the loupe, so one
+   size does: wide enough for the viewing station, nothing larger. */
+const VERSO_MAX = 1600;
+
+async function resolveVerso(file: string): Promise<string> {
+  const mod = LOCAL[`/src/assets/photography/${file}`];
+  if (!mod) {
+    if (import.meta.env.DEV) {
+      console.warn(`[photography] verso ${file} is not in src/assets/photography — serving it unoptimized from /public/images.`);
+    }
+    return `/images/${file}`;
+  }
+  const out = await getImage({ src: mod.default, width: Math.min(VERSO_MAX, mod.default.width), format: 'webp', quality: 80 });
+  return out.src;
+}
+
 /* ── resolved shapes ────────────────────────────────────────────── */
 
 /* Two-letter forms that have crept into `place`. Kept deliberately
@@ -1485,6 +1515,9 @@ export type ResolvedPlate = Omit<PlateInput, 'x' | 'y' | 'w'> & {
   draft: boolean;
   sellable: boolean;
   printLink: string;
+  /** the resolved scan of the back, or '' for a back drawn from the record */
+  versoSrc: string;
+  versoNote: string;
 };
 
 /** One sheet on the desk. Coordinates are FINAL board coordinates —
@@ -1595,8 +1628,9 @@ async function build(): Promise<ResolvedGallery[]> {
     const sized = await Promise.all(
       g.plates.map(async (p) => {
         const img = await resolveImage(p.file);
+        const versoSrc = p.verso ? await resolveVerso(p.verso) : '';
         const w = p.w ?? defaultWidth(p.file);
-        return { p, img, w, h: Math.round((img.height / img.width) * w) };
+        return { p, img, versoSrc, w, h: Math.round((img.height / img.width) * w) };
       }),
     );
 
@@ -1712,7 +1746,7 @@ async function build(): Promise<ResolvedGallery[]> {
     const centerX = g.centerX ?? sheets[0].centerX;
     const centerY = g.centerY ?? sheets[0].centerY;
 
-    const plates = sized.map(({ p, img, w, h }, i) => {
+    const plates = sized.map(({ p, img, versoSrc, w, h }, i) => {
       const { x, y } = positions[i];
       const draft = !p.title;
       return {
@@ -1735,6 +1769,8 @@ async function build(): Promise<ResolvedGallery[]> {
         // an unfinished plate is never for sale, whatever the gallery says
         sellable: g.sellable !== false && !draft,
         printLink: p.printLink || '',
+        versoSrc,
+        versoNote: p.versoNote || '',
       } satisfies ResolvedPlate;
     });
 
@@ -1838,4 +1874,4 @@ async function buildCovers(): Promise<SeriesCover[]> {
 export function getCovers(): Promise<SeriesCover[]> {
   if (!coverCache) coverCache = buildCovers();
   return coverCache;
-}
+}

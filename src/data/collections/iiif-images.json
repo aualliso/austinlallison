@@ -820,6 +820,269 @@
       "share": null
     }
   },
+  "allison-family/allison-carolyn-bo-evans-2-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-bo-evans-2-recto-f26e3e4236",
+    "width": 4376,
+    "height": 6230,
+    "sizes": [
+      {
+        "width": 274,
+        "height": 390
+      },
+      {
+        "width": 340,
+        "height": 484
+      },
+      {
+        "width": 680,
+        "height": 968
+      },
+      {
+        "width": 800,
+        "height": 1139
+      },
+      {
+        "width": 1200,
+        "height": 1708
+      },
+      {
+        "width": 1826,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2705
+      },
+      {
+        "width": 3512,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1826,
+      "study": 3512
+    },
+    "hash": "f26e3e4236141ba94640795724b4391066b3ab9367582c22fe1184affa7877a6",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-bo-evans-2-recto.jpg",
+        "width": 4376,
+        "height": 6230,
+        "bytes": 2334397
+      },
+      "share": {
+        "file": "allison-carolyn-bo-evans-2-recto-2600px.jpg",
+        "width": 1826,
+        "height": 2600,
+        "bytes": 430284
+      }
+    }
+  },
+  "allison-family/allison-carolyn-bo-evans-2-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-bo-evans-2-verso-593feb0ba9",
+    "width": 2181,
+    "height": 3064,
+    "sizes": [
+      {
+        "width": 273,
+        "height": 383
+      },
+      {
+        "width": 340,
+        "height": 478
+      },
+      {
+        "width": 680,
+        "height": 955
+      },
+      {
+        "width": 800,
+        "height": 1124
+      },
+      {
+        "width": 1200,
+        "height": 1686
+      },
+      {
+        "width": 1851,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2669
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1851,
+      "study": null
+    },
+    "hash": "593feb0ba97282be57a851621edc045c231464617d78ce466861be78482c7107",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-bo-evans-2-verso.jpg",
+        "width": 2181,
+        "height": 3064,
+        "bytes": 486364
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-carolyn-bo-evans-3-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-bo-evans-3-recto-c806706157",
+    "width": 8451,
+    "height": 6175,
+    "sizes": [
+      {
+        "width": 265,
+        "height": 193
+      },
+      {
+        "width": 340,
+        "height": 248
+      },
+      {
+        "width": 680,
+        "height": 497
+      },
+      {
+        "width": 800,
+        "height": 585
+      },
+      {
+        "width": 1200,
+        "height": 877
+      },
+      {
+        "width": 1900,
+        "height": 1388
+      },
+      {
+        "width": 2600,
+        "height": 1900
+      },
+      {
+        "width": 5000,
+        "height": 3653
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "c806706157b03d9aa1bedac206959c977f432772f22328b1ac693f76a3c8fd4b",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-bo-evans-3-recto.jpg",
+        "width": 8451,
+        "height": 6175,
+        "bytes": 4625574
+      },
+      "share": {
+        "file": "allison-carolyn-bo-evans-3-recto-2600px.jpg",
+        "width": 2600,
+        "height": 1900,
+        "bytes": 547795
+      }
+    }
+  },
+  "allison-family/allison-carolyn-bo-evans-3-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-bo-evans-3-verso-d63ad75d26",
+    "width": 4272,
+    "height": 3156,
+    "sizes": [
+      {
+        "width": 267,
+        "height": 198
+      },
+      {
+        "width": 340,
+        "height": 251
+      },
+      {
+        "width": 680,
+        "height": 502
+      },
+      {
+        "width": 800,
+        "height": 591
+      },
+      {
+        "width": 1200,
+        "height": 887
+      },
+      {
+        "width": 1900,
+        "height": 1404
+      },
+      {
+        "width": 2600,
+        "height": 1921
+      },
+      {
+        "width": 4272,
+        "height": 3156
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 4272
+    },
+    "hash": "d63ad75d262b1baccedfa512bd6716c50bc3bcd2ab3e53a2d38d57953957e77e",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-bo-evans-3-verso.jpg",
+        "width": 4272,
+        "height": 3156,
+        "bytes": 881654
+      },
+      "share": {
+        "file": "allison-carolyn-bo-evans-3-verso-2600px.jpg",
+        "width": 2600,
+        "height": 1921,
+        "bytes": 292968
+      }
+    }
+  },
   "allison-family/allison-carolyn-brushing-hair-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-brushing-hair-recto-35d5d138ab",
@@ -947,6 +1210,269 @@
       "share": null
     }
   },
+  "allison-family/allison-carolyn-color-portrait-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-color-portrait-recto-867b64d3d0",
+    "width": 6225,
+    "height": 8665,
+    "sizes": [
+      {
+        "width": 195,
+        "height": 271
+      },
+      {
+        "width": 340,
+        "height": 473
+      },
+      {
+        "width": 680,
+        "height": 947
+      },
+      {
+        "width": 800,
+        "height": 1114
+      },
+      {
+        "width": 1200,
+        "height": 1670
+      },
+      {
+        "width": 1868,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2645
+      },
+      {
+        "width": 3592,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1868,
+      "study": 3592
+    },
+    "hash": "867b64d3d0fdb834d3479a73056c24975fa52f59de214150ed05b6cc364c63d4",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-color-portrait-recto.jpg",
+        "width": 6225,
+        "height": 8665,
+        "bytes": 4807181
+      },
+      "share": {
+        "file": "allison-carolyn-color-portrait-recto-2600px.jpg",
+        "width": 1868,
+        "height": 2600,
+        "bytes": 456156
+      }
+    }
+  },
+  "allison-family/allison-carolyn-color-portrait-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-color-portrait-verso-005c4fd51d",
+    "width": 3132,
+    "height": 4349,
+    "sizes": [
+      {
+        "width": 196,
+        "height": 272
+      },
+      {
+        "width": 340,
+        "height": 472
+      },
+      {
+        "width": 680,
+        "height": 944
+      },
+      {
+        "width": 800,
+        "height": 1111
+      },
+      {
+        "width": 1200,
+        "height": 1666
+      },
+      {
+        "width": 1872,
+        "height": 2599
+      },
+      {
+        "width": 1900,
+        "height": 2638
+      },
+      {
+        "width": 3132,
+        "height": 4349
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1872,
+      "study": 3132
+    },
+    "hash": "005c4fd51db748cfcaa2c459988aea7404d14649043c51da8e76258d25726f55",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-color-portrait-verso.jpg",
+        "width": 3132,
+        "height": 4349,
+        "bytes": 790165
+      },
+      "share": {
+        "file": "allison-carolyn-color-portrait-verso-2600px.jpg",
+        "width": 1872,
+        "height": 2600,
+        "bytes": 258294
+      }
+    }
+  },
+  "allison-family/allison-carolyn-floral-couch-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-floral-couch-recto-f691d1a5ca",
+    "width": 4341,
+    "height": 6321,
+    "sizes": [
+      {
+        "width": 272,
+        "height": 396
+      },
+      {
+        "width": 340,
+        "height": 495
+      },
+      {
+        "width": 680,
+        "height": 990
+      },
+      {
+        "width": 800,
+        "height": 1165
+      },
+      {
+        "width": 1200,
+        "height": 1747
+      },
+      {
+        "width": 1786,
+        "height": 2601
+      },
+      {
+        "width": 1900,
+        "height": 2767
+      },
+      {
+        "width": 3434,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1786,
+      "study": 3434
+    },
+    "hash": "f691d1a5ca4b857043385b750d2d4ea7cfe6d331f74d8e00c759b44f9f24eef0",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-floral-couch-recto.jpg",
+        "width": 4341,
+        "height": 6321,
+        "bytes": 2498741
+      },
+      "share": {
+        "file": "allison-carolyn-floral-couch-recto-2600px.jpg",
+        "width": 1786,
+        "height": 2600,
+        "bytes": 516707
+      }
+    }
+  },
+  "allison-family/allison-carolyn-floral-couch-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-floral-couch-verso-23445cb943",
+    "width": 2133,
+    "height": 3110,
+    "sizes": [
+      {
+        "width": 267,
+        "height": 389
+      },
+      {
+        "width": 340,
+        "height": 496
+      },
+      {
+        "width": 680,
+        "height": 991
+      },
+      {
+        "width": 800,
+        "height": 1166
+      },
+      {
+        "width": 1200,
+        "height": 1750
+      },
+      {
+        "width": 1783,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2770
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1783,
+      "study": null
+    },
+    "hash": "23445cb943def130507e7a65f7f54ced144760eed9df2ef0f36cd8f6338e60c5",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-floral-couch-verso.jpg",
+        "width": 2133,
+        "height": 3110,
+        "bytes": 441260
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-carolyn-ironing-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-ironing-recto-23dbc1cfac",
@@ -1070,6 +1596,651 @@
         "width": 2404,
         "height": 3277,
         "bytes": 770821
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-carolyn-portrait-1-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-portrait-1-recto-7ef6f328e2",
+    "width": 4152,
+    "height": 5455,
+    "sizes": [
+      {
+        "width": 260,
+        "height": 341
+      },
+      {
+        "width": 340,
+        "height": 447
+      },
+      {
+        "width": 680,
+        "height": 893
+      },
+      {
+        "width": 800,
+        "height": 1051
+      },
+      {
+        "width": 1200,
+        "height": 1577
+      },
+      {
+        "width": 1900,
+        "height": 2496
+      },
+      {
+        "width": 1979,
+        "height": 2600
+      },
+      {
+        "width": 3806,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1979,
+      "study": 3806
+    },
+    "hash": "7ef6f328e24d98039b2924eb94f4d18388c290b8fea8206cfa2fda31995c6e1f",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-portrait-1-recto.jpg",
+        "width": 4152,
+        "height": 5455,
+        "bytes": 1579194
+      },
+      "share": {
+        "file": "allison-carolyn-portrait-1-recto-2600px.jpg",
+        "width": 1979,
+        "height": 2600,
+        "bytes": 397540
+      }
+    }
+  },
+  "allison-family/allison-carolyn-portrait-1-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-portrait-1-verso-69b996eec9",
+    "width": 2117,
+    "height": 2677,
+    "sizes": [
+      {
+        "width": 265,
+        "height": 335
+      },
+      {
+        "width": 340,
+        "height": 430
+      },
+      {
+        "width": 680,
+        "height": 860
+      },
+      {
+        "width": 800,
+        "height": 1012
+      },
+      {
+        "width": 1200,
+        "height": 1517
+      },
+      {
+        "width": 1900,
+        "height": 2403
+      },
+      {
+        "width": 2056,
+        "height": 2600
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2056,
+      "study": null
+    },
+    "hash": "69b996eec908c43a264c5d1ff267f23dffb771c0e594c0336c6f0d2cf8974249",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-portrait-1-verso.jpg",
+        "width": 2117,
+        "height": 2677,
+        "bytes": 556243
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-carolyn-portrait-1963-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-portrait-1963-recto-dc6c334457",
+    "width": 9832,
+    "height": 12240,
+    "sizes": [
+      {
+        "width": 308,
+        "height": 383
+      },
+      {
+        "width": 340,
+        "height": 423
+      },
+      {
+        "width": 680,
+        "height": 847
+      },
+      {
+        "width": 800,
+        "height": 996
+      },
+      {
+        "width": 1200,
+        "height": 1494
+      },
+      {
+        "width": 1900,
+        "height": 2365
+      },
+      {
+        "width": 2088,
+        "height": 2599
+      },
+      {
+        "width": 4016,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2088,
+      "study": 4016
+    },
+    "hash": "dc6c334457414de48cfeb247833a1ea0fffaee3b3932e932af1d0567a9d8f990",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-portrait-1963-recto.jpg",
+        "width": 9832,
+        "height": 12240,
+        "bytes": 9317412
+      },
+      "share": {
+        "file": "allison-carolyn-portrait-1963-recto-2600px.jpg",
+        "width": 2088,
+        "height": 2600,
+        "bytes": 495985
+      }
+    }
+  },
+  "allison-family/allison-carolyn-portrait-1963-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-portrait-1963-verso-1ecaaa2d43",
+    "width": 4905,
+    "height": 6109,
+    "sizes": [
+      {
+        "width": 307,
+        "height": 382
+      },
+      {
+        "width": 340,
+        "height": 423
+      },
+      {
+        "width": 680,
+        "height": 847
+      },
+      {
+        "width": 800,
+        "height": 996
+      },
+      {
+        "width": 1200,
+        "height": 1495
+      },
+      {
+        "width": 1900,
+        "height": 2366
+      },
+      {
+        "width": 2088,
+        "height": 2601
+      },
+      {
+        "width": 4015,
+        "height": 5001
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2088,
+      "study": 4015
+    },
+    "hash": "1ecaaa2d43149766d115db7fb6978bbe36ed637e83982841f991b522f3239ee2",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-portrait-1963-verso.jpg",
+        "width": 4905,
+        "height": 6109,
+        "bytes": 2821464
+      },
+      "share": {
+        "file": "allison-carolyn-portrait-1963-verso-2600px.jpg",
+        "width": 2088,
+        "height": 2600,
+        "bytes": 393882
+      }
+    }
+  },
+  "allison-family/allison-carolyn-portrait-2-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-portrait-2-recto-950d57cae6",
+    "width": 6185,
+    "height": 8639,
+    "sizes": [
+      {
+        "width": 194,
+        "height": 270
+      },
+      {
+        "width": 340,
+        "height": 475
+      },
+      {
+        "width": 680,
+        "height": 950
+      },
+      {
+        "width": 800,
+        "height": 1117
+      },
+      {
+        "width": 1200,
+        "height": 1676
+      },
+      {
+        "width": 1861,
+        "height": 2599
+      },
+      {
+        "width": 1900,
+        "height": 2654
+      },
+      {
+        "width": 3580,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1861,
+      "study": 3580
+    },
+    "hash": "950d57cae659fe3958c411a4dbe6cd47f6b425a9f6e8d75d511870b991e373d5",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-portrait-2-recto.jpg",
+        "width": 6185,
+        "height": 8639,
+        "bytes": 3876604
+      },
+      "share": {
+        "file": "allison-carolyn-portrait-2-recto-2600px.jpg",
+        "width": 1861,
+        "height": 2600,
+        "bytes": 431496
+      }
+    }
+  },
+  "allison-family/allison-carolyn-portrait-2-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-portrait-2-verso-db7b3a9d81",
+    "width": 3093,
+    "height": 4295,
+    "sizes": [
+      {
+        "width": 194,
+        "height": 269
+      },
+      {
+        "width": 340,
+        "height": 472
+      },
+      {
+        "width": 680,
+        "height": 944
+      },
+      {
+        "width": 800,
+        "height": 1111
+      },
+      {
+        "width": 1200,
+        "height": 1666
+      },
+      {
+        "width": 1872,
+        "height": 2599
+      },
+      {
+        "width": 1900,
+        "height": 2638
+      },
+      {
+        "width": 3093,
+        "height": 4295
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1872,
+      "study": 3093
+    },
+    "hash": "db7b3a9d81773d853380876ec73afd478f848594c0866f459b6681bdfffd2e02",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-portrait-2-verso.jpg",
+        "width": 3093,
+        "height": 4295,
+        "bytes": 1138509
+      },
+      "share": {
+        "file": "allison-carolyn-portrait-2-verso-2600px.jpg",
+        "width": 1872,
+        "height": 2600,
+        "bytes": 366894
+      }
+    }
+  },
+  "allison-family/allison-carolyn-pucci-2-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-pucci-2-recto-c452a46e89",
+    "width": 3515,
+    "height": 3229,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 312
+      },
+      {
+        "width": 440,
+        "height": 404
+      },
+      {
+        "width": 680,
+        "height": 625
+      },
+      {
+        "width": 800,
+        "height": 735
+      },
+      {
+        "width": 1200,
+        "height": 1102
+      },
+      {
+        "width": 1900,
+        "height": 1745
+      },
+      {
+        "width": 2600,
+        "height": 2388
+      },
+      {
+        "width": 3515,
+        "height": 3229
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 3515
+    },
+    "hash": "c452a46e894120c196fc28e04202e7c59510e7977a04f1e6cb6dad09ab2bea35",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-pucci-2-recto.jpg",
+        "width": 3515,
+        "height": 3229,
+        "bytes": 1028904
+      },
+      "share": {
+        "file": "allison-carolyn-pucci-2-recto-2600px.jpg",
+        "width": 2600,
+        "height": 2388,
+        "bytes": 580556
+      }
+    }
+  },
+  "allison-family/allison-carolyn-pucci-2-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-pucci-2-verso-7d6d146959",
+    "width": 1844,
+    "height": 1553,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 286
+      },
+      {
+        "width": 461,
+        "height": 389
+      },
+      {
+        "width": 680,
+        "height": 573
+      },
+      {
+        "width": 800,
+        "height": 674
+      },
+      {
+        "width": 1200,
+        "height": 1011
+      },
+      {
+        "width": 1844,
+        "height": 1553
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1844
+      ],
+      "detail": 1844,
+      "study": null
+    },
+    "hash": "7d6d146959bb9e1e498d3acd35deb0b72c696f51b0f59adad211c4cf133037ad",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-pucci-2-verso.jpg",
+        "width": 1844,
+        "height": 1553,
+        "bytes": 200285
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-carolyn-pucci-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-pucci-recto-7adbd8dcca",
+    "width": 3767,
+    "height": 4429,
+    "sizes": [
+      {
+        "width": 236,
+        "height": 277
+      },
+      {
+        "width": 340,
+        "height": 400
+      },
+      {
+        "width": 680,
+        "height": 800
+      },
+      {
+        "width": 800,
+        "height": 941
+      },
+      {
+        "width": 1200,
+        "height": 1411
+      },
+      {
+        "width": 1900,
+        "height": 2234
+      },
+      {
+        "width": 2211,
+        "height": 2600
+      },
+      {
+        "width": 3767,
+        "height": 4429
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2211,
+      "study": 3767
+    },
+    "hash": "7adbd8dcca9d3f116724580e8b58bcad8f40ea2d44244ec818f006ba3671db2a",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-pucci-recto.jpg",
+        "width": 3767,
+        "height": 4429,
+        "bytes": 1474329
+      },
+      "share": {
+        "file": "allison-carolyn-pucci-recto-2600px.jpg",
+        "width": 2211,
+        "height": 2600,
+        "bytes": 541790
+      }
+    }
+  },
+  "allison-family/allison-carolyn-pucci-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-pucci-verso-d5016c92cc",
+    "width": 1884,
+    "height": 2216,
+    "sizes": [
+      {
+        "width": 236,
+        "height": 277
+      },
+      {
+        "width": 340,
+        "height": 400
+      },
+      {
+        "width": 680,
+        "height": 800
+      },
+      {
+        "width": 800,
+        "height": 941
+      },
+      {
+        "width": 1200,
+        "height": 1411
+      },
+      {
+        "width": 1884,
+        "height": 2216
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1884
+      ],
+      "detail": 1884,
+      "study": null
+    },
+    "hash": "d5016c92cc1627203e39bfc29a452fbc4b77949568397578957eb0ab4b126706",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-pucci-verso.jpg",
+        "width": 1884,
+        "height": 2216,
+        "bytes": 289424
       },
       "share": null
     }
@@ -1212,6 +2383,115 @@
     },
     "store": "private"
   },
+  "allison-family/allison-carolyn-school-portrait-1-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-school-portrait-1-recto-38ca8b95a5",
+    "width": 2183,
+    "height": 3036,
+    "sizes": [
+      {
+        "width": 273,
+        "height": 380
+      },
+      {
+        "width": 340,
+        "height": 473
+      },
+      {
+        "width": 680,
+        "height": 946
+      },
+      {
+        "width": 800,
+        "height": 1113
+      },
+      {
+        "width": 1200,
+        "height": 1669
+      },
+      {
+        "width": 1869,
+        "height": 2599
+      },
+      {
+        "width": 1900,
+        "height": 2642
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1869,
+      "study": null
+    },
+    "hash": "38ca8b95a58812bc90afbfb34ea8a964f40efa006446cec1ca498c62892ace75",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-school-portrait-1-recto.jpg",
+        "width": 2183,
+        "height": 3036,
+        "bytes": 629955
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-carolyn-school-portrait-1-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-school-portrait-1-verso-c8519f9571",
+    "width": 1077,
+    "height": 1508,
+    "sizes": [
+      {
+        "width": 270,
+        "height": 377
+      },
+      {
+        "width": 340,
+        "height": 476
+      },
+      {
+        "width": 680,
+        "height": 952
+      },
+      {
+        "width": 800,
+        "height": 1120
+      },
+      {
+        "width": 1077,
+        "height": 1508
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1077
+      ],
+      "detail": 1077,
+      "study": null
+    },
+    "hash": "c8519f95713ec9f946004da67375ee287c906525fd4c09cac0cc1a69f00fb1e4",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-school-portrait-1-verso.jpg",
+        "width": 1077,
+        "height": 1508,
+        "bytes": 187600
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-carolyn-sewing-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-sewing-recto-7d79493fc3",
@@ -1335,6 +2615,133 @@
         "width": 3151,
         "height": 2297,
         "bytes": 709178
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-carolyn-sitting-at-desk-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-sitting-at-desk-recto-cb933024db",
+    "width": 4543,
+    "height": 6271,
+    "sizes": [
+      {
+        "width": 284,
+        "height": 392
+      },
+      {
+        "width": 340,
+        "height": 469
+      },
+      {
+        "width": 680,
+        "height": 939
+      },
+      {
+        "width": 800,
+        "height": 1104
+      },
+      {
+        "width": 1200,
+        "height": 1656
+      },
+      {
+        "width": 1884,
+        "height": 2601
+      },
+      {
+        "width": 1900,
+        "height": 2623
+      },
+      {
+        "width": 3622,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1884,
+      "study": 3622
+    },
+    "hash": "cb933024db1b7de4706588a478d972b895f01eee51214b37d4d20d56a8121324",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-sitting-at-desk-recto.jpg",
+        "width": 4543,
+        "height": 6271,
+        "bytes": 2308443
+      },
+      "share": {
+        "file": "allison-carolyn-sitting-at-desk-recto-2600px.jpg",
+        "width": 1884,
+        "height": 2600,
+        "bytes": 485660
+      }
+    }
+  },
+  "allison-family/allison-carolyn-sitting-at-desk-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-carolyn-sitting-at-desk-verso-951375bc02",
+    "width": 2221,
+    "height": 3057,
+    "sizes": [
+      {
+        "width": 278,
+        "height": 383
+      },
+      {
+        "width": 340,
+        "height": 468
+      },
+      {
+        "width": 680,
+        "height": 936
+      },
+      {
+        "width": 800,
+        "height": 1101
+      },
+      {
+        "width": 1200,
+        "height": 1652
+      },
+      {
+        "width": 1889,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2615
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1889,
+      "study": null
+    },
+    "hash": "951375bc028fd2ec7e986e1fd79697a4cce891f1beb8dc53d7d18a38b734eb1f",
+    "download": {
+      "full": {
+        "file": "allison-carolyn-sitting-at-desk-verso.jpg",
+        "width": 2221,
+        "height": 3057,
+        "bytes": 418977
       },
       "share": null
     }
@@ -1463,6 +2870,269 @@
       "share": null
     },
     "store": "private"
+  },
+  "allison-family/allison-ethel-sammy-jean-1992-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-ethel-sammy-jean-1992-recto-0659007d58",
+    "width": 6103,
+    "height": 4391,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 245
+      },
+      {
+        "width": 382,
+        "height": 275
+      },
+      {
+        "width": 680,
+        "height": 489
+      },
+      {
+        "width": 800,
+        "height": 576
+      },
+      {
+        "width": 1200,
+        "height": 863
+      },
+      {
+        "width": 1900,
+        "height": 1367
+      },
+      {
+        "width": 2600,
+        "height": 1871
+      },
+      {
+        "width": 5000,
+        "height": 3597
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "0659007d58a94706e747a3cf02cfcd24226530794e120c24374d4ed041329793",
+    "download": {
+      "full": {
+        "file": "allison-ethel-sammy-jean-1992-recto.jpg",
+        "width": 6103,
+        "height": 4391,
+        "bytes": 2567451
+      },
+      "share": {
+        "file": "allison-ethel-sammy-jean-1992-recto-2600px.jpg",
+        "width": 2600,
+        "height": 1871,
+        "bytes": 530759
+      }
+    }
+  },
+  "allison-family/allison-ethel-sammy-jean-1992-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-ethel-sammy-jean-1992-verso-281c8133c4",
+    "width": 3069,
+    "height": 2204,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 244
+      },
+      {
+        "width": 384,
+        "height": 276
+      },
+      {
+        "width": 680,
+        "height": 488
+      },
+      {
+        "width": 800,
+        "height": 575
+      },
+      {
+        "width": 1200,
+        "height": 862
+      },
+      {
+        "width": 1900,
+        "height": 1364
+      },
+      {
+        "width": 2600,
+        "height": 1867
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": null
+    },
+    "hash": "281c8133c4afb89328857a4f00a06a73080a002646736b91d9c6a46f582fba69",
+    "download": {
+      "full": {
+        "file": "allison-ethel-sammy-jean-1992-verso.jpg",
+        "width": 3069,
+        "height": 2204,
+        "bytes": 551941
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-farm-1952-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-farm-1952-recto-4f3b027b36",
+    "width": 12346,
+    "height": 10146,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 279
+      },
+      {
+        "width": 386,
+        "height": 318
+      },
+      {
+        "width": 680,
+        "height": 559
+      },
+      {
+        "width": 800,
+        "height": 657
+      },
+      {
+        "width": 1200,
+        "height": 986
+      },
+      {
+        "width": 1900,
+        "height": 1561
+      },
+      {
+        "width": 2600,
+        "height": 2137
+      },
+      {
+        "width": 5000,
+        "height": 4109
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "4f3b027b368182f7c3359b94f4510fba7006daef8335f75c731821c95d7ed409",
+    "download": {
+      "full": {
+        "file": "allison-farm-1952-recto.jpg",
+        "width": 12346,
+        "height": 10146,
+        "bytes": 13451237
+      },
+      "share": {
+        "file": "allison-farm-1952-recto-2600px.jpg",
+        "width": 2600,
+        "height": 2137,
+        "bytes": 947353
+      }
+    }
+  },
+  "allison-family/allison-farm-1952-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-farm-1952-verso-4672c059df",
+    "width": 6085,
+    "height": 5025,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 281
+      },
+      {
+        "width": 381,
+        "height": 315
+      },
+      {
+        "width": 680,
+        "height": 562
+      },
+      {
+        "width": 800,
+        "height": 661
+      },
+      {
+        "width": 1200,
+        "height": 991
+      },
+      {
+        "width": 1900,
+        "height": 1569
+      },
+      {
+        "width": 2600,
+        "height": 2147
+      },
+      {
+        "width": 5000,
+        "height": 4129
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "4672c059df9ee0385d44941c262178b5d353699f45d1937fa257c840a3e800ad",
+    "download": {
+      "full": {
+        "file": "allison-farm-1952-verso.jpg",
+        "width": 6085,
+        "height": 5025,
+        "bytes": 2807118
+      },
+      "share": {
+        "file": "allison-farm-1952-verso-2600px.jpg",
+        "width": 2600,
+        "height": 2147,
+        "bytes": 380760
+      }
+    }
   },
   "allison-family/allison-fred-jack-jim-1963-recto.jpg": {
     "v": 2,
@@ -2104,6 +3774,142 @@
       "share": null
     },
     "store": "private"
+  },
+  "allison-family/allison-gerald-farm-equipment-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-gerald-farm-equipment-recto-b528726da6",
+    "width": 8516,
+    "height": 6143,
+    "sizes": [
+      {
+        "width": 267,
+        "height": 192
+      },
+      {
+        "width": 340,
+        "height": 245
+      },
+      {
+        "width": 680,
+        "height": 491
+      },
+      {
+        "width": 800,
+        "height": 577
+      },
+      {
+        "width": 1200,
+        "height": 866
+      },
+      {
+        "width": 1900,
+        "height": 1371
+      },
+      {
+        "width": 2600,
+        "height": 1876
+      },
+      {
+        "width": 5000,
+        "height": 3607
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "b528726da69f61843f4f7ead6107dcaecb5856594d49bde02dad6264389ff5ba",
+    "download": {
+      "full": {
+        "file": "allison-gerald-farm-equipment-recto.jpg",
+        "width": 8516,
+        "height": 6143,
+        "bytes": 4429281
+      },
+      "share": {
+        "file": "allison-gerald-farm-equipment-recto-2600px.jpg",
+        "width": 2600,
+        "height": 1876,
+        "bytes": 578023
+      }
+    }
+  },
+  "allison-family/allison-gerald-farm-equipment-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-gerald-farm-equipment-verso-6fe7d971b6",
+    "width": 4339,
+    "height": 3121,
+    "sizes": [
+      {
+        "width": 272,
+        "height": 196
+      },
+      {
+        "width": 340,
+        "height": 245
+      },
+      {
+        "width": 680,
+        "height": 489
+      },
+      {
+        "width": 800,
+        "height": 575
+      },
+      {
+        "width": 1200,
+        "height": 863
+      },
+      {
+        "width": 1900,
+        "height": 1367
+      },
+      {
+        "width": 2600,
+        "height": 1870
+      },
+      {
+        "width": 4339,
+        "height": 3121
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 4339
+    },
+    "hash": "6fe7d971b60e49b76ff6e74675159a6c80854fa46a2d5dffc89749f13d97773c",
+    "download": {
+      "full": {
+        "file": "allison-gerald-farm-equipment-verso.jpg",
+        "width": 4339,
+        "height": 3121,
+        "bytes": 1063395
+      },
+      "share": {
+        "file": "allison-gerald-farm-equipment-verso-2600px.jpg",
+        "width": 2600,
+        "height": 1870,
+        "bytes": 370155
+      }
+    }
   },
   "allison-family/allison-gerald-harold-young.jpg": {
     "v": 2,
@@ -3315,6 +5121,133 @@
     "store": "private",
     "publicCopy": true
   },
+  "allison-family/allison-harold-flight-crew-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-flight-crew-recto-60e6c6c81c",
+    "width": 6126,
+    "height": 5008,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 278
+      },
+      {
+        "width": 383,
+        "height": 313
+      },
+      {
+        "width": 680,
+        "height": 556
+      },
+      {
+        "width": 800,
+        "height": 654
+      },
+      {
+        "width": 1200,
+        "height": 981
+      },
+      {
+        "width": 1900,
+        "height": 1553
+      },
+      {
+        "width": 2600,
+        "height": 2125
+      },
+      {
+        "width": 5000,
+        "height": 4087
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "60e6c6c81cb9c0638b23ec65f7b813f89bc16d71ded92854d67124d16aeb81d8",
+    "download": {
+      "full": {
+        "file": "allison-harold-flight-crew-recto.jpg",
+        "width": 6126,
+        "height": 5008,
+        "bytes": 3026539
+      },
+      "share": {
+        "file": "allison-harold-flight-crew-recto-2600px.jpg",
+        "width": 2600,
+        "height": 2125,
+        "bytes": 673645
+      }
+    }
+  },
+  "allison-family/allison-harold-flight-crew-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-flight-crew-verso-4b03ad0847",
+    "width": 2465,
+    "height": 3109,
+    "sizes": [
+      {
+        "width": 309,
+        "height": 389
+      },
+      {
+        "width": 340,
+        "height": 429
+      },
+      {
+        "width": 680,
+        "height": 858
+      },
+      {
+        "width": 800,
+        "height": 1009
+      },
+      {
+        "width": 1200,
+        "height": 1514
+      },
+      {
+        "width": 1900,
+        "height": 2396
+      },
+      {
+        "width": 2061,
+        "height": 2599
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2061,
+      "study": null
+    },
+    "hash": "4b03ad08473c6b84a0340d5dd67cde24d5ef8a1fdf201db89b81d143a9bdb900",
+    "download": {
+      "full": {
+        "file": "allison-harold-flight-crew-verso.jpg",
+        "width": 2465,
+        "height": 3109,
+        "bytes": 998318
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-harold-gerald-oscar-1921-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-gerald-oscar-1921-recto-db2bac303f",
@@ -3563,6 +5496,142 @@
         "bytes": 855479
       },
       "share": null
+    }
+  },
+  "allison-family/allison-harold-jean-1980s-1-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-jean-1980s-1-recto-645b97d890",
+    "width": 8516,
+    "height": 6201,
+    "sizes": [
+      {
+        "width": 267,
+        "height": 194
+      },
+      {
+        "width": 340,
+        "height": 248
+      },
+      {
+        "width": 680,
+        "height": 495
+      },
+      {
+        "width": 800,
+        "height": 583
+      },
+      {
+        "width": 1200,
+        "height": 874
+      },
+      {
+        "width": 1900,
+        "height": 1384
+      },
+      {
+        "width": 2600,
+        "height": 1893
+      },
+      {
+        "width": 5000,
+        "height": 3641
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "645b97d890e8b75f7d954826e5ff9b0cb17b57c8a465d1fe4c29740726574813",
+    "download": {
+      "full": {
+        "file": "allison-harold-jean-1980s-1-recto.jpg",
+        "width": 8516,
+        "height": 6201,
+        "bytes": 4545111
+      },
+      "share": {
+        "file": "allison-harold-jean-1980s-1-recto-2600px.jpg",
+        "width": 2600,
+        "height": 1893,
+        "bytes": 472050
+      }
+    }
+  },
+  "allison-family/allison-harold-jean-1980s-1-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-jean-1980s-1-verso-360de70719",
+    "width": 4311,
+    "height": 3185,
+    "sizes": [
+      {
+        "width": 270,
+        "height": 200
+      },
+      {
+        "width": 340,
+        "height": 251
+      },
+      {
+        "width": 680,
+        "height": 502
+      },
+      {
+        "width": 800,
+        "height": 591
+      },
+      {
+        "width": 1200,
+        "height": 887
+      },
+      {
+        "width": 1900,
+        "height": 1404
+      },
+      {
+        "width": 2600,
+        "height": 1921
+      },
+      {
+        "width": 4311,
+        "height": 3185
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 4311
+    },
+    "hash": "360de7071948e6a81f8d500399dc250d2e596d00977a505fdc90b47b1ef5db86",
+    "download": {
+      "full": {
+        "file": "allison-harold-jean-1980s-1-verso.jpg",
+        "width": 4311,
+        "height": 3185,
+        "bytes": 1036742
+      },
+      "share": {
+        "file": "allison-harold-jean-1980s-1-verso-2600px.jpg",
+        "width": 2600,
+        "height": 1921,
+        "bytes": 333681
+      }
     }
   },
   "allison-family/allison-harold-jean-after-marriage-recto.jpg": {
@@ -4230,6 +6299,133 @@
     },
     "store": "private"
   },
+  "allison-family/allison-harold-jean-mi-tierra-1985-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-jean-mi-tierra-1985-recto-76d416b997",
+    "width": 6046,
+    "height": 4407,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 248
+      },
+      {
+        "width": 378,
+        "height": 276
+      },
+      {
+        "width": 680,
+        "height": 496
+      },
+      {
+        "width": 800,
+        "height": 583
+      },
+      {
+        "width": 1200,
+        "height": 875
+      },
+      {
+        "width": 1900,
+        "height": 1385
+      },
+      {
+        "width": 2600,
+        "height": 1895
+      },
+      {
+        "width": 5000,
+        "height": 3645
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "76d416b997c984520b7cc8eb6fd02f5de337d2a2e1dd618c18202d75d8a9022a",
+    "download": {
+      "full": {
+        "file": "allison-harold-jean-mi-tierra-1985-recto.jpg",
+        "width": 6046,
+        "height": 4407,
+        "bytes": 2472476
+      },
+      "share": {
+        "file": "allison-harold-jean-mi-tierra-1985-recto-2600px.jpg",
+        "width": 2600,
+        "height": 1895,
+        "bytes": 545057
+      }
+    }
+  },
+  "allison-family/allison-harold-jean-mi-tierra-1985-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-jean-mi-tierra-1985-verso-2213755f31",
+    "width": 3028,
+    "height": 2205,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 248
+      },
+      {
+        "width": 379,
+        "height": 276
+      },
+      {
+        "width": 680,
+        "height": 495
+      },
+      {
+        "width": 800,
+        "height": 583
+      },
+      {
+        "width": 1200,
+        "height": 874
+      },
+      {
+        "width": 1900,
+        "height": 1384
+      },
+      {
+        "width": 2600,
+        "height": 1893
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": null
+    },
+    "hash": "2213755f3108c93aafe8ae638e5a4c813f1223a041d30b67becab8cef503f0fb",
+    "download": {
+      "full": {
+        "file": "allison-harold-jean-mi-tierra-1985-verso.jpg",
+        "width": 3028,
+        "height": 2205,
+        "bytes": 401739
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-harold-jean-nancy-wyndi.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-jean-nancy-wyndi-4c00fdd952",
@@ -4875,6 +7071,142 @@
       "share": null
     }
   },
+  "allison-family/allison-harold-military-portrait-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-military-portrait-recto-ba3c350aee",
+    "width": 9953,
+    "height": 12188,
+    "sizes": [
+      {
+        "width": 312,
+        "height": 381
+      },
+      {
+        "width": 340,
+        "height": 416
+      },
+      {
+        "width": 680,
+        "height": 833
+      },
+      {
+        "width": 800,
+        "height": 980
+      },
+      {
+        "width": 1200,
+        "height": 1469
+      },
+      {
+        "width": 1900,
+        "height": 2327
+      },
+      {
+        "width": 2123,
+        "height": 2600
+      },
+      {
+        "width": 4083,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2123,
+      "study": 4083
+    },
+    "hash": "ba3c350aee605341f1c0234be4d3f4685304ac76b7c26ac22d2075e775285928",
+    "download": {
+      "full": {
+        "file": "allison-harold-military-portrait-recto.jpg",
+        "width": 9953,
+        "height": 12188,
+        "bytes": 8392547
+      },
+      "share": {
+        "file": "allison-harold-military-portrait-recto-2600px.jpg",
+        "width": 2123,
+        "height": 2600,
+        "bytes": 382292
+      }
+    }
+  },
+  "allison-family/allison-harold-military-portrait-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-military-portrait-verso-9029546cdf",
+    "width": 4979,
+    "height": 6116,
+    "sizes": [
+      {
+        "width": 312,
+        "height": 383
+      },
+      {
+        "width": 340,
+        "height": 418
+      },
+      {
+        "width": 680,
+        "height": 835
+      },
+      {
+        "width": 800,
+        "height": 983
+      },
+      {
+        "width": 1200,
+        "height": 1474
+      },
+      {
+        "width": 1900,
+        "height": 2334
+      },
+      {
+        "width": 2117,
+        "height": 2600
+      },
+      {
+        "width": 4070,
+        "height": 4999
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2117,
+      "study": 4070
+    },
+    "hash": "9029546cdfaac33dae4249a079f911c3395d3bd14f3313b6696176a78596ba35",
+    "download": {
+      "full": {
+        "file": "allison-harold-military-portrait-verso.jpg",
+        "width": 4979,
+        "height": 6116,
+        "bytes": 2702622
+      },
+      "share": {
+        "file": "allison-harold-military-portrait-verso-2600px.jpg",
+        "width": 2117,
+        "height": 2600,
+        "bytes": 423194
+      }
+    }
+  },
   "allison-family/allison-harold-officers-club-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-officers-club-recto-c4e0e41e5e",
@@ -5135,6 +7467,142 @@
         "width": 1658,
         "height": 2600,
         "bytes": 489099
+      }
+    }
+  },
+  "allison-family/allison-harold-oscar-farm-equipment-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-oscar-farm-equipment-recto-1f615b0661",
+    "width": 8520,
+    "height": 6102,
+    "sizes": [
+      {
+        "width": 267,
+        "height": 191
+      },
+      {
+        "width": 340,
+        "height": 244
+      },
+      {
+        "width": 680,
+        "height": 487
+      },
+      {
+        "width": 800,
+        "height": 573
+      },
+      {
+        "width": 1200,
+        "height": 859
+      },
+      {
+        "width": 1900,
+        "height": 1361
+      },
+      {
+        "width": 2600,
+        "height": 1862
+      },
+      {
+        "width": 5000,
+        "height": 3581
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "1f615b066145837843dd3edacb29da35489227f238973c7c8f323749044c2679",
+    "download": {
+      "full": {
+        "file": "allison-harold-oscar-farm-equipment-recto.jpg",
+        "width": 8520,
+        "height": 6102,
+        "bytes": 3731678
+      },
+      "share": {
+        "file": "allison-harold-oscar-farm-equipment-recto-2600px.jpg",
+        "width": 2600,
+        "height": 1862,
+        "bytes": 497605
+      }
+    }
+  },
+  "allison-family/allison-harold-oscar-farm-equipment-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-harold-oscar-farm-equipment-verso-961f9e25bd",
+    "width": 4320,
+    "height": 3107,
+    "sizes": [
+      {
+        "width": 270,
+        "height": 195
+      },
+      {
+        "width": 340,
+        "height": 245
+      },
+      {
+        "width": 680,
+        "height": 489
+      },
+      {
+        "width": 800,
+        "height": 575
+      },
+      {
+        "width": 1200,
+        "height": 863
+      },
+      {
+        "width": 1900,
+        "height": 1367
+      },
+      {
+        "width": 2600,
+        "height": 1870
+      },
+      {
+        "width": 4320,
+        "height": 3107
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 4320
+    },
+    "hash": "961f9e25bd9c1ec2f264a656d95516848e0e811aff35642e7af2e2d234046176",
+    "download": {
+      "full": {
+        "file": "allison-harold-oscar-farm-equipment-verso.jpg",
+        "width": 4320,
+        "height": 3107,
+        "bytes": 1025207
+      },
+      "share": {
+        "file": "allison-harold-oscar-farm-equipment-verso-2600px.jpg",
+        "width": 2600,
+        "height": 1870,
+        "bytes": 359562
       }
     }
   },
@@ -6074,6 +8542,256 @@
       }
     }
   },
+  "allison-family/allison-jack-1962-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-1962-recto-a15c9440cd",
+    "width": 3183,
+    "height": 4368,
+    "sizes": [
+      {
+        "width": 199,
+        "height": 273
+      },
+      {
+        "width": 340,
+        "height": 467
+      },
+      {
+        "width": 680,
+        "height": 933
+      },
+      {
+        "width": 800,
+        "height": 1098
+      },
+      {
+        "width": 1200,
+        "height": 1647
+      },
+      {
+        "width": 1895,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2607
+      },
+      {
+        "width": 3183,
+        "height": 4368
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1895,
+      "study": 3183
+    },
+    "hash": "a15c9440cdde29be3bb964ea51671aa9cb841c92866c22c2f71555260f1a7f66",
+    "download": {
+      "full": {
+        "file": "allison-jack-1962-recto.jpg",
+        "width": 3183,
+        "height": 4368,
+        "bytes": 1158155
+      },
+      "share": {
+        "file": "allison-jack-1962-recto-2600px.jpg",
+        "width": 1895,
+        "height": 2600,
+        "bytes": 450483
+      }
+    }
+  },
+  "allison-family/allison-jack-1962-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-1962-verso-ade16cc02a",
+    "width": 1617,
+    "height": 2185,
+    "sizes": [
+      {
+        "width": 203,
+        "height": 274
+      },
+      {
+        "width": 340,
+        "height": 459
+      },
+      {
+        "width": 680,
+        "height": 919
+      },
+      {
+        "width": 800,
+        "height": 1081
+      },
+      {
+        "width": 1200,
+        "height": 1622
+      },
+      {
+        "width": 1617,
+        "height": 2185
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1617
+      ],
+      "detail": 1617,
+      "study": null
+    },
+    "hash": "ade16cc02aeffb3b901339dc00d14a6ed00b9694ca04999b1ba5f3f9ce41beae",
+    "download": {
+      "full": {
+        "file": "allison-jack-1962-verso.jpg",
+        "width": 1617,
+        "height": 2185,
+        "bytes": 302460
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-jack-calf-2-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-calf-2-recto-6e206c14f1",
+    "width": 4369,
+    "height": 6257,
+    "sizes": [
+      {
+        "width": 274,
+        "height": 392
+      },
+      {
+        "width": 340,
+        "height": 487
+      },
+      {
+        "width": 680,
+        "height": 974
+      },
+      {
+        "width": 800,
+        "height": 1146
+      },
+      {
+        "width": 1200,
+        "height": 1719
+      },
+      {
+        "width": 1815,
+        "height": 2599
+      },
+      {
+        "width": 1900,
+        "height": 2721
+      },
+      {
+        "width": 3491,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1815,
+      "study": 3491
+    },
+    "hash": "6e206c14f1412532fe38a4a5cd94341d4ddefe9c0e206b8d005fcb4130529f8b",
+    "download": {
+      "full": {
+        "file": "allison-jack-calf-2-recto.jpg",
+        "width": 4369,
+        "height": 6257,
+        "bytes": 1927144
+      },
+      "share": {
+        "file": "allison-jack-calf-2-recto-2600px.jpg",
+        "width": 1815,
+        "height": 2600,
+        "bytes": 436902
+      }
+    }
+  },
+  "allison-family/allison-jack-calf-2-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-calf-2-verso-ed3ab0bf02",
+    "width": 2208,
+    "height": 3140,
+    "sizes": [
+      {
+        "width": 276,
+        "height": 393
+      },
+      {
+        "width": 340,
+        "height": 484
+      },
+      {
+        "width": 680,
+        "height": 967
+      },
+      {
+        "width": 800,
+        "height": 1138
+      },
+      {
+        "width": 1200,
+        "height": 1707
+      },
+      {
+        "width": 1828,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2702
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1828,
+      "study": null
+    },
+    "hash": "ed3ab0bf02ac7c3e22d010daf48335633fc90b74d87321a4719c4e96e9f05698",
+    "download": {
+      "full": {
+        "file": "allison-jack-calf-2-verso.jpg",
+        "width": 2208,
+        "height": 3140,
+        "bytes": 430774
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-jack-calf-barn-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-calf-barn-recto-ff4e50a636",
@@ -6610,6 +9328,251 @@
       }
     }
   },
+  "allison-family/allison-jack-school-portrait-1-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-school-portrait-1-recto-26c4f86080",
+    "width": 2219,
+    "height": 3154,
+    "sizes": [
+      {
+        "width": 278,
+        "height": 395
+      },
+      {
+        "width": 340,
+        "height": 483
+      },
+      {
+        "width": 680,
+        "height": 967
+      },
+      {
+        "width": 800,
+        "height": 1137
+      },
+      {
+        "width": 1200,
+        "height": 1706
+      },
+      {
+        "width": 1829,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2701
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1829,
+      "study": null
+    },
+    "hash": "26c4f86080996b605345dabdd69115f75b2b3560044f7bb8d299466331629ba8",
+    "download": {
+      "full": {
+        "file": "allison-jack-school-portrait-1-recto.jpg",
+        "width": 2219,
+        "height": 3154,
+        "bytes": 622014
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-jack-school-portrait-1-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-school-portrait-1-verso-e22adc1149",
+    "width": 1093,
+    "height": 1537,
+    "sizes": [
+      {
+        "width": 274,
+        "height": 385
+      },
+      {
+        "width": 340,
+        "height": 478
+      },
+      {
+        "width": 680,
+        "height": 956
+      },
+      {
+        "width": 800,
+        "height": 1125
+      },
+      {
+        "width": 1093,
+        "height": 1537
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1093
+      ],
+      "detail": 1093,
+      "study": null
+    },
+    "hash": "e22adc11495363967f4dab3aeed38a1eda036227e37efd99121fe5dd96f68188",
+    "download": {
+      "full": {
+        "file": "allison-jack-school-portrait-1-verso.jpg",
+        "width": 1093,
+        "height": 1537,
+        "bytes": 148797
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-jack-senior-portrait-1971-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-senior-portrait-1971-recto-8c8fe76e2a",
+    "width": 9830,
+    "height": 12228,
+    "sizes": [
+      {
+        "width": 308,
+        "height": 383
+      },
+      {
+        "width": 340,
+        "height": 423
+      },
+      {
+        "width": 680,
+        "height": 846
+      },
+      {
+        "width": 800,
+        "height": 995
+      },
+      {
+        "width": 1200,
+        "height": 1493
+      },
+      {
+        "width": 1900,
+        "height": 2363
+      },
+      {
+        "width": 2090,
+        "height": 2600
+      },
+      {
+        "width": 4019,
+        "height": 4999
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2090,
+      "study": 4019
+    },
+    "hash": "8c8fe76e2ac1346a95872dfbb29cf1da6c4a8ada397ea0a11e0b749b94bab983",
+    "download": {
+      "full": {
+        "file": "allison-jack-senior-portrait-1971-recto.jpg",
+        "width": 9830,
+        "height": 12228,
+        "bytes": 7886596
+      },
+      "share": {
+        "file": "allison-jack-senior-portrait-1971-recto-2600px.jpg",
+        "width": 2090,
+        "height": 2600,
+        "bytes": 375593
+      }
+    }
+  },
+  "allison-family/allison-jack-senior-portrait-1971-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jack-senior-portrait-1971-verso-a40e6d048d",
+    "width": 4943,
+    "height": 6160,
+    "sizes": [
+      {
+        "width": 309,
+        "height": 385
+      },
+      {
+        "width": 340,
+        "height": 424
+      },
+      {
+        "width": 680,
+        "height": 847
+      },
+      {
+        "width": 800,
+        "height": 997
+      },
+      {
+        "width": 1200,
+        "height": 1495
+      },
+      {
+        "width": 1900,
+        "height": 2368
+      },
+      {
+        "width": 2086,
+        "height": 2600
+      },
+      {
+        "width": 4012,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2086,
+      "study": 4012
+    },
+    "hash": "a40e6d048d20de20812d50852892532bb34b7bbfd2568271dbddfd0a79c272c9",
+    "download": {
+      "full": {
+        "file": "allison-jack-senior-portrait-1971-verso.jpg",
+        "width": 4943,
+        "height": 6160,
+        "bytes": 2679948
+      },
+      "share": {
+        "file": "allison-jack-senior-portrait-1971-verso-2600px.jpg",
+        "width": 2086,
+        "height": 2600,
+        "bytes": 390761
+      }
+    }
+  },
   "allison-family/allison-james-wiley-birthday-1959.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-james-wiley-birthday-1959-0d70fe0675",
@@ -6806,6 +9769,256 @@
       "share": null
     }
   },
+  "allison-family/allison-jean-at-carolyns-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-at-carolyns-recto-2ca7d4f1a1",
+    "width": 4264,
+    "height": 4376,
+    "sizes": [
+      {
+        "width": 267,
+        "height": 274
+      },
+      {
+        "width": 340,
+        "height": 349
+      },
+      {
+        "width": 680,
+        "height": 698
+      },
+      {
+        "width": 800,
+        "height": 821
+      },
+      {
+        "width": 1200,
+        "height": 1232
+      },
+      {
+        "width": 1900,
+        "height": 1950
+      },
+      {
+        "width": 2533,
+        "height": 2600
+      },
+      {
+        "width": 4264,
+        "height": 4376
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2533,
+      "study": 4264
+    },
+    "hash": "2ca7d4f1a107daf337336ce17b03dd34963c7dccc2d89b2a98c7aaacca9f1356",
+    "download": {
+      "full": {
+        "file": "allison-jean-at-carolyns-recto.jpg",
+        "width": 4264,
+        "height": 4376,
+        "bytes": 1478496
+      },
+      "share": {
+        "file": "allison-jean-at-carolyns-recto-2600px.jpg",
+        "width": 2533,
+        "height": 2600,
+        "bytes": 561202
+      }
+    }
+  },
+  "allison-family/allison-jean-at-carolyns-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-at-carolyns-verso-2409061511",
+    "width": 2160,
+    "height": 2109,
+    "sizes": [
+      {
+        "width": 270,
+        "height": 264
+      },
+      {
+        "width": 340,
+        "height": 332
+      },
+      {
+        "width": 680,
+        "height": 664
+      },
+      {
+        "width": 800,
+        "height": 781
+      },
+      {
+        "width": 1200,
+        "height": 1172
+      },
+      {
+        "width": 1900,
+        "height": 1855
+      },
+      {
+        "width": 2160,
+        "height": 2109
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2160,
+      "study": null
+    },
+    "hash": "2409061511f90325359cb924ebe4522b62b1b8fd22e4d9b39ea7e4c556762e56",
+    "download": {
+      "full": {
+        "file": "allison-jean-at-carolyns-verso.jpg",
+        "width": 2160,
+        "height": 2109,
+        "bytes": 287665
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-jean-carolyn-trip-1-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-carolyn-trip-1-recto-86a6d80c47",
+    "width": 3376,
+    "height": 3888,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 392
+      },
+      {
+        "width": 422,
+        "height": 486
+      },
+      {
+        "width": 680,
+        "height": 783
+      },
+      {
+        "width": 800,
+        "height": 921
+      },
+      {
+        "width": 1200,
+        "height": 1382
+      },
+      {
+        "width": 1900,
+        "height": 2188
+      },
+      {
+        "width": 2258,
+        "height": 2600
+      },
+      {
+        "width": 3376,
+        "height": 3888
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2258,
+      "study": 3376
+    },
+    "hash": "86a6d80c471d954fa434ebece78a72dc7fa6b5b8c16fd7731075a39265b5fe61",
+    "download": {
+      "full": {
+        "file": "allison-jean-carolyn-trip-1-recto.jpg",
+        "width": 3376,
+        "height": 3888,
+        "bytes": 1048995
+      },
+      "share": {
+        "file": "allison-jean-carolyn-trip-1-recto-2600px.jpg",
+        "width": 2258,
+        "height": 2600,
+        "bytes": 474534
+      }
+    }
+  },
+  "allison-family/allison-jean-carolyn-trip-1-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-carolyn-trip-1-verso-74722af493",
+    "width": 1737,
+    "height": 2001,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 392
+      },
+      {
+        "width": 435,
+        "height": 501
+      },
+      {
+        "width": 680,
+        "height": 783
+      },
+      {
+        "width": 800,
+        "height": 922
+      },
+      {
+        "width": 1200,
+        "height": 1382
+      },
+      {
+        "width": 1737,
+        "height": 2001
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1737
+      ],
+      "detail": 1737,
+      "study": null
+    },
+    "hash": "74722af493ae1a15f622bfa2ec089267b445a9531225ee5e13b297159f45bb39",
+    "download": {
+      "full": {
+        "file": "allison-jean-carolyn-trip-1-verso.jpg",
+        "width": 1737,
+        "height": 2001,
+        "bytes": 240574
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-jean-carolyn-wyndi-austin-kitchen-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-carolyn-wyndi-austin-kitchen-recto-27417abe52",
@@ -6943,6 +10156,260 @@
       }
     },
     "store": "private"
+  },
+  "allison-family/allison-jean-christmas-1980s-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-christmas-1980s-recto-d82cbeaa37",
+    "width": 6174,
+    "height": 4448,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 245
+      },
+      {
+        "width": 386,
+        "height": 278
+      },
+      {
+        "width": 680,
+        "height": 490
+      },
+      {
+        "width": 800,
+        "height": 576
+      },
+      {
+        "width": 1200,
+        "height": 865
+      },
+      {
+        "width": 1900,
+        "height": 1369
+      },
+      {
+        "width": 2600,
+        "height": 1873
+      },
+      {
+        "width": 5000,
+        "height": 3602
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": 5000
+    },
+    "hash": "d82cbeaa37be26c5a11f1c50e690c98d1a6ee3f2d74aa8106bfe88e8c8738169",
+    "download": {
+      "full": {
+        "file": "allison-jean-christmas-1980s-recto.jpg",
+        "width": 6174,
+        "height": 4448,
+        "bytes": 2912215
+      },
+      "share": {
+        "file": "allison-jean-christmas-1980s-recto-2600px.jpg",
+        "width": 2600,
+        "height": 1873,
+        "bytes": 576920
+      }
+    }
+  },
+  "allison-family/allison-jean-christmas-1980s-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-christmas-1980s-verso-d9e975a1e3",
+    "width": 3136,
+    "height": 2212,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 240
+      },
+      {
+        "width": 392,
+        "height": 277
+      },
+      {
+        "width": 680,
+        "height": 480
+      },
+      {
+        "width": 800,
+        "height": 564
+      },
+      {
+        "width": 1200,
+        "height": 846
+      },
+      {
+        "width": 1900,
+        "height": 1340
+      },
+      {
+        "width": 2600,
+        "height": 1834
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2600,
+      "study": null
+    },
+    "hash": "d9e975a1e366636c2fb81ef552c3c6dd17e1e33ffde83f159f0d274feeff77e4",
+    "download": {
+      "full": {
+        "file": "allison-jean-christmas-1980s-verso.jpg",
+        "width": 3136,
+        "height": 2212,
+        "bytes": 524816
+      },
+      "share": null
+    }
+  },
+  "allison-family/allison-jean-enmu-1977-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-enmu-1977-recto-1c294d0b92",
+    "width": 4497,
+    "height": 6223,
+    "sizes": [
+      {
+        "width": 282,
+        "height": 389
+      },
+      {
+        "width": 340,
+        "height": 470
+      },
+      {
+        "width": 680,
+        "height": 941
+      },
+      {
+        "width": 800,
+        "height": 1107
+      },
+      {
+        "width": 1200,
+        "height": 1661
+      },
+      {
+        "width": 1879,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2629
+      },
+      {
+        "width": 3613,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1879,
+      "study": 3613
+    },
+    "hash": "1c294d0b9270bd0bcf4d2ff89d6e36740f355945ec4b4319dac20f9b4c7daa55",
+    "download": {
+      "full": {
+        "file": "allison-jean-enmu-1977-recto.jpg",
+        "width": 4497,
+        "height": 6223,
+        "bytes": 2074926
+      },
+      "share": {
+        "file": "allison-jean-enmu-1977-recto-2600px.jpg",
+        "width": 1879,
+        "height": 2600,
+        "bytes": 411182
+      }
+    }
+  },
+  "allison-family/allison-jean-enmu-1977-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-enmu-1977-verso-bdf921faa2",
+    "width": 2209,
+    "height": 3104,
+    "sizes": [
+      {
+        "width": 277,
+        "height": 388
+      },
+      {
+        "width": 340,
+        "height": 478
+      },
+      {
+        "width": 680,
+        "height": 956
+      },
+      {
+        "width": 800,
+        "height": 1124
+      },
+      {
+        "width": 1200,
+        "height": 1686
+      },
+      {
+        "width": 1850,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2670
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1850,
+      "study": null
+    },
+    "hash": "bdf921faa21d975ad91ea5f41963b5f32acaf2ae7cf4b8c022890c44bc58ac74",
+    "download": {
+      "full": {
+        "file": "allison-jean-enmu-1977-verso.jpg",
+        "width": 2209,
+        "height": 3104,
+        "bytes": 586863
+      },
+      "share": null
+    }
   },
   "allison-family/allison-jean-family-portrait-2007-recto.jpg": {
     "v": 2,

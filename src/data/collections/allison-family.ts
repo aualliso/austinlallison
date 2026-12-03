@@ -5077,6 +5077,12 @@ export const COLLECTION: Collection = {
           hand: ''
         }
       ],
+      related: [
+        {
+          slug: 'allison-jean-carolyn-trip-1',
+          relation: 'same setting'
+        }
+      ],
       mentions: [ 
       ],
       depicts: [
@@ -5925,6 +5931,12 @@ export const COLLECTION: Collection = {
       inscriptions: [
       ],
       mentions: [ 
+      ],
+      related: [
+        {
+          slug: 'allison-carolyn-sitting-at-desk',
+          relation: 'Taken at same time'
+        }
       ],
       depicts: [
         {
@@ -6989,6 +7001,1118 @@ export const COLLECTION: Collection = {
           basis:
             'Known identity',
           region: { face: 'recto', x: 36.6, y: 40.5, w: 10, h: 18.3 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-bo-evans-2',
+      title: '[Carolyn Allison and Bo Evans at the home of Jean Allison, 1996]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lamb County, Texas',
+      controlNumber: 'J.1.23.4',
+      date: {
+        display: '1996',
+        earliest: 1996,
+        latest: 1996,
+        basis: ['The verso identifies a 1996 date. Nothing objects to this.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-carolyn-bo-evans-2-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-bo-evans-2-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison and Bo Evans standing in the home of Jean Allison in July of 1996.',
+      inscriptions: [
+        {
+          location: "verso",
+          medium: "ink",
+          text: "Bo + Carolyn\n7-5-'96"
+        }
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 49.3, y: 28.3, w: 13.6, h: 12.9 },
+        },
+        {
+          as: 'Bo Evans',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 24.1, y: 25.5, w: 14.8, h: 16.1 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-bo-evans-3',
+      title: '[Carolyn Allison and Bo Evans at the home of Bo Evans]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lubbock, Texas',
+      controlNumber: 'J.1.31.1',
+      date: {
+        display: '[1994-1996]',
+        earliest: 1994,
+        latest: 1996,
+        basis: ['This photograph is undated, but a 1994 to 1996 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-bo-evans-3-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-bo-evans-3-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison and Bo Evans standing in the backyard of Bo Evans.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 65, y: 29.6, w: 10.6, h: 15.6 },
+        },
+        {
+          as: 'Bo Evans',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 40.3, y: 14.3, w: 6.5, h: 12.8 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-color-portrait',
+      title: '[Formal portrait of Carolyn Allison]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lubbock, Texas',
+      controlNumber: 'J.1.28.2',
+      date: {
+        display: '[1994-1996]',
+        earliest: 1994,
+        latest: 1996,
+        basis: ['This photograph is undated, but a 1994 to 1996 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-color-portrait-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-color-portrait-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison posing for a formal portrait.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 19.4, y: 12.8, w: 58, h: 57.9 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-floral-couch',
+      title: '[Carolyn Allison sitting on a floral couch]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'location of photograph unidentified',
+      controlNumber: 'J.1.19.4',
+      date: {
+        display: '[1980-1985]',
+        earliest: 1980,
+        latest: 1985,
+        basis: ['This photograph is undated, but a 1980 to 1985 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-floral-couch-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-floral-couch-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison sitting on a floral couch at an unknown location.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 42.6, y: 21.4, w: 18.1, h: 16.3 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-portrait-1',
+      title: '[Carolyn Allison portrait]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lubbock, Texas',
+      controlNumber: 'J.1.21.4',
+      date: {
+        display: '[1966-1967]',
+        earliest: 1966,
+        latest: 1967,
+        basis: ['This photograph is undated, but a 1966 to 1967 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-portrait-1-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-portrait-1-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 23.3, y: 20.9, w: 48.5, h: 43.2 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-portrait-2',
+      title: '[Carolyn Allison portrait]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lubbock, Texas',
+      controlNumber: 'J.1.29.2',
+      date: {
+        display: '[1966-1967]',
+        earliest: 1966,
+        latest: 1967,
+        basis: ['This photograph is undated, but a 1966 to 1967 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-portrait-2-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-portrait-2-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 21.9, y: 22.3, w: 47.4, h: 42.4 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-portrait-1963',
+      title: '[Carolyn Allison portrait, circa 1963]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lubbock, Texas',
+      controlNumber: 'J.1.5',
+      date: {
+        display: '[1963]',
+        earliest: 1963,
+        latest: 1963,
+        basis: ['This photograph is undated, but a 1963 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-portrait-1963-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-portrait-1963-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 28.9, y: 20.3, w: 47, h: 44.5 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-pucci',
+      title: '[Carolyn Allison with her dog, Pucci]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'location of photograph unidentified',
+      controlNumber: 'J.1.19.1',
+      date: {
+        display: '[1983-1987]',
+        earliest: 1983,
+        latest: 1987,
+        basis: ['This photograph is undated, but a 1983 to 1987 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-pucci-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-pucci-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison with her dog, Pucci, at an unknown location.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 45.5, y: 11.9, w: 30.9, h: 31.3 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-pucci-2',
+      title: '[Carolyn Allison with her dog, Pucci]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'location of photograph unidentified',
+      controlNumber: 'J.1.19.2',
+      date: {
+        display: '[1983-1987]',
+        earliest: 1983,
+        latest: 1987,
+        basis: ['This photograph is undated, but a 1983 to 1987 date is probable'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-pucci-2-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-pucci-2-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison with her dog, Pucci, at an unknown location.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 40.3, y: 17.5, w: 20.5, h: 25.4 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-school-portrait-1',
+      title: '[School portrait of Carolyn Allison, circa 1956-1957]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Muleshoe, Texas',
+      controlNumber: 'J.1.20.2',
+      date: {
+        display: '[1956-1957]',
+        earliest: 1956,
+        latest: 1957,
+        basis: ['This photograph is undated, but it appears in the 1956 yearbook of Muleshoe Elementary School'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-school-portrait-1-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-school-portrait-1-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison sitting for her school picture during the 1956-1957 school year.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 18.8, y: 13.2, w: 55.3, h: 47.1 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-carolyn-sitting-at-desk',
+      title: '[Carolyn Allison sitting at a desk]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'San Antonio, Texas',
+      controlNumber: 'J.1.21.3',
+      date: {
+        display: '[1984-1988]',
+        earliest: 1984,
+        latest: 1988,
+        basis: ['This photograph is undated, but a 1984 to 1988 date is probable.'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-carolyn-sitting-at-desk-recto.jpg',
+      },
+      verso: {
+        file: 'allison-carolyn-sitting-at-desk-verso.jpg',
+      },
+      description:
+        'This photograph depicts Carolyn Allison sitting at a desk in San Antonio, Texas. This photograph was likely taken between 1984 and 1988.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      related: [
+        {
+          slug: 'skogland-veta-sitting-at-desk',
+          relation: 'Taken at same time'
+        }
+      ],
+      depicts: [
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 40.3, y: 38.8, w: 12.2, h: 10.7 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-ethel-sammy-jean-1992',
+      title: '[Ethel, Sammy, and Jean Allison at the retirement party for Jean Allison]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Muleshoe, Texas',
+      controlNumber: 'J.1.18.4',
+      date: {
+        display: '[1992]',
+        earliest: 1992,
+        latest: 1992,
+        basis: ['A 1992 date is on the verso. Nothing objects to this.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-ethel-sammy-jean-1992-recto.jpg',
+      },
+      verso: {
+        file: 'allison-ethel-sammy-jean-1992-verso.jpg',
+      },
+      description:
+        'This photograph depicts Ethel, Sammy, and Jean Allison at the retirement party of Jean Allison in 1992.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: '1992\nSisters + sisters in law\nEthel, Sammy, + Jean'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-lanora-ethel-wells',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 40.5, y: 34.8, w: 10.2, h: 17.5 },
+        },
+        {
+          person: 'allison-sammy-nan-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 50.5, y: 31.8, w: 10.4, h: 16.2 },
+        },
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 66.6, y: 35.9, w: 11, h: 19.4 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-farm-1952',
+      title: '[Allison farm, circa 1952]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lamb County, Texas',
+      controlNumber: 'J.1.1.1',
+      date: {
+        display: '[1952]',
+        earliest: 1952,
+        latest: 1952,
+        basis: ['A 1968 date is on the verso, but the license plate of the truck shows 1952.'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-farm-1952-recto.jpg',
+      },
+      verso: {
+        file: 'allison-farm-1952-verso.jpg',
+      },
+      description:
+        'This photograph depicts the barn on the farm of the Allison\'s from about 1952.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: 'Our farm, 1968'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+      ],
+    },
+    {
+      slug: 'allison-gerald-farm-equipment',
+      title: '[Gerald Allison staning next to a tractor with an implement attached]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lamb County, Texas',
+      controlNumber: 'J.1.12.2',
+      date: {
+        display: '[1955-1960]',
+        earliest: 1955,
+        latest: 1960,
+        basis: ['This photograph is undated. A 1955 to 1960 date is probable'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-gerald-farm-equipment-recto.jpg',
+      },
+      verso: {
+        file: 'allison-gerald-farm-equipment-verso.jpg',
+      },
+      description:
+        'This depicts Gerald Allison standing next to a tractor.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: 'I-N\n3 col H\nHarold Allison (lined through)\nGerald Allison'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-gerald-parker',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 27.8, y: 18.8, w: 8.6, h: 14.7 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-harold-oscar-farm-equipment',
+      title: '[Harold and Oscar Allison standing next to two tractors]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lamb County, Texas',
+      controlNumber: 'J.1.12.1',
+      date: {
+        display: '[1955-1960]',
+        earliest: 1955,
+        latest: 1960,
+        basis: ['This photograph is undated. A 1955 to 1960 date is probable'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-harold-oscar-farm-equipment-recto.jpg',
+      },
+      verso: {
+        file: 'allison-harold-oscar-farm-equipment-verso.jpg',
+      },
+      description:
+        'This depicts Harold and Oscar Allison standing next to two tractors.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: 'I-N\n4 col H\n1950s'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-harold-lamar',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 49.7, y: 22.1, w: 8.5, h: 12.9 },
+        },
+        {
+          person: 'allison-oscar-ingle',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 68.8, y: 24.5, w: 6.9, h: 11.5 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-harold-jean-1980s-1',
+      title: '[Harold and Jean Allison, circa 1980-1985]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'location of photograph unidentified',
+      controlNumber: 'J.1.13.2',
+      date: {
+        display: '[1980-1985]',
+        earliest: 1980,
+        latest: 1985,
+        basis: ['This photograph is undated. A 1980 to 1985 date is probable.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-harold-jean-1980s-1-recto.jpg',
+      },
+      verso: {
+        file: 'allison-harold-jean-1980s-1-verso.jpg',
+      },
+      description:
+        'This depicts Harold and Jean Allison sitting down in an unknown location.',
+      inscriptions: [
+        
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-harold-lamar',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 18.8, y: 26.8, w: 21.3, h: 39.2 },
+        },
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 61.5, y: 32.2, w: 21.9, h: 35.3 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-harold-flight-crew',
+      title: '[Flight crew of Harold Allison]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'location of photograph unidentified',
+      controlNumber: 'J.1.18.1',
+      date: {
+        display: '[1944-1945]',
+        earliest: 1944,
+        latest: 1945,
+        basis: ['This photograph is undated. A 1944 to 1945 date is probable.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-harold-flight-crew-recto.jpg',
+      },
+      verso: {
+        file: 'allison-harold-flight-crew-verso.jpg',
+      },
+      description:
+        'This depicts Harold Allison with his B-17 flight crew circa 1944 or 1945.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: 'Left to Right (Back Row)\n Sgt. Hector J. Trejo - Engineer\n1505 Wyoming St. San Antonio, Tex.\nSgt. Loran L. Wilson - Radio Op.\n216 North College, Waxahachie, Tex.\nSgt. Ralph L. Handy - Armorer\n1032 Swinney Ave. Fort Wayne, Ind.\nCpl. Stanley G. Waisath - Ball Gunner\n1612 Des Moines St. Keokuk, Iowa\nCpl. Vernette E. "Bud" Conner - Tail\nRt.1 Belknap, Iowa\n(Front Row)\nLt. Robert C. Hoffman - Pilot\n788 Cherry Ave. Long Beach, Calif.\nLt. George J. Panfely - Navigator\n38 West Monroe St. Little Falls, N.Y.\nF/O Edward F. Levanda - Bombarier\nLt. Harold Allison - 2nd from left front\nco-pilot.'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-harold-lamar',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 35.8, y: 48.3, w: 6, h: 9 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-harold-jean-mi-tierra-1985',
+      title: '[Harold and Jean Allison standing in front of the Mi Tierra Cafe and Bakery in San Antonio]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'San Antonio, Texas',
+      controlNumber: 'J.1.17.2',
+      date: {
+        display: '1985',
+        earliest: 1985,
+        latest: 1985,
+        basis: ['A date of June 2, 1985 is on the verso.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-harold-jean-mi-tierra-1985-recto.jpg',
+      },
+      verso: {
+        file: 'allison-harold-jean-mi-tierra-1985-verso.jpg',
+      },
+      description:
+        'This depicts Harold and Jean Allison standing in front of the Mi Tierra Cafe and Bakery in San Antonio, Texas in June of 1985.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: '6-2-85\nHarold + Jean\n S.A., TX'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-harold-lamar',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 33.7, y: 32.8, w: 8.1, h: 14.2 },
+        },
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 44.4, y: 35.8, w: 10.3, h: 15.4 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-harold-military-portrait',
+      title: '[Harold Allison military portrait]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Fort Worth, Texas',
+      controlNumber: 'J.1.33',
+      date: {
+        display: '[1944-1945]',
+        earliest: 1944,
+        latest: 1945,
+        basis: ['This photograph is undated, but it is likely from 1944 or 1945 during the time Harold was in Fort Worth, Texas, for flight training.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-harold-military-portrait-recto.jpg',
+      },
+      verso: {
+        file: 'allison-harold-military-portrait-verso.jpg',
+      },
+      description:
+        'This depicts Harold Allison posing for a formal portrait while he was stationed in Fort Worth, Texas.',
+      inscriptions: [
+
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-harold-lamar',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 24.6, y: 18.1, w: 57.3, h: 51.5 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jack-1962',
+      title: '[Jack Allison school picture, 1962-1963]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Muleshoe, Texas',
+      controlNumber: 'J.1.18.2',
+      date: {
+        display: '[1962-1963]',
+        earliest: 1962,
+        latest: 1962,
+        basis: ['The verso has a 1962-1963 date on it. Nothing objects to this.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jack-1962-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jack-1962-verso.jpg',
+      },
+      description:
+        'This depicts Jack Allison in his 1962-1963 school year portrait.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'pencil',
+          text: '62-63\nJack Allison'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-jack-william',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 26.3, y: 13.1, w: 54.7, h: 48.8 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jack-calf-2',
+      title: '[Jack Allison with a show calf at the barn, circa 1969-1970]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lamb County, Texas',
+      controlNumber: 'J.1.16.2',
+      date: {
+        display: '[1969-1970]',
+        earliest: 1969,
+        latest: 1970,
+        basis: ['This photograph is undated, but it is likely from 1969 or 1970.'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'allison-jack-calf-2-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jack-calf-2-verso.jpg',
+      },
+      description:
+        'This depicts Jack Allison with his show calf at the Allison barn.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-jack-william',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 71.1, y: 31.5, w: 10.6, h: 9.5 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jack-school-portrait-1',
+      title: '[Jack Allison school picture, 1959-1960]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Muleshoe, Texas',
+      controlNumber: 'J.1.20.4',
+      date: {
+        display: '[1959-1960]',
+        earliest: 1959,
+        latest: 1960,
+        basis: ['This photograph is undated but another of this same photograph has a 1959-1960 date on it.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jack-school-portrait-1-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jack-school-portrait-1-verso.jpg',
+      },
+      description:
+        'This depicts Jack Allison in his 1959-1960 school year portrait at Richland Hills Elementary School in Muleshoe, Texas.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-jack-william',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 21.5, y: 13.3, w: 54.3, h: 48.9 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jack-senior-portrait-1971',
+      title: '[Jack Allison senior portrait, 1970-1971]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Muleshoe, Texas',
+      controlNumber: 'J.1.6',
+      date: {
+        display: '[1970-1971]',
+        earliest: 1970,
+        latest: 1971,
+        basis: ['The verso has a 1971 date on it, but this could have been taken earlier in 1970.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jack-senior-portrait-1971-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jack-senior-portrait-1971-verso.jpg',
+      },
+      description:
+        'This depicts Jack Allison in his senior portrait for Muleshoe High School.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: 'Jack Allison (17) 1971\nSenior Picture\nDied June 22, 1973'
+        }
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-jack-william',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 26.3, y: 10.4, w: 51.7, h: 50.3 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jean-at-carolyns',
+      title: '[Jean Allison at Carolyn\'s house]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lubbock, Texas',
+      controlNumber: 'J.1.16.4',
+      date: {
+        display: '[1990-1992]',
+        earliest: 1990,
+        latest: 1992,
+        basis: ['This photograph is undated, but it was likely taken between 1990 and 1992'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jean-at-carolyns-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jean-at-carolyns-verso.jpg',
+      },
+      description:
+        'This depicts Jean Allison sitting on the couch at Carolyn\'s house. The artwork in the background indicate this was at Carolyn\'s.',
+      inscriptions: [
+        
+      ],
+      mentions: [ 
+      ],
+      related: [
+      ],
+      depicts: [
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 31.9, y: 21.6, w: 19.3, h: 22.8 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jean-carolyn-trip-1',
+      title: '[Carolyn and Jean Allison while on a trip]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'location of photograph unidentified',
+      controlNumber: 'J.1.16.3',
+      date: {
+        display: '[1992-1994]',
+        earliest: 1992,
+        latest: 1994,
+        basis: ['This photograph is undated, but it was likely taken between 1992 and 1994'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jean-carolyn-trip-1-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jean-carolyn-trip-1-verso.jpg',
+      },
+      description:
+        'This depicts Jean Allison and Carolyn Allison standing on a wooden porch while on a trip to an unknown location. A similar photo exists of Veta and Carolyn at the same location at the same time. See related photograph links below.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      related: [
+        {
+          slug: 'allison-carolyn-veta-skogland-1',
+          relation: 'Same setting'
+        }
+      ],
+      depicts: [
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 56.7, y: 22.9, w: 15.1, h: 17.3 },
+        },
+        {
+          person: 'allison-carolyn',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 36.9, y: 26.7, w: 14.5, h: 14.9 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jean-christmas-1980s',
+      title: '[Jean Allison during Christmas in the 1980s]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Lamb County, Texas',
+      controlNumber: 'J.1.24.1',
+      date: {
+        display: '[1980-1985]',
+        earliest: 1980,
+        latest: 1985,
+        basis: ['This photograph is undated, but it was likely taken between 1980 and 1985'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jean-christmas-1980s-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jean-christmas-1980s-verso.jpg',
+      },
+      description:
+        'This depicts Jean Allison standing in her living room at her home in Lamb County, Texas. This was taken around Christmas during some year during the 1980s.',
+      inscriptions: [
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 44.3, y: 19.9, w: 20, h: 34.2 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jean-enmu-1977',
+      title: '[Jean Allison while a student at Eastern New Mexico University]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Portales, New Mexico',
+      controlNumber: 'J.1.17.1',
+      date: {
+        display: '[1977]',
+        earliest: 1977,
+        latest: 1977,
+        basis: ['A July 1977 date is on the verso. Nothing objects to this.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jean-enmu-1977-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jean-enmu-1977-verso.jpg',
+      },
+      description:
+        'This depicts Jean Allison sitting for a formal portait while she was a student or graduate at Eastern New Mexico University in 1977.',
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink',
+          text: 'July 1977\nJean Allison\n Graduate of\nENMU'
+        }
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 29.4, y: 20.1, w: 41.4, h: 43.7 },
         }
       ],
     },
