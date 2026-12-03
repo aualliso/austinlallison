@@ -251,7 +251,7 @@ const registry = SERIES;
       reader they exist. Clicking bare desk focuses it too. */}
   <section
     id="workspace-viewport"
-    class="w-full h-[100dvh] overflow-hidden bg-plat-desk text-iron select-none cursor-grab active:cursor-grabbing relative touch-none"
+    class="desk-lit w-full h-[100dvh] overflow-hidden text-iron select-none cursor-grab active:cursor-grabbing relative touch-none"
     aria-label={`${gallery.title} — mount desk`}
     aria-describedby="desk-help"
     tabindex="0"
@@ -293,6 +293,23 @@ const registry = SERIES;
             </div>
           ) : null,
         )}
+
+      {/* The light each print throws on the desk (glow.ts). One layer
+          under all the plates, not a pseudo-element on each: every plate
+          is its own stacking context, so a glow drawn on one would wash
+          over its neighbours' prints. */}
+      <div id="desk-glow" aria-hidden="true">
+        {plates.map((plate) => {
+          const h = Math.round(plate.w * (plate.img.height / plate.img.width)) + 48;
+          return (
+            <span
+              class="glow"
+              data-index={plate.index}
+              style={`left:${Math.round(plate.x - plate.w * 0.8)}px; top:${Math.round(plate.y - h * 0.9)}px; width:${Math.round(plate.w * 2.6)}px; height:${Math.round(h * 2.8)}px;`}
+            />
+          );
+        })}
+      </div>
 
       {/* A LINK to the plate record, not a button. Without script it
           simply goes there — which is also what a crawler, an archive
@@ -603,6 +620,73 @@ const registry = SERIES;
 
 <style is:global>
 
+  /* ── THE LIT DESK ───────────────────────────────────────────────
+     A dark light table. The surface itself is near-black with a faint
+     lamp over the middle of the screen (on the viewport, so it stays
+     put while the board pans); the colour on it comes from the prints
+     (#desk-glow, glow.ts). */
+  .desk-lit {
+    --desk: #141311;
+    --desk-ink: rgba(240, 234, 222, 0.72);
+    --desk-muted: rgba(240, 234, 222, 0.52);
+    background-color: var(--desk);
+    background-image:
+      radial-gradient(ellipse 85% 75% at 50% 46%, rgba(255, 246, 228, 0.045), transparent 70%),
+      radial-gradient(ellipse 130% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+    color-scheme: dark;
+  }
+
+  #desk-glow { position: absolute; inset: 0; pointer-events: none; }
+
+  /* Each glow is two soft pools, sky over ground, added like light
+     (screen) where neighbours overlap. No filter: blur on forty
+     elements under a transformed board is what makes panning stutter;
+     a radial gradient that fades to nothing is already soft. Before
+     its colours are read every glow is a dim warm neutral, so a desk
+     whose photographs cannot be read is still lit. */
+  .glow {
+    --glow-sky: hsl(36 30% 48%);
+    --glow-ground: hsl(28 34% 44%);
+    position: absolute;
+    /* eased falloff: a straight fade to transparent leaves a visible
+       rim where the slope stops (Mach banding) */
+    background:
+      radial-gradient(ellipse 50% 40% at 50% 38%,
+        color-mix(in oklab, var(--glow-sky) 80%, transparent) 0%,
+        color-mix(in oklab, var(--glow-sky) 46%, transparent) 30%,
+        color-mix(in oklab, var(--glow-sky) 18%, transparent) 58%,
+        color-mix(in oklab, var(--glow-sky) 5%, transparent) 80%,
+        transparent 100%),
+      radial-gradient(ellipse 50% 42% at 50% 62%,
+        color-mix(in oklab, var(--glow-ground) 84%, transparent) 0%,
+        color-mix(in oklab, var(--glow-ground) 50%, transparent) 30%,
+        color-mix(in oklab, var(--glow-ground) 20%, transparent) 58%,
+        color-mix(in oklab, var(--glow-ground) 5%, transparent) 80%,
+        transparent 100%);
+    mix-blend-mode: screen;
+    opacity: 0.34;
+    transition: opacity 600ms ease;
+  }
+  .glow[data-lit='true'] { opacity: 0.72; }
+  .glow[data-hot] { opacity: 1; transition-duration: 250ms; }
+
+  /* What sits on the desk, re-inked for a dark surface. The mounts stay
+     paper: prints on a light table. */
+  .desk-lit .plate .print-front {
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 22px 44px -14px rgba(0, 0, 0, 0.75);
+  }
+  .desk-lit .plate > span:last-child { color: var(--desk-muted); }
+  .desk-lit .plate > span:last-child > span:first-child { color: var(--desk-ink); }
+  .desk-lit .sheet-title {
+    color: rgba(240, 234, 222, 0.5);
+    border-bottom-color: rgba(240, 234, 222, 0.16);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow { transition: none; }
+  }
+
 html, body {
   overflow-x: hidden;
   overscroll-behavior-x: none;
@@ -777,6 +861,13 @@ html, body {
     inset: 0;
     transform: rotateY(180deg);
   }
+  /* The CONTAINER for the back's writing is the face it sits on, sized
+     in both directions, so the writing can be measured against the
+     card's SHORTER side: a 5:1 panorama by its height, a tall print by
+     its width. Measured against width alone, a panorama's writing came
+     out three times too big for the card and ran into itself. */
+  .print-back,
+  #lightbox-verso { container-type: size; }
   /* Held: lifted off the paper, its shadow falling away and softening. */
   .plate.is-lifted {
     transform: translateY(-10px) scale(1.02);
@@ -802,19 +893,18 @@ html, body {
      The signature is inked in the home page's stamp oxblood; set
      --color-oxblood in global.css to that exact value and both match. */
   .verso {
-    container-type: inline-size;
     position: relative;
     display: block;
     box-sizing: border-box;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    /* PERCENT, not cqi. Container units on the container itself can't see
-       it — they fall back to the WINDOW's width — so a cqi padding grew
-       with the screen and crushed the card's inside (179px a side on a
-       2560px display, leaving the writing 42px). Percent padding is
-       relative to the card's own width, which is what was meant. */
-    padding: 6% 7%;
+    /* Every size below is min(Xcqi, 1.5·Xcqb): X% of the card's width,
+       or the same thing measured against its height for a card of the
+       usual 3:2 — whichever is SMALLER. A 3:2 card looks exactly as
+       designed; a panorama is sized by its height and a portrait by its
+       width. The container is the face this sits in (see .print-back). */
+    padding: min(6cqi, 9cqb) min(7cqi, 10.5cqb);
     border: 1px solid #DDD6C6;
     color: #5B5650;
     font-family: 'Nothing You Could Do', 'Bradley Hand', cursive;
@@ -828,11 +918,11 @@ html, body {
   }
   .verso--scan { padding: 0; }
   .verso-scan { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .verso-title { display: block; font-size: 5.4cqi; line-height: 1.25; max-width: 58%; }
-  .verso-line { display: block; font-size: 3.6cqi; line-height: 1.35; margin-top: 1.6cqi; max-width: 58%; }
-  .verso-note { display: block; font-size: 3.4cqi; line-height: 1.4; margin-top: 3.4cqi; max-width: 58%; }
-  .verso-no { position: absolute; left: 7cqi; bottom: 5cqi; font-size: 3.8cqi; }
-  .verso-series { position: absolute; right: 7cqi; bottom: 5cqi; font-size: 3.1cqi; color: #6E6962; max-width: 58%; text-align: right; }
+  .verso-title { display: block; font-size: min(5.4cqi, 8.1cqb); line-height: 1.25; max-width: 58%; }
+  .verso-line { display: block; font-size: min(3.6cqi, 5.4cqb); line-height: 1.35; margin-top: min(1.6cqi, 2.4cqb); max-width: 58%; }
+  .verso-note { display: block; font-size: min(3.4cqi, 5.1cqb); line-height: 1.4; margin-top: min(3.4cqi, 5.1cqb); max-width: 58%; }
+  .verso-no { position: absolute; left: min(7cqi, 10.5cqb); bottom: min(5cqi, 7.5cqb); font-size: min(3.8cqi, 5.7cqb); }
+  .verso-series { position: absolute; right: min(7cqi, 10.5cqb); bottom: min(5cqi, 7.5cqb); font-size: min(3.1cqi, 4.65cqb); color: #6E6962; max-width: 72%; text-align: right; }
   /* The signature, from public/signature.svg, used as a MASK so the ink
      colour comes from here rather than from whatever fill the file has:
      oxblood, like the home page's stamp. Only the drawing's shape is
@@ -841,9 +931,9 @@ html, body {
      artwork's own viewBox. */
   .verso-sign {
     position: absolute;
-    right: 6cqi;
-    top: 5cqi;
-    width: 34cqi;
+    right: min(6cqi, 9cqb);
+    top: min(5cqi, 7.5cqb);
+    width: min(34cqi, 51cqb);
     aspect-ratio: 3531 / 1209;
     transform: rotate(-4deg);
     background: color-mix(in srgb, var(--color-oxblood, #7A2E26) 85%, transparent);

@@ -12,6 +12,7 @@
  *   turn.ts      holding a plate on the desk and turning it face-down
  *   verso.ts     the back of a print, for both
  *   pageZoom.ts  handing pinch back while the page itself is zoomed
+ *   glow.ts      the light each print throws on the dark desk
  *
  * The page works without any of this: plates are links to their plate
  * records and the desk scrolls (see the <noscript> rules in
@@ -25,6 +26,7 @@ import { createInput } from './input';
 import { createLightbox } from './lightbox';
 import { createDeskTurn } from './turn';
 import { watchPageZoom } from './pageZoom';
+import { createGlow } from './glow';
 import type { PlateRecord, SheetRecord, View } from './types';
 
 const readJson = <T>(id: string, fallback: T): T => {
@@ -77,6 +79,7 @@ export function initLightTable() {
   });
 
   const hud = createHud(board, signal);
+  createGlow(table, signal);
 
   // created below; the board's input only asks whether it's open
   let lightboxOpen = () => false;

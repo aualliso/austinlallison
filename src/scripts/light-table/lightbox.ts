@@ -95,10 +95,47 @@ export function createLightbox(o: {
   let bakeTimer = 0;
   let closeTimer = 0;
 
+  /* ── THE PRINT'S OWN SIZE ──────────────────────────────────────
+     The <img> carries width/height attributes so it holds its shape
+     before the file lands — but those make its BOX as wide as the full
+     file, and max-height then letterboxes the picture inside it. A tall
+     photograph on a short screen came out as a wide box with the picture
+     in the middle: white mat bulging out at both sides, and a back (which
+     copies the box) nearly square. So the box is fitted to the picture
+     itself — contain-fit of the real aspect into the stage, plus the mat
+     — and that fitted size is the print's resting size. */
+  let fitW = 0;
+  let fitH = 0;
+
+  const fitBox = (fromRecord = false) => {
+    const rec = plates[current];
+    // right after a new src the element can still report the LAST file's
+    // size, so before load the record's own dimensions are the truth
+    const nw = (!fromRecord && img.naturalWidth) || rec.w;
+    const nh = (!fromRecord && img.naturalHeight) || rec.h;
+    const host = img.parentElement;
+    if (!nw || !nh || !host) return;
+    const cs = getComputedStyle(img);
+    const px = (v: string) => parseFloat(v) || 0;
+    const mx = px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
+    const my = px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
+    const k = Math.min((host.clientWidth - mx) / nw, (host.clientHeight - my) / nh, 1);
+    if (!(k > 0)) return;
+    fitW = Math.round(nw * k + mx);
+    fitH = Math.round(nh * k + my);
+    if (!baked) {
+      img.style.width = `${fitW}px`;
+      img.style.height = `${fitH}px`;
+    }
+  };
+
   const unbake = () => {
     if (!baked) return;
     baked = false;
-    for (const p of ['width', 'height', 'maxWidth', 'maxHeight', 'flexShrink'] as const) img.style[p] = '';
+    for (const p of ['maxWidth', 'maxHeight', 'flexShrink'] as const) img.style[p] = '';
+    // back to the print's resting size, not to the attribute-sized box
+    img.style.width = fitW ? `${fitW}px` : '';
+    img.style.height = fitH ? `${fitH}px` : '';
   };
 
   const measure = () => {
@@ -292,6 +329,9 @@ export function createLightbox(o: {
     }
     img.classList.add('is-loading');
     img.src = rec.full;
+    // fitted from the record's own dimensions now, so it holds the right
+    // shape before the file lands; refined from the real file on load
+    fitBox(true);
     img.alt = rec.title;
 
     if (titleEl) {
@@ -342,6 +382,7 @@ export function createLightbox(o: {
     'load',
     () => {
       img.classList.remove('is-loading');
+      fitBox();
       measure();
       applyLb();
       placeVerso();
@@ -588,6 +629,7 @@ export function createLightbox(o: {
     'resize',
     () => {
       if (!isOpen()) return;
+      fitBox();
       measure();
       applyLb();
       placeVerso();
