@@ -13,6 +13,8 @@
  *   verso.ts     the back of a print, for both
  *   pageZoom.ts  handing pinch back while the page itself is zoomed
  *   glow.ts      the light each print throws on the dark desk
+ *   room.ts      the room's own light, from Lubbock's sky (src/lib/room.ts)
+ *   arrange.ts   dev server only: move and resize prints, save to photography.ts
  *
  * The page works without any of this: plates are links to their plate
  * records and the desk scrolls (see the <noscript> rules in
@@ -27,6 +29,7 @@ import { createLightbox } from './lightbox';
 import { createDeskTurn } from './turn';
 import { watchPageZoom } from './pageZoom';
 import { createGlow } from './glow';
+import { createRoom } from './room';
 import type { PlateRecord, SheetRecord, View } from './types';
 
 const readJson = <T>(id: string, fallback: T): T => {
@@ -79,6 +82,7 @@ export function initLightTable() {
   });
 
   const hud = createHud(board, signal);
+  createRoom(signal);
   createGlow(table, signal);
 
   // created below; the board's input only asks whether it's open
@@ -110,13 +114,42 @@ export function initLightTable() {
     signal,
   });
 
+  /* BACK ON THE DESK. The desk is the index of the series, so closing
+     the viewer leaves you at the plate you were last looking at: if it
+     is off-screen the desk glides to it, and its glow flares once so the
+     eye lands on it. Without this, stepping through ten plates and
+     closing drops you back where you started, nowhere near them. */
+  const findOnDesk = (i: number) => {
+    const el = table.querySelector<HTMLElement>(`.plate[data-index="${i}"]`);
+    if (!el) return;
+    const { view } = board;
+    const { top, left } = board.insets();
+    const M = 24;
+    const x0 = view.x + el.offsetLeft * view.s;
+    const y0 = view.y + el.offsetTop * view.s;
+    const x1 = x0 + el.offsetWidth * view.s;
+    const y1 = y0 + el.offsetHeight * view.s;
+    const inView = x0 >= left + M && y0 >= top + M && x1 <= viewport.clientWidth - M && y1 <= viewport.clientHeight - M;
+    if (!inView) board.glidePanTo(el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2);
+    const glow = document.querySelector<HTMLElement>(`#desk-glow .glow[data-index="${i}"]`);
+    if (glow && !reduceMotion) {
+      glow.classList.remove('is-found');
+      void glow.offsetWidth; // restart the flare if it is still running
+      glow.classList.add('is-found');
+      glow.addEventListener('animationend', () => glow.classList.remove('is-found'), { once: true });
+    }
+  };
+
   const lightbox = createLightbox({
     modal,
     table,
     plates,
     wasDrag: input.wasDrag,
     isFaceDown: deskTurn.isFaceDown,
-    onClose: (i, down) => deskTurn.setFaceDown(i, down, false),
+    onClose: (i, down) => {
+      deskTurn.setFaceDown(i, down, false);
+      findOnDesk(i);
+    },
     series,
     photographer,
     reduceMotion,
@@ -135,6 +168,15 @@ export function initLightTable() {
     signal,
     runLod: lod.run,
   });
+
+  /* ARRANGE MODE, on the dev server only. The DEV guard is a constant
+     at build time, so this import and the whole of arrange.ts are left
+     out of the live site. */
+  if (import.meta.env.DEV) {
+    import('./arrange').then(({ createArrange }) => {
+      if (!signal.aborted) createArrange({ board, table, viewport, signal });
+    });
+  }
 
   let resizeTimer = 0;
   window.addEventListener(

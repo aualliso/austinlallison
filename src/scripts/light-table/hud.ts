@@ -1,57 +1,16 @@
 /**
  * src/scripts/light-table/hud.ts — THE FIELD NOTEBOOK
  *
- * The collapsible notebook, its `fit board` button and the sheet rail.
- * Collapsed by default on a phone and on any short viewport (a landscape
- * phone is wide enough for `md:` but has no height for the full body).
+ * A compact card now, at every size: the series, its sheets, `fit board`
+ * and one exit. Nothing opens or closes, so there is no toggle here — only
+ * the two buttons, and the first-visit hint along the bottom of the desk.
  */
 import type { Board } from './board';
-import { NARROW_PX } from './board';
+
+const HINT_KEY = 'lt-desk-hint';
 
 export function createHud(board: Board, signal: AbortSignal) {
-  const hud = document.getElementById('hud-overlay');
-  const toggle = document.getElementById('hud-toggle');
-  const body = document.getElementById('hud-collapsible');
-  const help = document.getElementById('mobile-instructions');
-  const toggleText = document.getElementById('toggle-text');
-  const toggleIcon = document.getElementById('toggle-icon');
   const sig = { signal };
-
-  const isOpen = () => hud?.getAttribute('data-expanded') === 'true';
-
-  const setHud = (open: boolean) => {
-    hud?.setAttribute('data-expanded', String(open));
-    toggle?.setAttribute('aria-expanded', String(open));
-    body?.classList.toggle('hidden', !open);
-    // `flex`, not the default block, or the dot won't align
-    help?.classList.toggle('hidden', !open);
-    help?.classList.toggle('flex', open);
-    if (toggleText) toggleText.textContent = open ? 'close' : 'info';
-    if (toggleIcon) toggleIcon.style.transform = open ? 'rotate(45deg)' : 'rotate(0deg)';
-    /* The notebook changed height, so the band beside it did too. Next
-       frame, so the rect is read after layout. */
-    requestAnimationFrame(() => {
-      board.measureInset();
-      board.commit();
-    });
-  };
-
-  /** Shut the notebook when the reader starts working the board — on a
-      compact screen only, where it covers the desk. */
-  const collapse = () => {
-    const compact =
-      window.innerWidth < NARROW_PX || window.matchMedia('(max-height: 560px)').matches;
-    if (compact && isOpen()) setHud(false);
-  };
-
-  toggle?.addEventListener(
-    'click',
-    (e) => {
-      e.stopPropagation();
-      setHud(!isOpen());
-    },
-    sig,
-  );
 
   document.getElementById('btn-fit')?.addEventListener(
     'click',
@@ -69,10 +28,64 @@ export function createHud(board: Board, signal: AbortSignal) {
       if (!mark) return;
       e.stopPropagation();
       board.glideToSheet(Number(mark.dataset.sheet));
-      collapse();
     },
     sig,
   );
 
-  return { collapse };
+  /* The notebook's height is set by its words and the fonts arriving, so
+     measure the band beside it once layout has settled. */
+  const remeasure = () =>
+    requestAnimationFrame(() => {
+      board.measureInset();
+      board.commit();
+    });
+  remeasure();
+  document.fonts?.ready.then(() => {
+    if (!signal.aborted) remeasure();
+  });
+
+  /* ── HOW TO USE THE DESK, ONCE ──────────────────────────────────────
+     Shown until the reader first drags, zooms, taps or presses a key on
+     the desk; then it fades and never comes back on this browser. With no
+     storage (private mode that refuses it) it shows each visit and still
+     leaves at the first touch. */
+  const hint = document.getElementById('desk-hint');
+  const viewport = document.getElementById('workspace-viewport');
+  let seen = false;
+  try {
+    seen = localStorage.getItem(HINT_KEY) === '1';
+  } catch {
+    /* storage refused */
+  }
+
+  if (hint && !seen) {
+    hint.hidden = false;
+    const done = new AbortController();
+    const dismiss = () => {
+      done.abort();
+      try {
+        localStorage.setItem(HINT_KEY, '1');
+      } catch {
+        /* storage refused */
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        hint.hidden = true;
+        return;
+      }
+      hint.classList.add('is-leaving');
+      window.setTimeout(() => {
+        hint.hidden = true;
+      }, 650);
+    };
+    // leaving the page ends the listeners too (AbortSignal.any is too new for older Safari)
+    signal.addEventListener('abort', () => done.abort(), { once: true });
+    const opts = { signal: done.signal, passive: true };
+    viewport?.addEventListener('pointerdown', dismiss, opts);
+    viewport?.addEventListener('wheel', dismiss, opts);
+    window.addEventListener('keydown', dismiss, opts);
+  }
+
+  /* input.ts still asks the notebook to get out of the way when work
+     starts; a card this small never needs to. */
+  return { collapse: () => {} };
 }

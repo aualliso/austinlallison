@@ -48,7 +48,6 @@ import {
   getGallery,
   LICENSE_EMAIL,
   PHOTOGRAPHER,
-  SERIES,
   plateLine,
 } from '../../data/photography';
 
@@ -65,7 +64,30 @@ const { plates, bounds, eager, sheets } = gallery;
    unnamed sheet is the ordinary case and looks exactly as it did before
    any of this existed. */
 const hasSheets = sheets.length > 1 || (sheets[0]?.label ?? '') !== '';
-const registry = SERIES;
+
+/* ── THE MOUNT'S SIZE ──────────────────────────────────────────────
+   A framer sizes a mount from the print's overall size, not from one
+   edge. Taking it from the width alone (the old 4% / 6.2% percent
+   padding) gave a 5:1 panorama a frame a third the height of its
+   picture, and a 9:16 portrait a thinner one than the landscape beside
+   it. The square root of width x height is the print's size whatever
+   its shape: a 3:2 landscape lands within a pixel of what it had, a
+   portrait gets the margins of a landscape of the same area, and a
+   panorama gets margins in proportion to the picture rather than to
+   its length.
+
+   Board pixels, so the mount scales with the zoom like everything
+   else. EQUAL ON ALL FOUR SIDES: a framer's deeper foot corrects for a
+   print hung on a wall, and these lie on a desk, where a heavier bottom
+   only reads as a mis-cut mount. MAT_FOOT is kept so a slight foot
+   (1.15) is one number away. */
+const MAT = 0.049;
+const MAT_FOOT = 1;
+function matVars(p: { w: number; img: { width: number; height: number } }) {
+  const h = p.w * (p.img.height / p.img.width);
+  const m = Math.max(6, MAT * Math.sqrt(p.w * h));
+  return `--mat:${m.toFixed(1)}px; --mat-foot:${(m * MAT_FOOT).toFixed(1)}px;`;
+}
 ---
 
 {/* bleed AND hideNav, both load-bearing.
@@ -82,9 +104,9 @@ const registry = SERIES;
     pins itself over the top of the desk. Keeping it would mean
     measuring --header-h here too, to preserve a frame this page does
     not use: the light table is a place you go INTO, it already carries
-    a complete navigation of its own — close album to leave, the
-    registry to change series, a link to the plate index — and two
-    exits sitting near each other only asks which one is real. hideFoot
+    a complete navigation of its own — one way back to the album, which
+    is the index of every series — and two exits sitting near each other
+    only asks which one is real. hideFoot
     was already declaring half of this. */}
 <Layout
   title={`${gallery.title} | Austin Allison`}
@@ -92,6 +114,49 @@ const registry = SERIES;
   hideNav={true}
   hideFoot={true}
 >
+  {/* THE ROOM BEFORE FIRST PAINT. The module that keeps the room in step
+      with the sky (scripts/light-table/room.ts) lands after the desk has
+      painted, so without this the desk would open in the stylesheet's
+      fallback and then change colour under the reader.
+
+      Two sources, best first. Coming from the album, the album has just
+      dimmed its own desk to the room and left the exact values in
+      sessionStorage, so the two pages meet on the same colour to the
+      digit. Otherwise only the surface colour is worked out here, from
+      the header's own short solar-altitude formula; the gradients and
+      shadows follow a few milliseconds later from the module.
+
+      KEEP IN STEP with ROOM_DAY / ROOM_NIGHT and nightness() in
+      src/lib/room.ts — this copy cannot import it. */}
+  <script is:inline>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var raw = sessionStorage.getItem('lt-room');
+        if (raw) {
+          var h = JSON.parse(raw);
+          sessionStorage.removeItem('lt-room');
+          if (h && h.vars && Date.now() - h.ts < 600000) {
+            for (var k in h.vars) root.style.setProperty(k, h.vars[k]);
+            return;
+          }
+        }
+      } catch (e) { /* storage denied: compute instead */ }
+      var d = new Date(), rad = Math.PI / 180, LAT = 33.5779, LON = -101.8552;
+      var doy = Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 86400000);
+      var g = (2 * Math.PI / 365) * (doy - 1);
+      var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+      var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+      var tsm = (((d.getUTCHours() * 60 + d.getUTCMinutes() + eq + 4 * LON) % 1440) + 1440) % 1440;
+      var ha = (tsm / 4 - 180) * rad, phi = LAT * rad;
+      var alt = Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(ha)) / rad;
+      var t = Math.max(0, Math.min(1, (3 - alt) / 13)), n = t * t * (3 - 2 * t);
+      var day = [112, 104, 92], night = [13, 16, 23];
+      var c = day.map(function (v, i) { return Math.round(v + (night[i] - v) * n); });
+      root.style.setProperty('--room-desk', 'rgb(' + c.join(' ') + ')');
+      root.style.setProperty('--room-glow', (0.2 + 0.6 * n).toFixed(3));
+    })();
+  </script>
   <!-- ── field notebook (fixed HUD) ────────────────────────────────
        A SIBLING of #workspace-viewport, not a child. touch-action is
        intersected down the ancestor chain, and the desk carries
@@ -100,140 +165,82 @@ const registry = SERIES;
 
        FIRST in the source, though it's fixed and the order changes
        nothing on screen: a keyboard or screen-reader visitor meets the
-       series, its sheets and the way out before forty plates, not after. -->
+       series, its sheets and the way out before forty plates, not after.
+
+       ONLY WHAT BELONGS TO THIS DESK. It used to carry the registry of
+       every series and a link to the plate index as well, always open,
+       384 x 470 over the top-left of the desk. Those are ways OFF the
+       desk, and the album already is the index of the series; listing
+       them here meant every desk loaded every series and changed when
+       one was added. Now: the series, its places, its sheets, Fit board
+       — and one exit, which lands on this series' own pane in the album
+       however the reader arrived. On a phone it is one line. -->
   <div
     id="fixed-hud-container"
-    class="fixed top-4 left-4 right-4 md:top-8 md:left-8 md:right-8 z-50 flex justify-between items-start pointer-events-none gap-4"
+    class="fixed top-2.5 left-2.5 right-2.5 md:top-8 md:left-8 md:right-8 z-50 flex justify-between items-start pointer-events-none gap-2 md:gap-4"
   >
-    <div
-      id="hud-overlay"
-      data-expanded="false"
-      class="pointer-events-auto w-full bg-canvas p-4 md:p-6 border border-llano/70 shadow-md transition-all duration-300 flex flex-col gap-1.5"
-    >
-      <div class="flex items-start justify-between gap-3">
-        <span class="font-serif text-lg md:text-2xl text-iron/60">
-          Series {gallery.number}.
+    <div id="hud-overlay" class="pointer-events-auto min-w-0">
+      <div class="hud-head">
+        <span class="hud-no font-serif" aria-hidden="true">
+          <span class="hidden md:inline">Series </span>{gallery.number}.
         </span>
-        <button
-          id="hud-toggle"
-          type="button"
-          class="md:hidden font-mono text-[10px] uppercase tracking-widest text-iron/70 hover:text-caprock transition-colors flex items-center gap-1 focus:outline-none shrink-0"
-          aria-expanded="false"
-          aria-controls="hud-collapsible"
-        >
-          <span id="toggle-text">info</span>
-          <span id="toggle-icon" class="transition-transform duration-300 inline-block">+</span>
-        </button>
+        <h1 class="hud-title font-serif text-caprock">
+          <span class="sr-only">Series {gallery.number}. </span>{gallery.title}
+        </h1>
       </div>
 
-      <h1 class="font-serif text-lg md:text-2xl font-light tracking-tight text-caprock leading-tight">
-        {gallery.title}
-      </h1>
+      <div class="hud-row">
+        <p class="hud-region font-mono uppercase">{gallery.region}</p>
 
-      <p class="font-mono text-[10px] uppercase tracking-widest text-iron/70">
-        {gallery.region}
-      </p>
-
-      {/* Above the fold on purpose. The collapsible below is shut on a
-          phone, and once a series is spread over sheets this is its
-          primary navigation — not a detail to go looking for. */}
-      {hasSheets && (
-        <nav
-          id="sheet-rail"
-          class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 pt-3 border-t border-llano/60"
-          aria-label="Sheets"
-        >
-          <span class="font-mono text-[10px] uppercase tracking-widest text-iron/60 w-full">
-            Sheets
-          </span>
-          {sheets.map((sh) => (
-            <button
-              type="button"
-              class="sheet-mark font-mono text-[10px] text-redbed hover:text-caprock transition-colors text-left inline-flex items-center min-h-[30px] py-1 pr-1"
-              data-sheet={sh.index}
-              data-current={sh.index === 0 ? 'true' : 'false'}
-            >
-              {sh.label || `Sheet ${sh.index + 1}`}
-            </button>
-          ))}
-        </nav>
-      )}
-
-      <div id="hud-collapsible" class="hidden md:block transition-all duration-300 overflow-hidden">
-        <nav class="flex flex-col gap-1.5 mt-4 border-t border-llano/60 pt-4 pb-2">
-          <span class="font-mono text-[10px] uppercase tracking-widest text-iron/60 mb-1">
-            Series Registry
-          </span>
-          {registry.map((s) =>
-            !s.built ? (
-              <span
-                class="font-mono text-[10px] text-iron/70 truncate cursor-default"
-                title="In preparation"
+        {/* The sheets are this desk's own navigation, so they stay. */}
+        {hasSheets && (
+          <nav id="sheet-rail" class="hud-sheets" aria-label="Sheets">
+            {sheets.map((sh) => (
+              <button
+                type="button"
+                class="sheet-mark font-mono text-redbed hover:text-caprock transition-colors"
+                data-sheet={sh.index}
+                data-current={sh.index === 0 ? 'true' : 'false'}
               >
-                {s.number}. {s.title} <span class="text-iron/55">— in preparation</span>
-              </span>
-            ) : s.slug === gallery.slug ? (
-              <span
-                aria-current="page"
-                class="font-mono text-[10px] text-redbed font-semibold truncate flex items-center gap-1.5"
-              >
-                <span aria-hidden="true">▸</span>{s.number}. {s.title}
-              </span>
-            ) : (
-              <a
-                href={`/photography/${s.slug}`}
-                class="font-mono text-[10px] text-redbed hover:text-caprock transition-colors truncate"
-              >
-                {s.number}. {s.title}
-              </a>
-            ),
-          )}
+                {sh.label || `Sheet ${sh.index + 1}`}
+              </button>
+            ))}
+          </nav>
+        )}
 
-          <a
-            href={`/photography/plates#${gallery.slug}`}
-            class="font-mono text-[10px] uppercase tracking-widest text-iron/70 hover:text-caprock transition-colors mt-2 pt-2 border-t border-llano/40"
+        <div id="hud-controls">
+          <button
+            id="btn-fit"
+            type="button"
+            class="font-mono uppercase text-redbed hover:text-caprock transition-colors focus:outline-none"
+            title="Frame every plate (0)"
           >
-            Plate index &rarr;
-          </a>
-        </nav>
-      </div>
-
-      <!-- board controls + legend -->
-      <div id="hud-controls" class="flex items-center gap-3 mt-2 pt-2 border-t border-llano/60">
-        {/* The control now reads louder than the instructions that
-            describe it. It was the other way round: `fit board` at
-            iron/50 beside a caprock instruction line, so the loudest
-            text on the page was also the least important. */}
-        <button
-          id="btn-fit"
-          type="button"
-          class="font-mono text-[10px] uppercase tracking-widest text-redbed hover:text-caprock transition-colors focus:outline-none border border-llano px-2 py-1"
-          title="Frame every plate (0)"
-        >
-          fit board
-        </button>
-        <span class="hidden md:inline font-mono text-[10px] uppercase tracking-wider text-iron/70">
-          drag to move · ⌘/ctrl + scroll to zoom · click to open
-        </span>
-      </div>
-
-      <div
-        id="mobile-instructions"
-        class="hidden md:hidden font-mono text-[10px] uppercase tracking-wider text-iron/70 items-center gap-2 border-t border-llano/50 pt-3 mt-1"
-      >
-        <span aria-hidden="true">●</span> Pinch and drag to explore. Tap to open.
+            <span class="hidden md:inline">fit board</span><span class="md:hidden">fit</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <div class="pointer-events-auto shrink-0">
       <a
-        href="/photography"
-        class="font-mono text-[10px] lowercase tracking-wide bg-canvas px-3 py-1.5 md:px-4 md:py-2 border border-llano/70 text-redbed hover:text-caprock transition-colors shadow-sm block"
+        id="hud-exit"
+        href={`/photography#${gallery.slug}`}
+        aria-label="Back to the album"
+        class="font-mono text-redbed hover:text-caprock transition-colors block"
       >
-        &larr; close<span class="hidden sm:inline"> album</span>
+        <span class="hidden md:inline">&larr; The album</span>
+        <svg class="md:hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </a>
     </div>
   </div>
+
+  {/* HOW TO USE THE DESK, ONCE. Shown on a first visit and put away for
+      good by the first drag, zoom, tap or key on the desk (hud.ts). The
+      same words stay available to a screen reader in #desk-help. */}
+  <p id="desk-hint" aria-hidden="true" hidden>
+    <span class="hint-mouse">Drag to move &middot; &#8984;/Ctrl + scroll to zoom &middot; Click a print to open</span>
+    <span class="hint-touch">Pinch and drag to explore &middot; Tap a print to open</span>
+  </p>
 
   {/* A section, not a <main>. This sat inside RootLayout's own <main>,
       so the page shipped NESTED LANDMARKS — invalid, and two of them is
@@ -329,7 +336,7 @@ const registry = SERIES;
         <Tag
           {...tagProps}
           class="plate absolute flex flex-col group text-left cursor-pointer focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-caprock"
-          style={`left:${plate.x}px; top:${plate.y}px; width:${plate.w}px;`}
+          style={`left:${plate.x}px; top:${plate.y}px; width:${plate.w}px; ${matVars(plate)}`}
           data-lightbox-trigger
           data-index={plate.index}
           aria-label={[plate.plate, plateLine(plate)].filter(Boolean).join(', ')}
@@ -414,7 +421,7 @@ const registry = SERIES;
     data-slug={gallery.slug}
     data-series={`Series ${gallery.number} \u2014 ${gallery.title}`}
     data-photographer={PHOTOGRAPHER}
-    class="bg-canvas/98 backdrop-blur-md opacity-0 flex-col justify-between p-4 md:p-8 transition-opacity duration-300 select-none text-iron"
+    class="station opacity-0 flex-col justify-between p-3 md:px-8 md:py-5 transition-opacity duration-300 select-none"
   >
     <!-- Announces the plate when the reader moves between plates. The
          visible counter isn't live: it would also speak on opening,
@@ -422,7 +429,7 @@ const registry = SERIES;
     <p id="lightbox-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
 
     <!-- toolbar -->
-    <div class="w-full max-w-7xl mx-auto flex justify-between items-center shrink-0">
+    <div id="lightbox-toolbar" class="w-full max-w-7xl mx-auto flex justify-between items-center shrink-0">
       <div class="font-mono text-[10px] uppercase tracking-widest text-iron/50 flex items-center gap-3 md:gap-6">
         <span id="lightbox-progress"></span>
 
@@ -444,16 +451,25 @@ const registry = SERIES;
             is showing; the zoom controls rest until it's turned back. */}
         <button id="btn-turn" type="button" aria-pressed="false" class="font-mono text-[10px] uppercase tracking-widest text-redbed hover:text-caprock transition-colors p-2 focus:outline-none flex items-center gap-1.5">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"></path><path d="M3 21v-5h5"></path></svg>
-          <span id="btn-turn-label">Turn over</span>
+          <span id="btn-turn-label" class="hidden md:inline">Turn over</span>
         </button>
 
-        <button id="btn-fullscreen" type="button" class="font-mono text-[10px] uppercase tracking-widest text-iron/50 hover:text-caprock transition-colors p-2 focus:outline-none flex items-center gap-1.5" aria-label="Toggle fullscreen">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
-          <span class="hidden md:inline">fullscreen</span>
+        {/* JUST THE PRINT. Everything but the print fades away and the
+            print takes the whole screen, in the browser's fullscreen
+            where the browser allows it (not on an iPhone, which keeps
+            fullscreen for video — the mode works there all the same). */}
+        <button id="btn-fullscreen" type="button" aria-pressed="false" aria-label="Show the print only" title="Print only" class="font-mono text-[10px] uppercase tracking-widest transition-colors p-2 focus:outline-none flex items-center gap-1.5">
+          {/* Two faces; the stylesheet shows the one that names what the
+              button will do NEXT, keyed on aria-pressed. */}
+          <svg class="po-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          <svg class="po-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h3a2 2 0 0 0 2-2V3m8 0v3a2 2 0 0 0 2 2h3m0 8h-3a2 2 0 0 0-2 2v3M8 21v-3a2 2 0 0 0-2-2H3"></path></svg>
+          <span class="po-off hidden md:inline">Print only</span>
+          <span class="po-on hidden md:inline">Show details</span>
         </button>
 
-        <button id="close-lightbox" type="button" class="font-mono text-[10px] uppercase tracking-widest text-iron/50 hover:text-caprock transition-colors p-2 focus:outline-none">
-          esc // close view
+        <button id="close-lightbox" type="button" aria-label="Close" title="Close (Esc)" class="font-mono text-[10px] uppercase tracking-widest p-2 focus:outline-none flex items-center gap-1.5">
+          <span class="hidden md:inline">close</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         </button>
       </div>
     </div>
@@ -461,9 +477,9 @@ const registry = SERIES;
     <!-- the print -->
     <div
       id="lightbox-stage"
-      class="w-full max-w-5xl mx-auto flex-1 min-h-0 flex items-center justify-center overflow-hidden my-4 relative touch-none"
+      class="w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden my-2 md:my-3 relative touch-none"
     >
-      <button id="nav-prev" type="button" class="absolute left-0 md:-left-12 z-50 text-iron/30 hover:text-caprock transition-colors p-4 focus:outline-none hidden md:block" aria-label="Previous plate">
+      <button id="nav-prev" type="button" class="absolute left-0 z-50 transition-colors p-4 focus:outline-none hidden md:block" aria-label="Previous plate">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
       </button>
 
@@ -476,74 +492,59 @@ const registry = SERIES;
           id="lightbox-img"
           src=""
           alt=""
-          class="max-w-full max-h-full object-contain shadow-md border border-haze p-2 bg-canvas cursor-zoom-in relative"
+          class="max-w-full max-h-full object-contain cursor-zoom-in relative"
           decoding="async"
           draggable="false"
         />
         <div id="lightbox-verso" role="img" aria-hidden="true" class="absolute shadow-md cursor-pointer"></div>
       </div>
 
-      <button id="nav-next" type="button" class="absolute right-0 md:-right-12 z-50 text-iron/30 hover:text-caprock transition-colors p-4 focus:outline-none hidden md:block" aria-label="Next plate">
+      {/* A 5:1 panorama on an upright phone is about 70px tall. Say so,
+          once, under the print; turning the phone needs nothing else. */}
+      <p id="lightbox-turn-hint" aria-hidden="true">A panorama &mdash; turn your phone to see it large</p>
+
+      <button id="nav-next" type="button" class="absolute right-0 z-50 transition-colors p-4 focus:outline-none hidden md:block" aria-label="Next plate">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     </div>
 
-    <!-- metadata + strip -->
-    <div class="w-full max-w-5xl mx-auto border-t border-haze/40 pt-4 pb-2 md:pb-4 shrink-0">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start font-mono text-[11px] uppercase tracking-wider">
-        <div class="col-span-12 md:col-span-5 flex flex-col gap-1 min-w-0">
-          <span id="lightbox-plate-title" class="font-semibold text-iron break-words"></span>
-          <div class="flex gap-4 text-iron/40 text-[10px] lowercase tracking-normal mt-0.5">
-            <span id="lightbox-specs"></span>
-            <span id="lightbox-coords"></span>
-          </div>
-
-          <div id="lightbox-actions" class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 pt-2 border-t border-haze/30">
-            <a
-              id="lightbox-record"
-              href="#"
-              class="font-mono text-[10px] uppercase tracking-widest text-iron/70 hover:text-caprock transition-colors"
-            >
-              Plate record &rarr;
-            </a>
-            <a
-              id="lightbox-order-print"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hidden font-mono text-[10px] uppercase tracking-widest text-redbed hover:text-iron transition-colors"
-            >
-              Order a print &rarr;
-            </a>
-            <a
-              id="lightbox-license"
-              href="#"
-              class="hidden font-mono text-[10px] uppercase tracking-widest text-iron/70 hover:text-caprock transition-colors"
-            >
-              Inquire about licensing
-            </a>
-          </div>
+    <!-- caption. ONE line under the print: plate, title, place,
+         where it was made, and what you can do with it. The description
+         follows in a single line that opens on a click; the long text,
+         the note and the signature live on the back of the print. -->
+    <div id="lightbox-meta" class="w-full max-w-7xl mx-auto pt-1 pb-1 md:pb-1.5 shrink-0">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5 font-mono text-[10px] md:text-[11px] uppercase tracking-widest">
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 min-w-0">
+          <span id="lightbox-plate-title" class="font-semibold break-words"></span>
+          <span id="lightbox-coords" class="lb-faint"></span>
+          {/* camera settings: kept in the record, not shown — the print's
+              back already dropped them */}
+          <span id="lightbox-specs" hidden></span>
         </div>
-        <div
-          id="lightbox-notes"
-          class="col-span-12 md:col-span-7 border-t border-dashed border-haze/40 pt-3 md:pt-0 md:border-t-0 font-serif normal-case tracking-normal text-xs text-iron/70 leading-relaxed max-h-[12dvh] overflow-y-auto pr-2 scrollbar-none select-text touch-pan-y"
-        >
-          <p id="lightbox-caption" class="cursor-text"></p>
-        </div>
-      </div>
 
-      <div id="thumbnail-strip" class="w-full flex gap-2 overflow-x-auto scrollbar-none mt-4 md:mt-6 pt-2 pb-1 snap-x touch-pan-x">
-        {plates.map((plate) => (
-          <button
-            type="button"
-            class="thumbnail-btn shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-xs opacity-40 hover:opacity-100 transition-all border border-transparent focus:outline-none snap-center"
-            data-index={plate.index}
-            aria-label={`Jump to ${plate.plate}`}
+        <div id="lightbox-actions" class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a id="lightbox-record" href="#" class="font-mono text-[10px] uppercase tracking-widest transition-colors">
+            Plate record &rarr;
+          </a>
+          <a
+            id="lightbox-order-print"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden font-mono text-[10px] uppercase tracking-widest transition-colors lb-accent"
           >
-            <img src={plate.img.thumb} class="w-full h-full object-cover rounded-xs pointer-events-none" alt="" width="64" height="64" loading="lazy" decoding="async" />
-          </button>
-        ))}
+            Order a print &rarr;
+          </a>
+          <a id="lightbox-license" href="#" class="hidden font-mono text-[10px] uppercase tracking-widest transition-colors">
+            Inquire about licensing
+          </a>
+        </div>
       </div>
+
+      <div id="lightbox-notes" class="mt-1.5 font-serif normal-case tracking-normal text-[13px] leading-relaxed select-text touch-pan-y">
+        <p id="lightbox-caption"></p>
+      </div>
+
     </div>
   </dialog>
 
@@ -560,6 +561,26 @@ const registry = SERIES;
       cy: sh.centerY,
     })),
   ).replace(/</g, '\\u003c')} />
+
+  {/* ARRANGE MODE's map of the desk — dev server only (arrange.ts).
+      Which file each plate is, so a move can be written back to it; its
+      sheet and that sheet's offset, so x is written in the sheet's own
+      coordinates; its `after:` partner; and its shape. */}
+  {import.meta.env.DEV && (
+    <script type="application/json" id="arrange-data" is:inline set:html={JSON.stringify(
+      plates.map((p) => {
+        const sh = sheets.find((s) => s.plates.includes(p.index)) ?? sheets[0];
+        return {
+          i: p.index,
+          file: p.file,
+          sheet: sh.index,
+          ox: sh.offsetX,
+          after: p.after || '',
+          r: p.img.height / p.img.width,
+        };
+      }),
+    ).replace(/</g, '\\u003c')} />
+  )}
 
   <!-- plate records, read by the lightbox -->
   <script type="application/json" id="plate-data" is:inline set:html={JSON.stringify(
@@ -594,8 +615,7 @@ const registry = SERIES;
   <noscript>
     <style is:inline>
       #fixed-hud-container { position: static; padding: 1rem; }
-      #hud-collapsible { display: block !important; }
-      #hud-toggle, #hud-controls, #sheet-rail, #mobile-instructions {
+      #hud-controls, #sheet-rail, #desk-hint {
         display: none !important;
       }
       #workspace-viewport {
@@ -621,20 +641,36 @@ const registry = SERIES;
 <style is:global>
 
   /* ── THE LIT DESK ───────────────────────────────────────────────
-     A dark light table. The surface itself is near-black with a faint
-     lamp over the middle of the screen (on the viewport, so it stays
-     put while the board pans); the colour on it comes from the prints
-     (#desk-glow, glow.ts). */
+     A light table in a room, and the room is lit by Lubbock's sky at
+     this moment (src/lib/room.ts): a warm mid-grey room at noon with
+     daylight across the desk, low amber light from the sun's real
+     bearing at golden hour, a blue-black room under one lamp at night.
+     Every --room-* value is written by room.ts (and, before first
+     paint, by the inline script at the top of the page); the fallbacks
+     here are an evening room, the least wrong thing to show if neither
+     runs.
+
+     The layers are on the VIEWPORT, so the light stays put while the
+     board pans under it, the way a room's light does. */
   .desk-lit {
-    --desk: #141311;
-    --desk-ink: rgba(240, 234, 222, 0.72);
-    --desk-muted: rgba(240, 234, 222, 0.52);
-    background-color: var(--desk);
-    background-image:
-      radial-gradient(ellipse 85% 75% at 50% 46%, rgba(255, 246, 228, 0.045), transparent 70%),
-      radial-gradient(ellipse 130% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+    --desk-ink: rgba(250, 244, 232, 0.92);
+    --desk-muted: rgba(250, 244, 232, 0.66);
+    background-color: var(--room-desk, #1f1d1b);
+    background-image: var(--room-layers,
+      radial-gradient(ellipse 130% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.4) 100%));
     color-scheme: dark;
+    /* the colour eases from one minute's room to the next; the layers
+       step, which at a minute's worth of sun is invisible */
+    transition: background-color 1.2s linear;
   }
+
+  /* THE LIGHTS COME UP ON ARRIVAL. The prints' glow fades in after the
+     board has finished pulling back from the album's plate (arrival.ts
+     runs about a second), so the handoff happens in a dark room and the
+     photographs light it once they are on the desk. On a direct visit
+     it is simply a soft entrance. */
+  @keyframes desk-glow-in { from { opacity: 0; } }
+  #desk-glow { animation: desk-glow-in 1.4s ease 0.8s both; }
 
   #desk-glow { position: absolute; inset: 0; pointer-events: none; }
 
@@ -664,18 +700,45 @@ const registry = SERIES;
         color-mix(in oklab, var(--glow-ground) 5%, transparent) 80%,
         transparent 100%);
     mix-blend-mode: screen;
-    opacity: 0.34;
+    opacity: calc(var(--room-glow, 0.6) * 0.45);
     transition: opacity 600ms ease;
   }
-  .glow[data-lit='true'] { opacity: 0.72; }
-  .glow[data-hot] { opacity: 1; transition-duration: 250ms; }
+  .glow[data-lit='true'] { opacity: calc(0.2 + var(--room-glow, 0.6) * 0.65); }
+  .glow[data-hot] { opacity: calc(0.45 + var(--room-glow, 0.6) * 0.55); transition-duration: 250ms; }
 
   /* What sits on the desk, re-inked for a dark surface. The mounts stay
      paper: prints on a light table. */
+  /* ── THE MOUNT ─────────────────────────────────────────────────
+     Paper lit by the room (src/lib/room.ts): cream, never pure white,
+     warming at golden hour and under the lamp. A framer's proportion —
+     margins sized from the print's overall size (see matVars in the
+     frontmatter), with the foot half as deep again as the sides — in
+     place of p-3's even 12px, which read as a snapshot border.
+
+     The arrival dolly and the lightbox both measure the <img>, not this
+     box (arrival.ts reads img.offsetWidth), so the mount can change
+     shape without touching the album's 34vw contract. */
   .desk-lit .plate .print-front {
-    border-color: rgba(255, 255, 255, 0.06);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 22px 44px -14px rgba(0, 0, 0, 0.75);
+    padding: var(--mat, 12px) var(--mat, 12px) var(--mat-foot, 18px);
+    border: 0;
+    background-color: var(--room-mount, #F2EEE5);
+    background-image: var(--room-paper, none);
+    box-shadow: var(--room-shadow, 0 0.5px 1px rgba(20, 14, 8, 0.45), 0 6px 16px rgba(0, 0, 0, 0.4));
+    transition: box-shadow 1.2s linear, background-color 1.2s linear;
   }
+
+  /* The window's cut edge, where the mount meets the photograph. */
+  .desk-lit .plate .print-front img {
+    box-shadow: var(--room-bevel, 0 0 0 1px #fffdf7, 0 0 0 1.6px rgba(60, 45, 30, 0.28));
+  }
+
+  /* Captions: a touch brighter than before, and never wrapped — a plate
+     number broken across two lines under a narrow print read as debris. */
+  .desk-lit .plate > span:last-child {
+    white-space: nowrap;
+    gap: 0.75em;
+  }
+
   .desk-lit .plate > span:last-child { color: var(--desk-muted); }
   .desk-lit .plate > span:last-child > span:first-child { color: var(--desk-ink); }
   .desk-lit .sheet-title {
@@ -684,7 +747,8 @@ const registry = SERIES;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .glow { transition: none; }
+    .glow, .desk-lit, .desk-lit .plate .print-front { transition: none; }
+    #desk-glow { animation: none; }
   }
 
 html, body {
@@ -758,6 +822,202 @@ html, body {
      floor */
   #lightbox-modal::backdrop { background: transparent; }
 
+  /* ── THE VIEWING STATION IS IN THE ROOM ─────────────────────────
+     It used to be a cream screen, which meant opening a print from the
+     lit desk walked you out of the room and into a different page. Now
+     it is the desk's own room (src/lib/room.ts), one step darker, with
+     the light gathered on the print: a pool over the middle and the
+     room's own light coming in from the sun's bearing. The desk behind
+     is covered completely rather than ghosting through a blur. */
+  #lightbox-modal.station {
+    --st-ink: rgb(250 244 232 / 0.66);
+    --st-ink-strong: rgb(250 244 232 / 0.94);
+    --st-faint: rgb(250 244 232 / 0.44);
+    --st-rule: rgb(250 244 232 / 0.16);
+    --st-accent: #E8A57E;
+    background-color: color-mix(in oklab, var(--room-desk, #1f1d1b) 62%, #000);
+    background-image:
+      radial-gradient(ellipse 62% 56% at 50% 44%, rgb(255 246 228 / 0.075), transparent 75%),
+      radial-gradient(ellipse 120% 115% at 50% 48%, transparent 45%, rgb(0 0 0 / 0.38) 100%),
+      var(--room-layers, none);
+    color: var(--st-ink);
+    color-scheme: dark;
+  }
+
+  /* Ink for a dark room. Unlayered, so it wins over the utilities still
+     on the markup without fighting them class by class. */
+  #lightbox-modal.station :is(button, a) { color: var(--st-ink); }
+  #lightbox-modal.station :is(button, a):hover,
+  #lightbox-modal.station :is(button, a):focus-visible { color: var(--st-ink-strong); }
+  #lightbox-modal.station #btn-turn,
+  #lightbox-modal.station .lb-accent { color: var(--st-accent); }
+  #lightbox-modal.station .border-l { border-color: var(--st-rule); }
+  #lightbox-modal.station #lightbox-progress { color: var(--st-ink); }
+  #lightbox-plate-title { color: var(--st-ink-strong); }
+  #lightbox-plate-title > span:first-child { color: var(--st-faint); }
+  #lightbox-coords { color: var(--st-faint); }
+  #lightbox-caption { color: rgb(250 244 232 / 0.62); }
+
+  /* THE MOUNT, the desk's own: lit paper, a deeper foot, the room's
+     shadow. Its size comes from the print's area (lightbox.ts sets
+     --lb-mat in fitBox), so a portrait and a panorama get the same
+     family of frame as a landscape. fitBox reads this padding back when
+     it fits the box, so the two cannot disagree. */
+  #lightbox-modal.station #lightbox-img {
+    padding: var(--lb-mat, 24px) var(--lb-mat, 24px) var(--lb-foot, 37px);
+    border: 0;
+    background-color: var(--room-mount, #F2EEE5);
+    background-image: var(--room-paper, none);
+    box-shadow: var(--room-shadow, 0 1px 2px rgb(0 0 0 / 0.5), 0 14px 34px rgb(0 0 0 / 0.5));
+  }
+
+  /* THE DESCRIPTION IN FULL, the way a museum label gives it: the
+     identification line, then the text, never cut off mid-sentence. A
+     reading measure keeps two or three sentences to two or three lines
+     on a desktop. */
+  #lightbox-caption {
+    max-width: 72ch;
+    margin: 0;
+  }
+
+
+  /* BACK ON THE DESK. Closing the viewer leaves you looking at the plate
+     you were viewing — the desk glides to it if it is off-screen — and
+     its glow flares once so the eye lands on it. The desk is the index;
+     this is what makes "close, pick another" one motion. */
+  @keyframes plate-found {
+    0% { opacity: calc(0.45 + var(--room-glow, 0.6) * 0.55); }
+    100% { opacity: calc(0.2 + var(--room-glow, 0.6) * 0.65); }
+  }
+  .glow.is-found { animation: plate-found 1.6s ease-out both; }
+
+  /* ── JUST THE PRINT ──────────────────────────────────────────────
+     The toolbar, caption and arrows fade out and the print takes the
+     whole screen, still on its mount, still in the room. Any movement —
+     the mouse, a tap, Tab — brings the controls back for a couple of
+     seconds (lightbox.ts), so nothing is ever out of reach; the arrows
+     keep working while invisible, and so do the arrow keys and a swipe.
+     Escape, or the same button, comes back to the full station. */
+  #lightbox-modal.print-only { padding: 12px; }
+  #lightbox-modal.print-only #lightbox-meta { display: none; }
+  #lightbox-modal.print-only #lightbox-stage { margin: 0; }
+  /* A bar of its own, not a fade: over a tall print the toolbar lies on
+     the white mount, and light ink on a gradient that only darkens the
+     room disappeared there. A dark translucent band reads on paper, on
+     sky and on the room alike. */
+  #lightbox-modal.print-only #lightbox-toolbar {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(100% - 24px, 80rem);
+    max-width: none;
+    padding: 6px 14px;
+    z-index: 70;
+    background: rgb(18 16 14 / 0.8);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgb(250 244 232 / 0.12);
+    border-radius: 3px;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  }
+
+  /* the button's two faces */
+  #btn-fullscreen .po-on { display: none; }
+  #btn-fullscreen[aria-pressed='true'] .po-off { display: none; }
+  #btn-fullscreen[aria-pressed='true'] svg.po-on { display: inline; }
+  @media (min-width: 768px) {
+    #btn-fullscreen[aria-pressed='true'] span.po-on { display: inline; }
+  }
+  #lightbox-modal.print-only :is(#lightbox-toolbar, #nav-prev, #nav-next) {
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+  #lightbox-modal.print-only.controls-awake :is(#lightbox-toolbar, #nav-prev, #nav-next) {
+    opacity: 1;
+    transition-duration: 160ms;
+  }
+  /* the toolbar cannot be clicked while it is invisible — a click near
+     the top should wake it, not press a button nobody can see */
+  #lightbox-modal.print-only:not(.controls-awake) #lightbox-toolbar { pointer-events: none; }
+  #lightbox-modal.print-only:not(.controls-awake) { cursor: none; }
+  #lightbox-modal.print-only #btn-fullscreen { color: var(--st-accent); }
+  @media (min-width: 768px) {
+    #lightbox-modal.station.print-only #lightbox-print { inset: 0 24px; }
+    #lightbox-modal.print-only :is(#nav-prev, #nav-next) { top: 0; bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #lightbox-modal.print-only :is(#lightbox-toolbar, #nav-prev, #nav-next) { transition: none; }
+  }
+
+  /* ── THE ARROWS DO NOT MOVE ──────────────────────────────────────
+     They used to sit inside the stage, which is whatever height is left
+     between the toolbar and the caption, so a four-line caption raised
+     them and a one-line one dropped them: stepping through a series, the
+     target wandered under the pointer. Now each arrow is a tall strip
+     pinned to the screen's edge, its chevron at the screen's own middle,
+     the same place on every plate — and the whole strip is clickable, so
+     you need not aim at the chevron at all. */
+  @media (min-width: 768px) {
+    #lightbox-modal.station :is(#nav-prev, #nav-next) {
+      position: fixed;
+      top: 72px;
+      bottom: 150px;
+      width: 72px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: none;
+    }
+    #lightbox-modal.station #nav-prev { left: 0; }
+    #lightbox-modal.station #nav-next { right: 0; }
+    /* the chevron centred on the SCREEN, not on the strip, which is
+       not symmetric about it */
+    #lightbox-modal.station :is(#nav-prev, #nav-next) svg {
+      position: fixed;
+      top: calc(50% - 12px);
+    }
+  }
+
+  /* THE CAPTION HAS A FIXED HEIGHT ON A DESKTOP, so the print does not
+     ride up and down between plates either: one line of identification
+     and up to four of description, the longest any caption here runs.
+     A longer one scrolls inside it rather than moving the print. */
+  @media (min-width: 768px) {
+    #lightbox-meta { height: 8.25rem; }
+    #lightbox-notes { max-height: 6.4rem; overflow-y: auto; scrollbar-width: thin; }
+  }
+
+  /* Room for the side arrows: from md the print stops short of them, so
+     a wide panorama's mount never runs under a control. */
+  @media (min-width: 768px) {
+    #lightbox-modal.station #lightbox-print { inset: 0 56px; }
+  }
+
+  /* The panorama hint: only on an upright phone, only for a panorama. */
+  #lightbox-turn-hint {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12%;
+    margin: 0;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--st-ink);
+    pointer-events: none;
+  }
+  @media (orientation: portrait) and (max-width: 640px) {
+    #lightbox-modal[data-shape='pano'] #lightbox-turn-hint { display: block; }
+  }
+
+
+
   /* The desk takes focus for its keyboard scheme; inset so the ring
      isn't clipped by the screen edge. */
   #workspace-viewport:focus-visible {
@@ -788,48 +1048,102 @@ html, body {
   #lightbox-img.is-zooming { will-change: transform; }
   #lightbox-img.is-loading { opacity: 0; }
 
-  /* the notebook widens when it's opened on a phone */
-  #hud-overlay { max-width: 70vw; }
-  #hud-overlay[data-expanded='true'] { max-width: calc(100vw - 2rem); }
-  @media (min-width: 768px) {
-    #hud-overlay,
-    #hud-overlay[data-expanded='true'] { max-width: 24rem; }
-  }
-
-  /* ── SHORT VIEWPORTS ─────────────────────────────────────────
-     A phone in landscape is 844 x 390: WIDE enough to satisfy `md:`,
-     so the notebook opened its full desktop body — registry, plate
-     index, the lot — into 390px of height. It ran about 480px tall,
-     overflowed the bottom of the screen, and took `fit board` with it,
-     since the toolbar is the last thing in the panel.
-
-     The condition was never width. Height decides whether the long
-     body fits, so a height query brings back the same collapsed
-     notebook and `info` toggle that portrait already uses. Both
-     selectors carry an id, so they beat the `md:` utilities without
-     !important. */
-  @media (max-height: 560px) {
-    #hud-toggle { display: inline-flex; }
-    #hud-collapsible.hidden { display: none; }
-  }
-
-  /* A backstop, independent of the above: whatever ends up inside the
-     notebook, it can never be taller than the screen, and the part that
-     gives is the long body — the title, the sheet rail and the toolbar
-     never scroll away. `min-height: 0` is required or a flex child
-     refuses to shrink below its content and the cap does nothing. */
+  /* ── THE NOTEBOOK ──────────────────────────────────────────────
+     Its paper is the mounts' paper, lit by the room (src/lib/room.ts),
+     so it is never brighter than the prints it sits among. Compact at
+     every size: two lines on a desktop, one on a phone. */
   #hud-overlay {
-    max-height: calc(100dvh - 2rem);
+    background-color: var(--room-mount, #F2EEE5);
+    background-image: var(--room-paper, none);
+    box-shadow: var(--room-shadow, 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px rgb(0 0 0 / 0.25));
+    color: #1A1919;
+    padding: 9px 12px;
+    max-width: 100%;
+    transition: box-shadow 1.2s linear, background-color 1.2s linear;
+  }
+  .hud-head { display: flex; align-items: baseline; gap: 0.45em; min-width: 0; }
+  .hud-no { font-size: 0.875rem; color: rgb(26 25 25 / 0.55); flex: none; }
+  .hud-title {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    margin: 0;
+  }
+  .hud-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+  .hud-region { display: none; font-size: 10px; letter-spacing: 0.14em; color: rgb(26 25 25 / 0.65); margin: 0; }
+  .hud-sheets { display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .sheet-mark { font-size: 10px; letter-spacing: 0.06em; min-height: 28px; padding: 2px 0; }
+  .sheet-mark[data-current='true'] { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  #hud-controls { margin-left: auto; }
+  #btn-fit {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    border: 1px solid rgb(164 85 60 / 0.45);
+    padding: 4px 8px;
+  }
+  #hud-exit {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 10px;
+    background-color: var(--room-mount, #F2EEE5);
+    background-image: var(--room-paper, none);
+    box-shadow: var(--room-shadow, 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px rgb(0 0 0 / 0.25));
   }
 
-  #hud-collapsible {
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  /* On a phone: one line — the number, the title, Fit — and the exit
+     beside it; sheets, if any, wrap under the title. */
+  @media (max-width: 767px) {
+    #hud-overlay { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 10px; flex: 1; }
+    .hud-head { flex: 1; }
+    .hud-row { display: contents; }
+    .hud-sheets { order: 3; width: 100%; }
+    #hud-controls { order: 2; margin-left: 0; }
   }
 
   @media (min-width: 768px) {
-    #hud-overlay { max-height: calc(100dvh - 4rem); }
+    #hud-overlay { padding: 16px 20px 14px; max-width: 30rem; }
+    .hud-no { font-size: 1rem; }
+    .hud-title { font-size: 1.5rem; white-space: normal; }
+    .hud-region { display: block; }
+    .hud-row { margin-top: 8px; }
+    #hud-exit { padding: 8px 16px; }
+  }
+
+  /* ── THE FIRST-VISIT HINT ─────────────────────────────────────── */
+  #desk-hint {
+    position: fixed;
+    left: 50%;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 45;
+    margin: 0;
+    padding: 9px 16px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    background: rgb(18 16 14 / 0.82);
+    border: 1px solid rgb(250 244 232 / 0.12);
+    border-radius: 3px;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgb(250 244 232 / 0.88);
+    pointer-events: none;
+    transition: opacity 600ms ease;
+  }
+  #desk-hint[hidden] { display: none; }
+  #desk-hint.is-leaving { opacity: 0; }
+  .hint-touch { display: none; }
+  @media (hover: none) {
+    .hint-mouse { display: none; }
+    .hint-touch { display: inline; }
   }
 
   /* .bg-plat-desk lives in global.css. The album's gutter rules the

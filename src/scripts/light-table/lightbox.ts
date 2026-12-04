@@ -62,7 +62,6 @@ export function createLightbox(o: {
     .map((id) => $<HTMLButtonElement>(id))
     .filter((b): b is HTMLButtonElement => !!b);
   const licenseEmail = modal.dataset.licenseEmail || '';
-  const thumbnails = Array.from(document.querySelectorAll<HTMLButtonElement>('.thumbnail-btn'));
 
   const isOpen = () => modal.open;
 
@@ -107,6 +106,19 @@ export function createLightbox(o: {
   let fitW = 0;
   let fitH = 0;
 
+  /* THE MOUNT'S SIZE, from the print's area — the same rule the desk
+     uses (matVars in [slug].astro): a framer sizes a mount from the
+     print's overall size, not from one edge, so a portrait and a 5:1
+     panorama get the same family of frame as a landscape. Written as
+     custom properties the stylesheet turns into padding, which fitBox
+     then reads back like any other padding. */
+  const MAT_K = 0.038;
+  const setMat = (w: number, h: number) => {
+    const m = Math.max(8, MAT_K * Math.sqrt(Math.max(1, w * h)));
+    img.style.setProperty('--lb-mat', `${m.toFixed(1)}px`);
+    img.style.setProperty('--lb-foot', `${m.toFixed(1)}px`); // equal margins, as on the desk
+  };
+
   const fitBox = (fromRecord = false) => {
     const rec = plates[current];
     // right after a new src the element can still report the LAST file's
@@ -115,12 +127,20 @@ export function createLightbox(o: {
     const nh = (!fromRecord && img.naturalHeight) || rec.h;
     const host = img.parentElement;
     if (!nw || !nh || !host) return;
-    const cs = getComputedStyle(img);
     const px = (v: string) => parseFloat(v) || 0;
-    const mx = px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
-    const my = px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
-    const k = Math.min((host.clientWidth - mx) / nw, (host.clientHeight - my) / nh, 1);
-    if (!(k > 0)) return;
+    let mx = 0;
+    let my = 0;
+    let k = 0;
+    // twice: the mount depends on the fitted size, which depends on the
+    // mount. The second pass settles it to well under a pixel.
+    for (let pass = 0; pass < 2; pass++) {
+      const cs = getComputedStyle(img);
+      mx = px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
+      my = px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
+      k = Math.min((host.clientWidth - mx) / nw, (host.clientHeight - my) / nh, 1);
+      if (!(k > 0)) return;
+      if (pass === 0) setMat(nw * k, nh * k);
+    }
     fitW = Math.round(nw * k + mx);
     fitH = Math.round(nh * k + my);
     if (!baked) {
@@ -295,18 +315,6 @@ export function createLightbox(o: {
     if (rec) new Image().src = rec.full;
   };
 
-  const setThumb = (i: number) => {
-    thumbnails.forEach((t, n) => {
-      const on = n === i;
-      t.classList.toggle('opacity-100', on);
-      t.classList.toggle('border-caprock', on);
-      t.classList.toggle('opacity-40', !on);
-      t.classList.toggle('border-transparent', !on);
-      if (on) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-      t.setAttribute('aria-current', on ? 'true' : 'false');
-    });
-  };
-
   /** Show plate `index`. `announce` speaks it through the live region —
       for moving between plates, not for opening, where the dialog's own
       label already says what it is. */
@@ -345,7 +353,10 @@ export function createLightbox(o: {
     if (coordsEl) coordsEl.textContent = rec.coords;
     if (captionEl) captionEl.textContent = rec.caption;
     notesEl?.classList.toggle('hidden', !rec.caption);
-    if (progressEl) progressEl.textContent = `Plate ${current + 1} of ${total}`;
+    // '04 / 20': fits a phone's toolbar on one line; the live region
+    // below still says it in words
+    if (progressEl) progressEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    modal.dataset.shape = rec.w && rec.h && rec.w / rec.h >= 2.6 ? 'pano' : '';
     if (liveEl && announce) liveEl.textContent = `Plate ${current + 1} of ${total}: ${rec.plate}, ${rec.title}`;
 
     // an untitled plate has no record page
@@ -372,7 +383,6 @@ export function createLightbox(o: {
     // nothing to offer? don't leave a bordered empty row behind
     actionsEl?.classList.toggle('hidden', !rec.href && !canPrint && !canLicense);
 
-    setThumb(current);
     syncUrl(rec.no);
     preload(current + 1);
     preload(current - 1);
@@ -422,6 +432,11 @@ export function createLightbox(o: {
     'cancel',
     (e) => {
       e.preventDefault();
+      // Escape leaves "just the print" first, the station on the next press
+      if (printOnly) {
+        setPrintOnly(false);
+        return;
+      }
       close();
     },
     sig,
@@ -430,6 +445,7 @@ export function createLightbox(o: {
   modal.addEventListener(
     'close',
     () => {
+      setPrintOnly(false);
       window.clearTimeout(closeTimer);
       closeTimer = 0;
       modal.classList.add('opacity-0');
@@ -439,7 +455,10 @@ export function createLightbox(o: {
       if (faceDown) setFace(false, false);
       resetLb();
       if (liveEl) liveEl.textContent = '';
-      lastFocus?.focus();
+      // focus goes back to the plate you were LOOKING at, which after a
+      // few presses of the arrow keys is not the one you opened
+      const here = table.querySelector<HTMLElement>(`.plate[data-index="${current}"]`);
+      (here ?? lastFocus)?.focus({ preventScroll: true });
       lastFocus = null;
     },
     sig,
@@ -460,17 +479,6 @@ export function createLightbox(o: {
       sig,
     );
   });
-
-  thumbnails.forEach((thumb) =>
-    thumb.addEventListener(
-      'click',
-      (e) => {
-        e.stopPropagation();
-        loadPlate(Number(thumb.dataset.index || 0));
-      },
-      sig,
-    ),
-  );
 
   const on = (id: string, fn: () => void) =>
     $(id)?.addEventListener(
@@ -500,16 +508,63 @@ export function createLightbox(o: {
     sig,
   );
   on('close-lightbox', close);
-  on('btn-fullscreen', () => {
-    if (!document.fullscreenElement) modal.requestFullscreen().catch(() => {});
-    else document.exitFullscreen().catch(() => {});
-  });
+  /* ══ JUST THE PRINT ═══════════════════════════════════════════════
+     The button used to put the station into the browser's fullscreen and
+     change nothing else: the toolbar, the caption and the arrows all
+     stayed, and the print grew by the height of the tabs. Now it is the
+     print alone. The controls sleep and wake on any movement; Escape or
+     the button comes back. Browser fullscreen joins in where allowed;
+     leaving it (the browser's own Escape) leaves the mode too. */
+  const printBtn = $('btn-fullscreen');
+  let printOnly = false;
+  let wakeTimer = 0;
+  const relayout = () =>
+    requestAnimationFrame(() => {
+      if (!isOpen()) return;
+      fitBox();
+      measure();
+      applyLb();
+      placeVerso();
+    });
+  const wake = () => {
+    if (!printOnly) return;
+    modal.classList.add('controls-awake');
+    window.clearTimeout(wakeTimer);
+    wakeTimer = window.setTimeout(() => modal.classList.remove('controls-awake'), 2400);
+  };
+  const setPrintOnly = (on: boolean) => {
+    if (on === printOnly) return;
+    printOnly = on;
+    window.clearTimeout(wakeTimer);
+    modal.classList.toggle('print-only', on);
+    modal.classList.remove('controls-awake');
+    printBtn?.setAttribute('aria-pressed', String(on));
+    printBtn?.setAttribute('aria-label', on ? 'Show details' : 'Show the print only');
+    printBtn?.setAttribute('title', on ? 'Show details' : 'Print only');
+    if (on) modal.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    relayout();
+  };
+  on('btn-fullscreen', () => setPrintOnly(!printOnly));
+  modal.addEventListener('pointermove', wake, sig);
+  modal.addEventListener('pointerdown', wake, sig);
+  modal.addEventListener('keydown', (e) => { if (e.key === 'Tab') wake(); }, sig);
+  document.addEventListener(
+    'fullscreenchange',
+    () => {
+      if (!document.fullscreenElement && printOnly) setPrintOnly(false);
+      else relayout();
+    },
+    sig,
+  );
 
   // the backdrop — anything that isn't the print or a control — closes
   modal.addEventListener(
     'click',
     (e) => {
-      if ((e.target as HTMLElement).closest('a, button, #lightbox-img, #lightbox-verso, #lightbox-notes, #thumbnail-strip')) return;
+      if ((e.target as HTMLElement).closest('a, button, #lightbox-img, #lightbox-verso, #lightbox-notes')) return;
+      // with the print alone, a click on the room only wakes the controls
+      if (printOnly) return;
       close();
     },
     sig,

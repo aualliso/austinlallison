@@ -8262,6 +8262,203 @@ export const COLLECTION: Collection = {
       },
     },
     {
+      slug: 'cumpsten-bob-loveta-1979',
+      title: '[Loveta and Bob Cumpsten wedding, 1979]',
+      controlNumber: 'J.1.18.3',
+      titleSource: 'supplied',
+      place: 'Muleshoe, Texas',
+      date: {
+        display: '1979',
+        earliest: 1979,
+        latest: 1979,
+        basis: [
+          'Bob and Loveta got married in 1979.',
+        ],
+        confidence: 'certain',
+      },
+      format: 'snapshot',
+      recto: { file: 'cumpsten-bob-loveta-1979-recto.jpg' },
+      verso: { file: 'cumpsten-bob-loveta-1979-verso.jpg'},
+      description: 'This photograph depicts Loveta Cumpsten and Bob Cumpsten at their wedding in 1979.',
+      related: [
+      ],
+      inscriptions: [ 
+      ],
+      depicts: [
+        {
+          person: 'mckinstry-loveta-swann',  // an id in people.ts. Build throws if unknown.
+          confidence: 'certain',  // REQUIRED on every depiction
+          basis: 'Known identity',
+          region: { face: 'recto', x: 53.6, y: 23.8, w: 11.5, h: 10.9 },
+        },
+        {
+          as: 'Bob Cumpsten',  // an id in people.ts. Build throws if unknown.
+          confidence: 'certain',  // REQUIRED on every depiction
+          basis: 'Known identity',
+          region: { face: 'recto', x: 41.7, y: 13.8, w: 12.7, h: 11.9 },
+        }
+      ],
+      rights: {
+        status: 'public-domain',
+        note: 'Photographer unidentified; unpublished.',
+      },
+    },
+    {
+      slug: 'cumpsten-loveta-wedding-portrait',
+      title: '[Loveta and Bob Cumpsten wedding, 1979]',
+      controlNumber: 'J.1.27.2',
+      titleSource: 'supplied',
+      place: 'Muleshoe, Texas',
+      date: {
+        display: '1979',
+        earliest: 1979,
+        latest: 1979,
+        basis: [
+          'Bob and Loveta got married in 1979.',
+        ],
+        confidence: 'certain',
+      },
+      format: 'snapshot',
+      recto: { file: 'cumpsten-loveta-wedding-portrait-recto.jpg' },
+      verso: { file: 'cumpsten-loveta-wedding-portrait-verso.jpg'},
+      description: 'This photograph depicts Loveta Cumpsten at her wedding to Bob Cumpsten in 1979.',
+      related: [
+      ],
+      inscriptions: [ 
+      ],
+      depicts: [
+        {
+          person: 'mckinstry-loveta-swann',  // an id in people.ts. Build throws if unknown.
+          confidence: 'certain',  // REQUIRED on every depiction
+          basis: 'Known identity',
+          region: { face: 'recto', x: 28.8, y: 20.5, w: 29.4, h: 24.2 },
+        }
+      ],
+      rights: {
+        status: 'public-domain',
+        note: 'Photographer unidentified; unpublished.',
+      },
+    },
+    {
+      slug: 'mckinstry-jean-baseball-roswell',
+      title: '[Jean McKinstry playing baseball at the Roswell Air Base]',
+      controlNumber: 'J.1.15.1',
+      titleSource: 'supplied',
+      place: 'Roswell, New Mexico',
+      date: {
+        display: '[1942-1943]',
+        earliest: 1942,
+        latest: 1943,
+        basis: [
+          'The verso says Jean was 20 years old in this photo. That would place this photoraph in 1942 or 1943',
+        ],
+        confidence: 'probable',
+      },
+      format: 'snapshot',
+      recto: { file: 'mckinstry-jean-baseball-roswell-recto.jpg' },
+      verso: { file: 'mckinstry-jean-baseball-roswell-verso.jpg'},
+      description: 'This photograph depicts Jean McKinstry playing baseball in Roswell.',
+      related: [
+      ],
+      inscriptions: [
+        {
+          location: 'verso',
+          medium: 'ink', 
+          text: 'Jean McKinstry\nAge 20\nat Roswell\nAir Base'
+        }
+      ],
+      depicts: [
+        {
+          person: 'allison-veta-jean-mckinstry',  // an id in people.ts. Build throws if unknown.
+          confidence: 'certain',  // REQUIRED on every depiction
+          basis: 'Known identity',
+          region: { face: 'recto', x: 42.8, y: 46.3, w: 9.8, h: 7.1 },
+        }
+      ],
+      rights: {
+        status: 'public-domain',
+        note: 'Photographer unidentified; unpublished.',
+      },
+    },
+    {
+      slug: 'mckinstry-loveta-piano-teacher-portrait',
+      title: '[Portrait of Loveta McKinstry, undated]',
+      controlNumber: 'J.1.29.1',
+      titleSource: 'supplied',
+      place: 'Muleshoe, Texas',
+      date: {
+        display: '[1950-1960]',
+        earliest: 1950,
+        latest: 1960,
+        basis: [
+          'There is no date on this photograph, but a 1950 to 1960 date is likely.',
+        ],
+        confidence: 'probable',
+      },
+      format: 'snapshot',
+      recto: { file: 'mckinstry-loveta-piano-teacher-portrait-recto.jpg' },
+      verso: { file: 'mckinstry-loveta-piano-teacher-portrait-verso.jpg'},
+      description: 'This photograph depicts Loveta McKinstry.',
+      related: [
+      ],
+      inscriptions: [
+      ],
+      depicts: [
+        {
+          person: 'mckinstry-loveta-swann',  // an id in people.ts. Build throws if unknown.
+          confidence: 'certain',  // REQUIRED on every depiction
+          basis: 'Known identity',
+          region: { face: 'recto', x: 26.4, y: 16.5, w: 54.2, h: 44.7 },
+        }
+      ],
+      rights: {
+        status: 'public-domain',
+        note: 'Photographer unidentified; unpublished.',
+      },
+    },
+    {
+      slug: 'osborn-kenneth-mildred-portrait',
+      title: '[Portrait of Kenneth and Mildred Osborn, undated]',
+      controlNumber: 'J.1.19.3',
+      titleSource: 'supplied',
+      place: 'unknown location',
+      date: {
+        display: '[1990-1994]',
+        earliest: 1990,
+        latest: 1994,
+        basis: [
+          'There is no date on this photograph, but a 1990 to 1994 date is likely.',
+        ],
+        confidence: 'probable',
+      },
+      format: 'snapshot',
+      recto: { file: 'osborn-kenneth-mildred-portrait-recto.jpg' },
+      verso: { file: 'osborn-kenneth-mildred-portrait-verso.jpg'},
+      description: 'This photograph depicts Kenneth and Mildred Osborn.',
+      related: [
+      ],
+      inscriptions: [
+      ],
+      depicts: [
+        {
+          person: 'osborn-kenneth',  // an id in people.ts. Build throws if unknown.
+          confidence: 'certain',  // REQUIRED on every depiction
+          basis: 'Known identity',
+          region: { face: 'recto', x: 47.4, y: 13.4, w: 23.3, h: 21 },
+        },
+        {
+          person: 'osborn-mildred-adeline-mckinstry',  // an id in people.ts. Build throws if unknown.
+          confidence: 'certain',  // REQUIRED on every depiction
+          basis: 'Known identity',
+          region: { face: 'recto', x: 25.6, y: 12.7, w: 24.2, h: 21.7 },
+        }
+      ],
+      rights: {
+        status: 'public-domain',
+        note: 'Photographer unidentified; unpublished.',
+      },
+    },
+    {
       slug: 'mckinstry-album',
       title: '[Album of McKinstry photographs]',
       titleSource: 'supplied',

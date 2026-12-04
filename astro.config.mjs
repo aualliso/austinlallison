@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { privateBucketInDev } from './scripts/dev-private.mjs';
+import arrange from './scripts/arrange-plugin.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -33,6 +34,7 @@ export default defineConfig({
   vite: {
     plugins: [
       tailwindcss(),
+      arrange(),
       // Dev server only: shows private photographs from the private bucket
       // while you work on their records. See scripts/dev-private.mjs.
       privateBucketInDev(),

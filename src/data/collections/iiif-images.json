@@ -10744,6 +10744,133 @@
       }
     }
   },
+  "allison-family/allison-jean-painted-portrait-1945-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-painted-portrait-1945-recto-6ffb656c04",
+    "width": 3945,
+    "height": 5371,
+    "sizes": [
+      {
+        "width": 247,
+        "height": 336
+      },
+      {
+        "width": 340,
+        "height": 463
+      },
+      {
+        "width": 680,
+        "height": 926
+      },
+      {
+        "width": 800,
+        "height": 1089
+      },
+      {
+        "width": 1200,
+        "height": 1634
+      },
+      {
+        "width": 1900,
+        "height": 2587
+      },
+      {
+        "width": 1910,
+        "height": 2600
+      },
+      {
+        "width": 3673,
+        "height": 5001
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1910,
+      "study": 3673
+    },
+    "hash": "6ffb656c046dee8ae34ff680aba01c416e0c9b6896ee224cec96df01b1b70829",
+    "download": {
+      "full": {
+        "file": "allison-jean-painted-portrait-1945-recto.jpg",
+        "width": 3945,
+        "height": 5371,
+        "bytes": 1835082
+      },
+      "share": {
+        "file": "allison-jean-painted-portrait-1945-recto-2600px.jpg",
+        "width": 1910,
+        "height": 2600,
+        "bytes": 461263
+      }
+    }
+  },
+  "allison-family/allison-jean-painted-portrait-1945-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-painted-portrait-1945-verso-e4e5f4ccd4",
+    "width": 1941,
+    "height": 2620,
+    "sizes": [
+      {
+        "width": 243,
+        "height": 328
+      },
+      {
+        "width": 340,
+        "height": 459
+      },
+      {
+        "width": 680,
+        "height": 918
+      },
+      {
+        "width": 800,
+        "height": 1080
+      },
+      {
+        "width": 1200,
+        "height": 1620
+      },
+      {
+        "width": 1900,
+        "height": 2565
+      },
+      {
+        "width": 1926,
+        "height": 2600
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1926,
+      "study": null
+    },
+    "hash": "e4e5f4ccd44a35812d0a87c34d7bb04195f5197da79151b39d37a2aaaf44b427",
+    "download": {
+      "full": {
+        "file": "allison-jean-painted-portrait-1945-verso.jpg",
+        "width": 1941,
+        "height": 2620,
+        "bytes": 608673
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-jean-veta-carolyn-fred-jim-portrait-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-jean-veta-carolyn-fred-jim-portrait-recto-0cb72577cc",
@@ -14001,6 +14128,129 @@
       }
     }
   },
+  "allison-family/allison-oscar-sammy-sitting-outside-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-oscar-sammy-sitting-outside-recto-4437ab3bae",
+    "width": 2880,
+    "height": 3739,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 441
+      },
+      {
+        "width": 360,
+        "height": 468
+      },
+      {
+        "width": 680,
+        "height": 883
+      },
+      {
+        "width": 800,
+        "height": 1039
+      },
+      {
+        "width": 1200,
+        "height": 1558
+      },
+      {
+        "width": 1900,
+        "height": 2467
+      },
+      {
+        "width": 2003,
+        "height": 2600
+      },
+      {
+        "width": 2880,
+        "height": 3739
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2003,
+      "study": 2880
+    },
+    "hash": "4437ab3bae7c528b17628515bd90dee55cf6a0f7b997fe3145e2d2e036a09c4c",
+    "download": {
+      "full": {
+        "file": "allison-oscar-sammy-sitting-outside-recto.jpg",
+        "width": 2880,
+        "height": 3739,
+        "bytes": 1147958
+      },
+      "share": {
+        "file": "allison-oscar-sammy-sitting-outside-recto-2600px.jpg",
+        "width": 2003,
+        "height": 2600,
+        "bytes": 575325
+      }
+    }
+  },
+  "allison-family/allison-oscar-sammy-sitting-outside-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-oscar-sammy-sitting-outside-verso-fac0201cf7",
+    "width": 1368,
+    "height": 1747,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 434
+      },
+      {
+        "width": 342,
+        "height": 437
+      },
+      {
+        "width": 680,
+        "height": 868
+      },
+      {
+        "width": 800,
+        "height": 1022
+      },
+      {
+        "width": 1200,
+        "height": 1532
+      },
+      {
+        "width": 1368,
+        "height": 1747
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1368
+      ],
+      "detail": 1368,
+      "study": null
+    },
+    "hash": "fac0201cf72248d3e0e8faefd6b11590903986fe97afb5e83c7ed2e1d9eebbba",
+    "download": {
+      "full": {
+        "file": "allison-oscar-sammy-sitting-outside-verso.jpg",
+        "width": 1368,
+        "height": 1747,
+        "bytes": 238096
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-oscar-simmon-portrait-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-oscar-simmon-portrait-recto-6aeb029d29",
@@ -15439,6 +15689,129 @@
       "share": null
     },
     "store": "private"
+  },
+  "allison-family/didlake-george-ollie-mae-1992-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/didlake-george-ollie-mae-1992-recto-e52edd00a5",
+    "width": 3207,
+    "height": 4144,
+    "sizes": [
+      {
+        "width": 201,
+        "height": 259
+      },
+      {
+        "width": 340,
+        "height": 439
+      },
+      {
+        "width": 680,
+        "height": 879
+      },
+      {
+        "width": 800,
+        "height": 1034
+      },
+      {
+        "width": 1200,
+        "height": 1551
+      },
+      {
+        "width": 1900,
+        "height": 2455
+      },
+      {
+        "width": 2012,
+        "height": 2600
+      },
+      {
+        "width": 3207,
+        "height": 4144
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2012,
+      "study": 3207
+    },
+    "hash": "e52edd00a512d6f96bbb55dbae176a9c82b928ec4ba14c986c3166fed6f6cd09",
+    "download": {
+      "full": {
+        "file": "didlake-george-ollie-mae-1992-recto.jpg",
+        "width": 3207,
+        "height": 4144,
+        "bytes": 914125
+      },
+      "share": {
+        "file": "didlake-george-ollie-mae-1992-recto-2600px.jpg",
+        "width": 2012,
+        "height": 2600,
+        "bytes": 385271
+      }
+    }
+  },
+  "allison-family/didlake-george-ollie-mae-1992-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/didlake-george-ollie-mae-1992-verso-344f41a1f7",
+    "width": 1632,
+    "height": 2064,
+    "sizes": [
+      {
+        "width": 204,
+        "height": 258
+      },
+      {
+        "width": 340,
+        "height": 430
+      },
+      {
+        "width": 680,
+        "height": 860
+      },
+      {
+        "width": 800,
+        "height": 1012
+      },
+      {
+        "width": 1200,
+        "height": 1518
+      },
+      {
+        "width": 1632,
+        "height": 2064
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1632
+      ],
+      "detail": 1632,
+      "study": null
+    },
+    "hash": "344f41a1f790e5432585009c34a5b6780a0d2779c448e3515e8143612e9fa526",
+    "download": {
+      "full": {
+        "file": "didlake-george-ollie-mae-1992-verso.jpg",
+        "width": 1632,
+        "height": 2064,
+        "bytes": 211998
+      },
+      "share": null
+    }
   },
   "allison-family/grizzle-ollie-blanche-funeral-1-recto.jpg": {
     "v": 2,
@@ -18346,6 +18719,129 @@
       }
     }
   },
+  "allison-family/johnson-nan-lt-portrait-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/johnson-nan-lt-portrait-recto-7e5cf4b26d",
+    "width": 3104,
+    "height": 4448,
+    "sizes": [
+      {
+        "width": 194,
+        "height": 278
+      },
+      {
+        "width": 340,
+        "height": 487
+      },
+      {
+        "width": 680,
+        "height": 974
+      },
+      {
+        "width": 800,
+        "height": 1146
+      },
+      {
+        "width": 1200,
+        "height": 1720
+      },
+      {
+        "width": 1814,
+        "height": 2599
+      },
+      {
+        "width": 1900,
+        "height": 2723
+      },
+      {
+        "width": 3104,
+        "height": 4448
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1814,
+      "study": 3104
+    },
+    "hash": "7e5cf4b26dadc61fcf55c4d43e53bff9088d520ed7cc2efb49300cd22df47a17",
+    "download": {
+      "full": {
+        "file": "johnson-nan-lt-portrait-recto.jpg",
+        "width": 3104,
+        "height": 4448,
+        "bytes": 1288504
+      },
+      "share": {
+        "file": "johnson-nan-lt-portrait-recto-2600px.jpg",
+        "width": 1814,
+        "height": 2600,
+        "bytes": 460011
+      }
+    }
+  },
+  "allison-family/johnson-nan-lt-portrait-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family/johnson-nan-lt-portrait-verso-bd22501b92",
+    "width": 1573,
+    "height": 2245,
+    "sizes": [
+      {
+        "width": 197,
+        "height": 281
+      },
+      {
+        "width": 340,
+        "height": 485
+      },
+      {
+        "width": 680,
+        "height": 971
+      },
+      {
+        "width": 800,
+        "height": 1142
+      },
+      {
+        "width": 1200,
+        "height": 1713
+      },
+      {
+        "width": 1573,
+        "height": 2245
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1573
+      ],
+      "detail": 1573,
+      "study": null
+    },
+    "hash": "bd22501b9200df53d4f839e8ed7615bdf62de96f1a204b545c64d634b083e176",
+    "download": {
+      "full": {
+        "file": "johnson-nan-lt-portrait-verso.jpg",
+        "width": 1573,
+        "height": 2245,
+        "bytes": 246168
+      },
+      "share": null
+    }
+  },
   "allison-family/pilot-harold-crew-wife-son-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/pilot-harold-crew-wife-son-recto-967a75caca",
@@ -19616,6 +20112,269 @@
         "bytes": 329459
       },
       "share": null
+    }
+  },
+  "mckinstry-family/cumpsten-bob-loveta-1979-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/cumpsten-bob-loveta-1979-recto-1708694b13",
+    "width": 4913,
+    "height": 6177,
+    "sizes": [
+      {
+        "width": 308,
+        "height": 387
+      },
+      {
+        "width": 340,
+        "height": 427
+      },
+      {
+        "width": 680,
+        "height": 855
+      },
+      {
+        "width": 800,
+        "height": 1006
+      },
+      {
+        "width": 1200,
+        "height": 1509
+      },
+      {
+        "width": 1900,
+        "height": 2389
+      },
+      {
+        "width": 2068,
+        "height": 2600
+      },
+      {
+        "width": 3977,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2068,
+      "study": 3977
+    },
+    "hash": "1708694b13949fdbc2d54d6502ffa8da1b47168839ada562999eed5d73b99943",
+    "download": {
+      "full": {
+        "file": "cumpsten-bob-loveta-1979-recto.jpg",
+        "width": 4913,
+        "height": 6177,
+        "bytes": 2485205
+      },
+      "share": {
+        "file": "cumpsten-bob-loveta-1979-recto-2600px.jpg",
+        "width": 2068,
+        "height": 2600,
+        "bytes": 421005
+      }
+    }
+  },
+  "mckinstry-family/cumpsten-bob-loveta-1979-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/cumpsten-bob-loveta-1979-verso-bb0e0157ef",
+    "width": 2453,
+    "height": 3088,
+    "sizes": [
+      {
+        "width": 307,
+        "height": 386
+      },
+      {
+        "width": 340,
+        "height": 428
+      },
+      {
+        "width": 680,
+        "height": 856
+      },
+      {
+        "width": 800,
+        "height": 1007
+      },
+      {
+        "width": 1200,
+        "height": 1511
+      },
+      {
+        "width": 1900,
+        "height": 2392
+      },
+      {
+        "width": 2065,
+        "height": 2600
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2065,
+      "study": null
+    },
+    "hash": "bb0e0157effe06773ec4c7ad89044597c9a1d729208cbdac17888b7e60b19de3",
+    "download": {
+      "full": {
+        "file": "cumpsten-bob-loveta-1979-verso.jpg",
+        "width": 2453,
+        "height": 3088,
+        "bytes": 584515
+      },
+      "share": null
+    }
+  },
+  "mckinstry-family/cumpsten-loveta-wedding-portrait-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/cumpsten-loveta-wedding-portrait-recto-8153a39f0f",
+    "width": 6294,
+    "height": 8616,
+    "sizes": [
+      {
+        "width": 197,
+        "height": 270
+      },
+      {
+        "width": 340,
+        "height": 465
+      },
+      {
+        "width": 680,
+        "height": 931
+      },
+      {
+        "width": 800,
+        "height": 1095
+      },
+      {
+        "width": 1200,
+        "height": 1643
+      },
+      {
+        "width": 1899,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2601
+      },
+      {
+        "width": 3653,
+        "height": 5001
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1899,
+      "study": 3653
+    },
+    "hash": "8153a39f0f9edfdc862dddfaa745fec66d0ff12f86941bbdcec4bbc70fabbbaa",
+    "download": {
+      "full": {
+        "file": "cumpsten-loveta-wedding-portrait-recto.jpg",
+        "width": 6294,
+        "height": 8616,
+        "bytes": 4716490
+      },
+      "share": {
+        "file": "cumpsten-loveta-wedding-portrait-recto-2600px.jpg",
+        "width": 1899,
+        "height": 2600,
+        "bytes": 465866
+      }
+    }
+  },
+  "mckinstry-family/cumpsten-loveta-wedding-portrait-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/cumpsten-loveta-wedding-portrait-verso-0089cd03b9",
+    "width": 3097,
+    "height": 4257,
+    "sizes": [
+      {
+        "width": 194,
+        "height": 267
+      },
+      {
+        "width": 340,
+        "height": 467
+      },
+      {
+        "width": 680,
+        "height": 935
+      },
+      {
+        "width": 800,
+        "height": 1100
+      },
+      {
+        "width": 1200,
+        "height": 1649
+      },
+      {
+        "width": 1892,
+        "height": 2601
+      },
+      {
+        "width": 1900,
+        "height": 2612
+      },
+      {
+        "width": 3097,
+        "height": 4257
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1892,
+      "study": 3097
+    },
+    "hash": "0089cd03b94ca9e08492169a0faf796da4158fbbda3611fbcf3cc9232c17589c",
+    "download": {
+      "full": {
+        "file": "cumpsten-loveta-wedding-portrait-verso.jpg",
+        "width": 3097,
+        "height": 4257,
+        "bytes": 874692
+      },
+      "share": {
+        "file": "cumpsten-loveta-wedding-portrait-verso-2600px.jpg",
+        "width": 1892,
+        "height": 2600,
+        "bytes": 295028
+      }
     }
   },
   "mckinstry-family/d-folder/deer-in-tree-1-recto.jpg": {
@@ -29247,6 +30006,129 @@
       "share": null
     }
   },
+  "mckinstry-family/didlake-george-ollie-mae-1992-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/didlake-george-ollie-mae-1992-recto-e52edd00a5",
+    "width": 3207,
+    "height": 4144,
+    "sizes": [
+      {
+        "width": 201,
+        "height": 259
+      },
+      {
+        "width": 340,
+        "height": 439
+      },
+      {
+        "width": 680,
+        "height": 879
+      },
+      {
+        "width": 800,
+        "height": 1034
+      },
+      {
+        "width": 1200,
+        "height": 1551
+      },
+      {
+        "width": 1900,
+        "height": 2455
+      },
+      {
+        "width": 2012,
+        "height": 2600
+      },
+      {
+        "width": 3207,
+        "height": 4144
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2012,
+      "study": 3207
+    },
+    "hash": "e52edd00a512d6f96bbb55dbae176a9c82b928ec4ba14c986c3166fed6f6cd09",
+    "download": {
+      "full": {
+        "file": "didlake-george-ollie-mae-1992-recto.jpg",
+        "width": 3207,
+        "height": 4144,
+        "bytes": 914127
+      },
+      "share": {
+        "file": "didlake-george-ollie-mae-1992-recto-2600px.jpg",
+        "width": 2012,
+        "height": 2600,
+        "bytes": 385273
+      }
+    }
+  },
+  "mckinstry-family/didlake-george-ollie-mae-1992-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/didlake-george-ollie-mae-1992-verso-344f41a1f7",
+    "width": 1632,
+    "height": 2064,
+    "sizes": [
+      {
+        "width": 204,
+        "height": 258
+      },
+      {
+        "width": 340,
+        "height": 430
+      },
+      {
+        "width": 680,
+        "height": 860
+      },
+      {
+        "width": 800,
+        "height": 1012
+      },
+      {
+        "width": 1200,
+        "height": 1518
+      },
+      {
+        "width": 1632,
+        "height": 2064
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1632
+      ],
+      "detail": 1632,
+      "study": null
+    },
+    "hash": "344f41a1f790e5432585009c34a5b6780a0d2779c448e3515e8143612e9fa526",
+    "download": {
+      "full": {
+        "file": "didlake-george-ollie-mae-1992-verso.jpg",
+        "width": 1632,
+        "height": 2064,
+        "bytes": 212000
+      },
+      "share": null
+    }
+  },
   "mckinstry-family/group-mckinstry-swann-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/group-mckinstry-swann-recto-afb4589aff",
@@ -34454,6 +35336,129 @@
       "share": null
     }
   },
+  "mckinstry-family/mckinstry-jean-baseball-roswell-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/mckinstry-jean-baseball-roswell-recto-ce6f384626",
+    "width": 3241,
+    "height": 4487,
+    "sizes": [
+      {
+        "width": 203,
+        "height": 281
+      },
+      {
+        "width": 340,
+        "height": 471
+      },
+      {
+        "width": 680,
+        "height": 941
+      },
+      {
+        "width": 800,
+        "height": 1108
+      },
+      {
+        "width": 1200,
+        "height": 1661
+      },
+      {
+        "width": 1878,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2630
+      },
+      {
+        "width": 3241,
+        "height": 4487
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1878,
+      "study": 3241
+    },
+    "hash": "ce6f38462615de530fbaa1a2208d69d1a02a14911949e9e057de8cc1285ecaae",
+    "download": {
+      "full": {
+        "file": "mckinstry-jean-baseball-roswell-recto.jpg",
+        "width": 3241,
+        "height": 4487,
+        "bytes": 1021576
+      },
+      "share": {
+        "file": "mckinstry-jean-baseball-roswell-recto-2600px.jpg",
+        "width": 1878,
+        "height": 2600,
+        "bytes": 366783
+      }
+    }
+  },
+  "mckinstry-family/mckinstry-jean-baseball-roswell-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/mckinstry-jean-baseball-roswell-verso-536997de95",
+    "width": 1585,
+    "height": 2264,
+    "sizes": [
+      {
+        "width": 199,
+        "height": 283
+      },
+      {
+        "width": 340,
+        "height": 486
+      },
+      {
+        "width": 680,
+        "height": 971
+      },
+      {
+        "width": 800,
+        "height": 1143
+      },
+      {
+        "width": 1200,
+        "height": 1714
+      },
+      {
+        "width": 1585,
+        "height": 2264
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1585
+      ],
+      "detail": 1585,
+      "study": null
+    },
+    "hash": "536997de953adbfcf3d97b560e30972d2b8a00b1c22b34b3e2ac8a3a29be61b8",
+    "download": {
+      "full": {
+        "file": "mckinstry-jean-baseball-roswell-verso.jpg",
+        "width": 1585,
+        "height": 2264,
+        "bytes": 373791
+      },
+      "share": null
+    }
+  },
   "mckinstry-family/mckinstry-jean-billy-baldwin-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/mckinstry-jean-billy-baldwin-recto-4f5c3b11b1",
@@ -38265,6 +39270,142 @@
         "bytes": 544612
       },
       "share": null
+    }
+  },
+  "mckinstry-family/mckinstry-loveta-piano-teacher-portrait-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/mckinstry-loveta-piano-teacher-portrait-recto-ee5215d8a7",
+    "width": 6224,
+    "height": 8640,
+    "sizes": [
+      {
+        "width": 195,
+        "height": 270
+      },
+      {
+        "width": 340,
+        "height": 472
+      },
+      {
+        "width": 680,
+        "height": 944
+      },
+      {
+        "width": 800,
+        "height": 1111
+      },
+      {
+        "width": 1200,
+        "height": 1666
+      },
+      {
+        "width": 1873,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2638
+      },
+      {
+        "width": 3602,
+        "height": 5000
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1873,
+      "study": 3602
+    },
+    "hash": "ee5215d8a7642b6130148242c7e24021dbbba297b29bb726e55103f9ec44c430",
+    "download": {
+      "full": {
+        "file": "mckinstry-loveta-piano-teacher-portrait-recto.jpg",
+        "width": 6224,
+        "height": 8640,
+        "bytes": 5457130
+      },
+      "share": {
+        "file": "mckinstry-loveta-piano-teacher-portrait-recto-2600px.jpg",
+        "width": 1873,
+        "height": 2600,
+        "bytes": 486551
+      }
+    }
+  },
+  "mckinstry-family/mckinstry-loveta-piano-teacher-portrait-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/mckinstry-loveta-piano-teacher-portrait-verso-05aa2dbd0d",
+    "width": 3161,
+    "height": 4363,
+    "sizes": [
+      {
+        "width": 198,
+        "height": 273
+      },
+      {
+        "width": 340,
+        "height": 469
+      },
+      {
+        "width": 680,
+        "height": 939
+      },
+      {
+        "width": 800,
+        "height": 1104
+      },
+      {
+        "width": 1200,
+        "height": 1656
+      },
+      {
+        "width": 1884,
+        "height": 2600
+      },
+      {
+        "width": 1900,
+        "height": 2622
+      },
+      {
+        "width": 3161,
+        "height": 4363
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1884,
+      "study": 3161
+    },
+    "hash": "05aa2dbd0d7c00b3f4a68264c9f295383fa3bef5947e17cd1e5abc1a4cdd2bed",
+    "download": {
+      "full": {
+        "file": "mckinstry-loveta-piano-teacher-portrait-verso.jpg",
+        "width": 3161,
+        "height": 4363,
+        "bytes": 1304273
+      },
+      "share": {
+        "file": "mckinstry-loveta-piano-teacher-portrait-verso-2600px.jpg",
+        "width": 1884,
+        "height": 2600,
+        "bytes": 413607
+      }
     }
   },
   "mckinstry-family/mckinstry-loveta-sammy-jean-1924-recto.jpg": {
@@ -45040,6 +46181,129 @@
         "width": 1565,
         "height": 2193,
         "bytes": 333630
+      },
+      "share": null
+    }
+  },
+  "mckinstry-family/osborn-kenneth-mildred-portrait-recto.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/osborn-kenneth-mildred-portrait-recto-f52240b2c2",
+    "width": 3264,
+    "height": 4464,
+    "sizes": [
+      {
+        "width": 204,
+        "height": 279
+      },
+      {
+        "width": 340,
+        "height": 465
+      },
+      {
+        "width": 680,
+        "height": 930
+      },
+      {
+        "width": 800,
+        "height": 1094
+      },
+      {
+        "width": 1200,
+        "height": 1641
+      },
+      {
+        "width": 1900,
+        "height": 2599
+      },
+      {
+        "width": 1901,
+        "height": 2600
+      },
+      {
+        "width": 3264,
+        "height": 4464
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1901,
+      "study": 3264
+    },
+    "hash": "f52240b2c2346ea7e289d8d5ab6eac892fb72bd2ecc901fb0cb65b3cbefd36a7",
+    "download": {
+      "full": {
+        "file": "osborn-kenneth-mildred-portrait-recto.jpg",
+        "width": 3264,
+        "height": 4464,
+        "bytes": 1366652
+      },
+      "share": {
+        "file": "osborn-kenneth-mildred-portrait-recto-2600px.jpg",
+        "width": 1901,
+        "height": 2600,
+        "bytes": 484410
+      }
+    }
+  },
+  "mckinstry-family/osborn-kenneth-mildred-portrait-verso.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/mckinstry-family/osborn-kenneth-mildred-portrait-verso-4963fff11c",
+    "width": 1604,
+    "height": 2208,
+    "sizes": [
+      {
+        "width": 201,
+        "height": 276
+      },
+      {
+        "width": 340,
+        "height": 468
+      },
+      {
+        "width": 680,
+        "height": 936
+      },
+      {
+        "width": 800,
+        "height": 1101
+      },
+      {
+        "width": 1200,
+        "height": 1652
+      },
+      {
+        "width": 1604,
+        "height": 2208
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1604
+      ],
+      "detail": 1604,
+      "study": null
+    },
+    "hash": "4963fff11cd43d4169f7b3254e18a30ca9fe4830a719eac846892f0ea4199d4e",
+    "download": {
+      "full": {
+        "file": "osborn-kenneth-mildred-portrait-verso.jpg",
+        "width": 1604,
+        "height": 2208,
+        "bytes": 236096
       },
       "share": null
     }

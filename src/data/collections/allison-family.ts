@@ -6639,8 +6639,8 @@ export const COLLECTION: Collection = {
       controlNumber: 'J.1.9.1',
       date: {
         display: '[1948-1949]',
-        earliest: 1990,
-        latest: 1991,
+        earliest: 1948,
+        latest: 1949,
         basis: ['Nan appears to be 8 or 9 in this image, which places it in 1948 or 1949.'],
         confidence: 'probable',
       },
@@ -7799,7 +7799,7 @@ export const COLLECTION: Collection = {
       date: {
         display: '[1962-1963]',
         earliest: 1962,
-        latest: 1962,
+        latest: 1963,
         basis: ['The verso has a 1962-1963 date on it. Nothing objects to this.'],
         confidence: 'certain',
       },
@@ -8113,6 +8113,175 @@ export const COLLECTION: Collection = {
           basis:
             'Known identity',
           region: { face: 'recto', x: 29.4, y: 20.1, w: 41.4, h: 43.7 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-jean-painted-portrait-1945',
+      title: '[Colored portrait of Jean Allison, 1945]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'Charlotte, North Carolina',
+      controlNumber: 'J.1.17.4',
+      date: {
+        display: '1945',
+        earliest: 1945,
+        latest: 1945,
+        basis: ['A 1945 date is on the verso. Nothing objects to this. The photograph is also stamped with a "Charlotte, N.C." stamp, which aligns with the period Harold and Jean were in that area.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-jean-painted-portrait-1945-recto.jpg',
+      },
+      verso: {
+        file: 'allison-jean-painted-portrait-1945-verso.jpg',
+      },
+      description:
+        'This photograph depicts Jean Allison posing for a formal portrait. The portrait is hand-colored and was likely taken in Charlotte, North Carolina in 1945. This photograph appears on the cover of Jean\'s book "Love Lifted Me."',
+      inscriptions: [
+        
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-veta-jean-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 30, y: 15.6, w: 39.8, h: 39.9 },
+        }
+      ],
+    },
+    {
+      slug: 'allison-oscar-sammy-sitting-outside',
+      title: '[Photograph of Oscar and Sammy Allison sitting outside, circa 1978-1981]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'unknown location',
+      controlNumber: 'J.0.5',
+      date: {
+        display: '[1978-1981]',
+        earliest: 1978,
+        latest: 1981,
+        basis: ['There is no date on the photograph, but it was likely taken between 1978 and 1981.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'allison-oscar-sammy-sitting-outside-recto.jpg',
+      },
+      verso: {
+        file: 'allison-oscar-sammy-sitting-outside-verso.jpg',
+      },
+      description:
+        'This photograph depicts Oscar and Sammy Allison sitting outside at an unknown location. This photograph was likely taken between 1978 and 1981. Oscar died in 1982, so this is certain from before that date.',
+      inscriptions: [
+        
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'allison-sammy-nan-mckinstry',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 50, y: 20.3, w: 10.3, h: 11.1 },
+        },
+        {
+          person: 'allison-oscar-ingle',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 30.6, y: 18.9, w: 11.5, h: 12.2 },
+        }
+      ],
+    },
+    {
+      slug: 'didlake-george-ollie-mae-1992',
+      title: '[George and Ollie Mae Didlake, 1992]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'unknown location',
+      controlNumber: 'J.1.21.2',
+      date: {
+        display: '[1992]',
+        earliest: 1992,
+        latest: 1992,
+        basis: ['There is no date on the photograph, but there is a date stamp on the recto.'],
+        confidence: 'certain',
+      },
+      recto: {
+        file: 'didlake-george-ollie-mae-1992-recto.jpg',
+      },
+      verso: {
+        file: 'didlake-george-ollie-mae-1992-verso.jpg',
+      },
+      description:
+        'This photograph depicts George and Ollie Mae Didlake. This photograph was likely taken in 1992.',
+      inscriptions: [
+        
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'didlake-george-howard',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 22.3, y: 16, w: 31, h: 30.7 },
+        },
+        {
+          person: 'didlake-ollie-mae-grizzle',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 59.8, y: 23.8, w: 26.5, h: 30 },
+        }
+      ],
+    },
+    {
+      slug: 'johnson-nan-lt-portrait',
+      title: '[L.T. and Nan Johnson, undated]',
+      titleSource: 'supplied',
+      format: 'snapshot',
+      place: 'unknown location',
+      controlNumber: 'J.1.22.3',
+      date: {
+        display: '[1985-1995]',
+        earliest: 1985,
+        latest: 1995,
+        basis: ['There is no date on the photograph, but a 1985 to 1995 date is likely.'],
+        confidence: 'probable',
+      },
+      recto: {
+        file: 'johnson-nan-lt-portrait-recto.jpg',
+      },
+      verso: {
+        file: 'johnson-nan-lt-portrait-verso.jpg',
+      },
+      description:
+        'This photograph depicts L.T. and Nan Johnson. This photograph was likely taken between 1985 and 1995.',
+      inscriptions: [
+        
+      ],
+      mentions: [ 
+      ],
+      depicts: [
+        {
+          person: 'johnson-lindsay-thomas',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 54.3, y: 15.3, w: 37.1, h: 35.6 },
+        },
+        {
+          person: 'johnson-nan-allison',
+          confidence: 'certain',
+          basis:
+            'Known identity',
+          region: { face: 'recto', x: 10.4, y: 29.2, w: 39.8, h: 36.1 },
         }
       ],
     },

@@ -804,7 +804,7 @@ const galleryData: GalleryInput[] = [
         place: 'Afton, Dickens County, Texas',
         lat:  33.758793, lng: -100.815778,
         specs: '70mm \u00B7 \u0192/8 \u00B7 1/160s',
-        x: 1760, y: 290, w: 250,
+        x: 740, y: 950, w: 250,
         caption: 'The gin at Afton sits at the curve of FM 193. Seen here near a late-winter sunset, the gin\'s waxing silhouette features typical blueish gray corrugated metal with splotches of rust becoming more evident. The community\'s water tower is visible in the foreground.',
       },
       {
@@ -1044,7 +1044,7 @@ const galleryData: GalleryInput[] = [
         place: 'Grow, King County, Texas',
         lat:  33.810704, lng: -100.304183,
         specs: '200mm \u00B7 \u0192/5.6 \u00B7 1/640s',
-        x: 1000, y: 550, w: 250,
+        x: 920, y: 650, w: 370,
         caption: 'This close-up view of the front of the Grow Gin shows its final signage and the state of its metal siding. It is evident from this view that some of the metal has been replaced or some of it is newer than other portions. Bullet holes or hailstone damage on the signage is evident.',
       },
       {
@@ -1054,7 +1054,7 @@ const galleryData: GalleryInput[] = [
         place: 'Lakeview, Floyd County, Texas',
         lat:  33.877, lng: -101.254,
         specs: '24mm \u00B7 \u0192/8 \u00B7 1/1600s',
-        x: 800, y: 350, w: 250,
+        x: 660, y: 400, w: 230,
         caption: 'The Lakeview Gin at Lakeview in Floyd County remains a suitable structure for storing some old farm equipment on the harsh Llano Estacado. This gin is in good shape, but it is showing its age with rusted metal and broken windows. The Hardwicke-Etter signage remains in good shape.',
       },
       {
@@ -1064,7 +1064,7 @@ const galleryData: GalleryInput[] = [
         place: 'Littlefield, Lamb County, Texas',
         lat:  33.916605, lng: -102.398870,
         specs: '12mm \u00B7 \u0192/2.8 \u00B7 1/500s',
-        x: 1100, y: 350, w: 250,
+        x: 590, y: 600, w: 260,
         caption: 'An aerial view of the Lumsden-Perkins Gin west of Littlefield. Several structures are still standing and illustrate the once-thriving gin and its operations. Photographed here in November 2025, the deteriorating structures continue to be a presence on the gin yard. A segment of the corrugated metal roof is missing.',
       },
       {
@@ -1074,7 +1074,7 @@ const galleryData: GalleryInput[] = [
         place: 'New Lynn, Lynn County, Texas',
         lat:  33.211, lng: -101.666,
         specs: '12mm \u00B7 \u0192/2.8 \u00B7 1/500s',
-        x: 1270, y: 530, w: 250,
+        x: 1330, y: 600, w: 210,
         caption: 'Perhaps one of the most unusual building adaptations for a cotton gin, the former New Lynn School was transformed into the New Lynn Gin after the school consolidated with Wilson after 1947. The former gin is adorned with gin equipment signage to show the once active property.',
       },
       {
@@ -1084,7 +1084,7 @@ const galleryData: GalleryInput[] = [
         place: 'Anton, Lamb County, Texas',
         lat:  33.806059, lng: -102.159633,
         specs: '70mm \u00B7 \u0192/5.6 \u00B7 1/1000s',
-        x: 1240, y: 750, w: 250,
+        x: 1180, y: 910, w: 250,
         caption: 'One of the gins in Anton, Texas sits here in good shape. Although there are missing slats in the roof, the gin and its corrugated metal remain in good condition. Appropriate era signage adorns the exterior.',
       },
       {
@@ -1094,7 +1094,7 @@ const galleryData: GalleryInput[] = [
         place: 'Earth, Lamb County, Texas',
         lat:  34.232175, lng: -102.410525,
         specs: '24mm \u00B7 \u0192/8 \u00B7 1/400s',
-        x: 950, y: 730, w: 250,
+        x: 890, y: 910, w: 250,
         caption: 'The Earth Gin Company gin shows signs of age, but some of its unique signage can still be seen. The gin features a Kimbell-Bishard sign, which is one of the more unique signs to be seen on an older cotton gin.',
       },
       {
@@ -1104,7 +1104,7 @@ const galleryData: GalleryInput[] = [
         place: 'Enochs, Bailey County, Texas',
         lat:  33.873397, lng: -102.759468,
         specs: '70mm \u00B7 \u0192/8 \u00B7 1/400s',
-        x: 700, y: 550, w: 250,
+        x: 910, y: 350, w: 390,
         caption: 'This is a west side view of the Gardner-Hankins Gin at Enochs. Trees continue to encroach on this aging gin as the corrugated metal ripples, peels, and deteriorates.',
       },
       {
@@ -1114,7 +1114,7 @@ const galleryData: GalleryInput[] = [
         place: 'Finney, Hale County, Texas',
         lat:  34.277, lng: -101.716,
         specs: '30mm \u00B7 \u0192/4.4 \u00B7 1/320s',
-        x: 1370, y: 320, w: 250,
+        x: 1320, y: 330, w: 300,
         caption: 'This is an aerial view of the gin at Finney in Hale County, Texas. Missing roof panels and rust weeping down the sides of the structure define this elongated gin just off Interstate 27. This view provides a good perspective of pylons that mark the location of former gin yard structures.',
       },
       {
@@ -1124,7 +1124,7 @@ const galleryData: GalleryInput[] = [
         place: 'Klondike, Dawson County, Texas',
         lat:  32.559078, lng: -101.956179,
         specs: '24mm \u00B7 \u0192/8 \u00B7 1/640s',
-        x: 1540, y: 520, w: 250,
+        x: 1570, y: 540, w: 290,
         caption: 'The Klondike Gin at Klondike in Dawson County, Texas shows remnant suction equipment still attached to the canopy structure. Seen here in 2022, this gin has deteriorated in recent years as a part of the canopy has now fallen and addtional corrugated metal has been damaged or removed.',
       },
       {
@@ -1134,7 +1134,7 @@ const galleryData: GalleryInput[] = [
         place: 'Needmore, Bailey County, Texas',
         lat:  34.033260, lng: -102.737157,
         specs: '12mm \u00B7 \u0192/8 \u00B7 1/400s',
-        x: 680, y: 760, w: 250,
+        x: 500, y: 800, w: 370,
         caption: 'This aerial view of the Needmore Co-Op gin shows the structure and its missing roof panels in 2018 about six or seven years before it was completely torn down. Trees can be seen near the structure further indicating its abandoned status then.',
       },
       {
@@ -1144,7 +1144,7 @@ const galleryData: GalleryInput[] = [
         place: 'Spade, Lamb County, Texas',
         lat:  33.920602, lng: -102.153968,
         specs: '200mm \u00B7 \u0192/5.6 \u00B7 1/640s',
-        x: 1540, y: 760, w: 250,
+        x: 1470, y: 790, w: 390,
         caption: 'The active Spade Co-Op Gin is seen here in February 2018 nearing the end of ginning season on the Texas High Plains. A faint gray dust can be seen in the frame as work proceeds at the gin. ',
       },
     ],
@@ -1529,6 +1529,10 @@ export type ResolvedSheet = {
   bounds: { minX: number; minY: number; maxX: number; maxY: number };
   centerX: number;
   centerY: number;
+    /** how far right of its own authored coordinates this sheet was laid.
+   *  The dev-only arrange tool subtracts it to write x back in the
+   *  sheet's own coordinates. */
+  offsetX: number;
   /** global plate indices on this sheet, in plate order */
   plates: number[];
 };
@@ -1736,6 +1740,7 @@ async function build(): Promise<ResolvedGallery[]> {
         bounds: b,
         centerX: Math.round((b.minX + b.maxX) / 2),
         centerY: Math.round((b.minY + b.maxY) / 2),
+                offsetX: k * stride,
         plates: idx,
       };
     });
@@ -1874,4 +1879,4 @@ async function buildCovers(): Promise<SeriesCover[]> {
 export function getCovers(): Promise<SeriesCover[]> {
   if (!coverCache) coverCache = buildCovers();
   return coverCache;
-}
+}
