@@ -86,9 +86,8 @@
  * work on both.
  */
 import RootLayout from '../layouts/RootLayout.astro';
-import { getCovers, getGalleries } from '../data/photography';
+import { getCovers, getGalleries, LICENSE_EMAIL } from '../data/photography';
 import { plateLight } from '../lib/solar';
-import { ROOM_HANDOFF_KEY, cachedCloud, roomLight } from '../lib/room';
 
 const series = await getCovers();
 const galleries = await getGalleries();
@@ -137,6 +136,91 @@ const STRIP_MAX = 5;
    format from the module that owns the plates instead of both
    knowing it. Until then, this is the single copy on this side. */
 const plateParam = (index: number) => String(index + 1).padStart(2, '0');
+
+/* ── THE SHORT LINE, FOR A PHONE ────────────────────────────────────
+   A phone used to clamp the lede to three lines, which cut it wherever
+   the third line ended — "economic prosperit…" — and a reader cannot
+   tell a clamp from a typo. Now the phone shows a whole sentence.
+
+   `ledeShort` on a SeriesEntry, if you write one, is used as it is.
+   Without it the first sentence of the lede stands in, which for every
+   series today is the line that says what the series IS; the rest is
+   the pitch. Either way the full lede stays in the page for a screen
+   reader (see .lede-full). Read with the same `in` test as coverAlt, so
+   the field needs no change to photography.ts until you want it. */
+const shortLede = (s: (typeof series)[number]) => {
+  if ('ledeShort' in s && typeof s.ledeShort === 'string' && s.ledeShort.trim()) return s.ledeShort.trim();
+  const first = s.lede.match(/^.+?[.!?](?=\s|$)/)?.[0];
+  return first && first.length < s.lede.trim().length ? first : null;
+};
+
+/* ── WHAT SURVIVES THE CROP ─────────────────────────────────────────
+   A full-bleed cover is cut to the screen's shape, and object-fit takes
+   the cut from the centre: a wide screen loses top and bottom equally,
+   whatever is in them. `coverFocus` on a SeriesEntry ('50% 70%', 'left
+   bottom' — any object-position) says where the picture is, and the
+   crop keeps that. Same optional `in` read as above. */
+const coverFocus = (s: (typeof series)[number]) =>
+  'coverFocus' in s && typeof s.coverFocus === 'string' && s.coverFocus.trim()
+    ? s.coverFocus.trim()
+    : '50% 50%';
+
+/* What the contents list says under each title: how many plates the
+   desk holds and where they were made — the catalogue facts, from the
+   same records the light table reads. A series with no desk yet says so. */
+function contentsMeta(s: (typeof series)[number]) {
+  const g = galleries.find((x) => x.slug === s.slug);
+  if (!s.built || !g) return null;
+  const count = g.plates.filter((p) => !p.draft).length;
+  const places = g.region.split('|').map((r) => r.trim()).filter(Boolean).join(', ');
+  return `${count} plates${places ? ` \u00B7 ${places}` : ''}`;
+}
+
+/* ── THE BACK MATTER ────────────────────────────────────────────────
+   The album ends the way a photobook does: the indexes, a note on the
+   work, and a colophon, on the same paper as the opening, and then the
+   footer's sky rises out of that paper (see THE PAPER UNDER THE FOOTER).
+
+   The counts and places are read from the light tables' own records, so
+   they keep themselves right. The rest is yours to write, here:
+
+     ALBUM_NOTE       a few sentences on the work, in your words. Left
+                      empty, its column is not shown at all.
+     ALBUM_COLOPHON   lines added to the colophon after Plates and Places:
+                      the years, the equipment, how the files were made.
+                      Each is [label, text]; an empty list adds nothing. */
+const ALBUM_NOTE: string = '';
+const ALBUM_COLOPHON: [string, string][] = [
+  // ['Made', '2016–2026'],
+  // ['Equipment', '…'],
+  // ['Process', '…'],
+];
+
+const backSeries = series.map((s) => {
+  const g = s.built ? galleries.find((x) => x.slug === s.slug) : undefined;
+  return {
+    slug: s.slug,
+    number: s.number,
+    title: s.title,
+    plates: g ? g.plates.filter((p) => !p.draft).length : null,
+  };
+});
+const backTotal = backSeries.reduce((n, s) => n + (s.plates ?? 0), 0);
+const backPublished = backSeries.filter((s) => s.plates !== null).length;
+const backPlaces = [
+  ...new Set(galleries.flatMap((g) => g.region.split('|').map((r) => r.trim()).filter(Boolean))),
+];
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const colophon: [string, string][] = [
+  ['Plates', `${backTotal}, in ${NUMBER_WORDS[backPublished] ?? backPublished} published series`],
+  ['Places', backPlaces.join(', ')],
+  ...ALBUM_COLOPHON,
+  ['Licensing', LICENSE_EMAIL],
+];
+
+/* The opening's line is the page's own description, less the byline
+   the header already carries. */
+const OPENING_LINE = DESCRIPTION.replace(/,? by Austin Allison\.?$/, '.');
 
 function stripFor(s: (typeof series)[number]) {
   const g = galleries.find((x) => x.slug === s.slug);
@@ -244,7 +328,13 @@ function chromeVarsFor(s: (typeof series)[number]) {
 }
 
 function paneStyle(s: (typeof series)[number]) {
-  const vars = { ...lightVarsFor(s), ...chromeVarsFor(s) };
+  const vars = {
+    ...lightVarsFor(s),
+    ...chromeVarsFor(s),
+    // the cover's own shape, which a phone lays it out at (see the phone tier)
+    '--cover-ar': `${s.width} / ${s.height}`,
+    '--cover-focus': coverFocus(s),
+  };
   return Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(';');
 }
 
@@ -265,6 +355,61 @@ if (belowHorizon.length) {
   bleed
 >
   <div class="album relative" data-exit-vw={EXIT_WIDTH_VW}>
+    {/* ── THE OPENING ─────────────────────────────────────────────
+        The page had no <h1> — four h2s under nothing — and a first
+        visit landed on Series I filling the screen with no sign of what
+        the page was or that three more series followed. This is the
+        title page: what these are, and the four of them, each a link to
+        its own pane below. Series I's cover rises into view under it, so
+        the album still starts with a photograph one flick away. */}
+    <section class="opening" id="contents" aria-labelledby="album-title">
+      <div class="opening-inner">
+        <div class="opening-head">
+          <div class="opening-title">
+            <p class="opening-eyebrow">Photography</p>
+            <h1 id="album-title" class="font-serif text-caprock">Visual Monographs</h1>
+          </div>
+          <p class="opening-line font-serif">{OPENING_LINE}</p>
+        </div>
+        <ol class="contents" role="list">
+          {series.map((s, k) => {
+            const meta = contentsMeta(s);
+            return (
+              <li style={`--k:${k}`}>
+                <a href={`#${s.slug}`} class="contents-item">
+                  <span class="contents-print">
+                    <img
+                      src={s.src}
+                      srcset={s.srcset ?? s.wideSrcset}
+                      sizes="(min-width: 1024px) 24vw, (min-width: 768px) 44vw, 40vw"
+                      width={s.width}
+                      height={s.height}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      style={`object-position:${coverFocus(s)}`}
+                    />
+                  </span>
+                  <span class="contents-text">
+                    <span class="contents-name">
+                      <span class="contents-no font-serif" aria-hidden="true">{s.number}</span>
+                      <span class="font-serif text-caprock">
+                        <span class="sr-only">Series {s.number}. </span>{s.title}
+                      </span>
+                    </span>
+                    {meta && <span class="contents-meta">{meta}</span>}
+                    <span class={`contents-state ${s.built ? '' : 'is-pending'}`}>
+                      {s.built ? <>View the series &darr;</> : 'In preparation'}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+
     {series.map((s, i) => {
       const href = s.built ? `/photography/${s.slug}` : null;
       const headingId = `series-${s.slug}`;
@@ -299,7 +444,7 @@ if (belowHorizon.length) {
               height={s.height}
               alt={coverAlt(s)}
               loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'auto'}
+              fetchpriority="auto"
               decoding="async"
               class="unmatted plate"
             />
@@ -343,7 +488,15 @@ if (belowHorizon.length) {
               </h2>
             </div>
 
-            <p class="slip-lede font-serif text-base leading-relaxed text-iron/80">{s.lede}</p>
+            {(() => {
+              const short = shortLede(s);
+              return (
+                <p class="slip-lede font-serif text-base leading-relaxed text-iron/80">
+                  <span class={short ? 'lede-full' : undefined}>{s.lede}</span>
+                  {short && <span class="lede-short" aria-hidden="true">{short}</span>}
+                </p>
+              );
+            })()}
 
             <div class="slip-rule">
             {href ? (
@@ -355,7 +508,7 @@ if (belowHorizon.length) {
                 data-plate={desk ? String(desk.index) : ''}
                 data-aspect={desk ? desk.aspect.toFixed(4) : ''}
               >
-                Visit the Gallery Light Table &rarr;
+                Open the light table &rarr;
               </a>
             ) : (
               <span class="inline-block py-1.5 font-mono text-[11px] uppercase tracking-widest text-iron/70">
@@ -371,8 +524,8 @@ if (belowHorizon.length) {
                 <a
                   href={`/photography/${s.slug}?plate=${t.no}`}
                   class="strip-print"
-                  style={`--tilt:${[-1.6, 1.1, -0.7, 1.8, -1.2, 0.6, -1.9][k % 7]}deg; --shift:${
-                    (strip.length - 1 - k) * -12
+                  style={`--tilt:${[-0.8, 0.5, -0.3, 0.7, -0.5, 0.3, -0.6][k % 7]}deg; --shift:${
+                    (strip.length - 1 - k) * -44
                   }px; --i:${strip.length - 1 - k}`}
                 >
                   <img src={t.src} alt={t.label} loading="lazy" decoding="async" width="280" />
@@ -390,10 +543,11 @@ if (belowHorizon.length) {
               counts — it says how many are left and what they are,
               rather than restating that pages scroll.
 
-              The last pane points at the plate index, so the album ends
-              somewhere instead of simply stopping. */}
-          <a class="catchword" href={next ? `#${next.slug}` : '/photography/plates'}>
-            {next ? `${next.number}. ${next.title}` : 'Plate index'} &rarr;
+              The last pane points down to the back matter, which the
+              footer carries on this page (Footer.astro): the indexes, the
+              colophon, and the way back to the contents. */}
+          <a class="catchword" href={next ? `#${next.slug}` : '#back-matter'}>
+            {next ? <>{next.number}. {next.title} &rarr;</> : <>Back matter &darr;</>}
           </a>
 
         </section>
@@ -418,6 +572,65 @@ if (belowHorizon.length) {
         the strip of viewport under the header, once the header has
         faded. Fixed, below the leaving pane (which lifts to z-45) and
         below the header (z-50) until the header goes. */}
+    {/* ── THE BACK MATTER ── see the frontmatter. */}
+    <section class="back" id="back-matter" aria-labelledby="back-title">
+      <div class="back-inner">
+        <p class="back-eyebrow">End of the album</p>
+        <h2 id="back-title" class="back-title font-serif text-caprock">Back matter</h2>
+        <div class:list={['back-cols', { 'back-cols--note': ALBUM_NOTE }]}>
+          <nav class="back-col" aria-label="The plates">
+            <h3 class="back-label">The plates</h3>
+            <a class="back-index" href="/photography/plates">
+              <span class="back-big font-serif text-caprock">Plate index &rarr;</span>
+              <span class="back-sub">All {backTotal} plates, in series order</span>
+            </a>
+            <a class="back-index" href="/photography/plates/by-place">
+              <span class="back-big font-serif text-caprock">Place index &rarr;</span>
+              <span class="back-sub">By state and county</span>
+            </a>
+            <ol class="back-series" role="list">
+              {backSeries.map((s) => (
+                <li>
+                  <a href={`#${s.slug}`}>
+                    <span class="back-no font-serif" aria-hidden="true">{s.number}</span>
+                    <span class="back-name font-serif"><span class="sr-only">Series {s.number}. </span>{s.title}</span>
+                    <span class="back-count">{s.plates === null ? 'In preparation' : `${s.plates} plates`}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {ALBUM_NOTE && (
+            <div class="back-col">
+              <h3 class="back-label">A note on the work</h3>
+              <p class="back-note font-serif">{ALBUM_NOTE}</p>
+              <p class="back-sign font-serif">Austin Allison</p>
+              <p class="back-place">Lubbock, Texas</p>
+            </div>
+          )}
+          <div class="back-col">
+            <h3 class="back-label">Colophon</h3>
+            <dl class="back-colophon">
+              {colophon.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd class="font-serif">{k === 'Licensing' ? <a href={`mailto:${v}`}>{v}</a> : v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+        <div class="back-foot">
+          <a class="back-top" href="#contents">&uarr; Back to the contents</a>
+          <nav class="back-marks font-serif" aria-label="Series">
+            {series.map((s) => (
+              <a href={`#${s.slug}`} aria-label={`Series ${s.number}, ${s.title}`}>{s.number}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </section>
+
     <div class="room-veil" aria-hidden="true"></div>
 
     <nav class="rail flex flex-col gap-2" aria-label="Series">
@@ -428,6 +641,7 @@ if (belowHorizon.length) {
           data-for={s.slug}
           aria-label={`Series ${s.number}, ${s.title}`}
         >
+          <span class="rail-title" aria-hidden="true">{s.title}</span>
           <span class="rail-no">{s.number}</span>
           <span class="rail-tick"></span>
         </a>
@@ -486,19 +700,16 @@ if (belowHorizon.length) {
     position: relative;
     height: calc(100svh - var(--header-h, 0px));
 
-    /* THE DESK — the same sheet the light table lays its plates on.
-       It used to be dust with a ruled ledger line, while the light
-       table was canvas with contours: 2.11:1 apart, two different
-       surfaces for the one thing the zoom insists is continuous. The
-       survey grid won because it is the coordinate system these
-       photographs were taken inside, and both pages draw it from
-       global.css. See that file for the 6:1 rhythm that carries it.
+    /* THE DESK — the album's paper (see THE PAPER below), the same
+       sheet the opening is printed on. It carried the survey grid from
+       global.css while the light table did; the light table is a lit
+       room now, and the handoff dims this paper into it (.veil), so
+       there is no longer a grid on the far side to match.
 
        --plate-desk carries the paper's colour under the plate's own
        sun; without a date it resolves to the plain sheet. */
-    background-color: var(--plate-desk, var(--color-desk, #F5F3ED));
-    background-image: var(--plat-lines);
-    background-size: var(--plat-sizes);
+    background-color: var(--plate-desk, var(--album-paper));
+    background-image: var(--album-fibre);
     /* NO min-height. A floor here can only ever make the pane TALLER
        than the viewport it is supposed to be, which is the one thing
        it must never be: the foot is anchored to the pane's bottom
@@ -514,6 +725,311 @@ if (belowHorizon.length) {
     overflow: hidden;
     scroll-snap-align: start;
     scroll-margin-top: var(--header-h, 0px);
+  }
+
+  /* ── THE PAPER ──────────────────────────────────────────────
+     The album's desk, without the survey grid. The plat lines came over
+     from the light table when both pages shared one surface; the light
+     table has since become a lit room, and on a title page the grid read
+     as graph paper — a layout tool left showing — more than as land.
+     What is left is paper: a warm sheet, a fibre too fine to notice as
+     pattern, and the light a little stronger at the top, where a lamp
+     would be. The fibre is an SVG drawn ONCE as a background image —
+     no filter on any element, which is the thing that has been slow in
+     Firefox on this site. */
+  .album {
+    --album-paper: #f3f0e9;
+    --album-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+
+  /* ── THE OPENING ────────────────────────────────────────────
+     A title page, set the way a catalogue opens: the title and the line
+     beside it, a hairline, then the four series as prints with the facts
+     under each — how many plates, where. Series I's cover rises into
+     view below, so the album is still a photograph one flick away.
+
+     Shorter than a screen by 4rem on purpose: that strip is the top of
+     Series I, which says there is more below without a word. */
+  .opening {
+    position: relative;
+    min-height: calc(100svh - var(--header-h, 0px) - 4rem);
+    display: flex;
+    align-items: center;
+    background-color: var(--album-paper);
+    background-image:
+      radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.55), transparent 70%),
+      var(--album-fibre);
+    scroll-snap-align: start;
+    scroll-margin-top: var(--header-h, 0px);
+  }
+
+  @supports not (height: 100svh) {
+    .opening {
+      min-height: calc(100vh - var(--header-h, 0px) - 4rem);
+    }
+  }
+
+  .opening-inner {
+    width: 100%;
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 2.5rem;
+  }
+
+  .opening-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgb(26 25 25 / 0.14);
+  }
+
+  .opening-eyebrow {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgb(26 25 25 / 0.6);
+  }
+
+  .opening h1 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(2.75rem, 7vw, 5.75rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+
+  .opening-line {
+    margin: 0;
+    max-width: 34rem;
+    font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+    line-height: 1.5;
+    color: rgb(26 25 25 / 0.78);
+  }
+
+  .contents {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+
+  .contents-item {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* On a phone the list is an index: a print and its entry on each line,
+     ruled between, so the four read as a table of contents rather than
+     as a grid of tiles with titles wrapping under them. */
+  .contents li + li .contents-item {
+    border-top: 1px solid rgb(26 25 25 / 0.1);
+  }
+
+  .contents-print {
+    display: block;
+    padding: 4px;
+    background: #fff;
+    box-shadow:
+      0 1px 1px rgb(25 20 16 / 0.12),
+      0 10px 22px -12px rgb(25 20 16 / 0.5);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+  }
+
+  .contents-print img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .contents-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .contents-name {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .contents-no {
+    flex: none;
+    font-weight: 400;
+    color: rgb(120 140 112 / 0.85);
+  }
+
+  .contents-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    color: rgb(26 25 25 / 0.6);
+  }
+
+  .contents-state {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-redbed, #a4553c);
+  }
+
+  .contents-state.is-pending {
+    color: rgb(26 25 25 / 0.55);
+  }
+
+  /* From a tablet up: the title and its line side by side, the four as
+     prints in a row, each with its entry under it. */
+  @media (min-width: 768px) {
+    .opening-inner {
+      padding: 3rem 2.5rem 3.25rem;
+    }
+
+    .opening-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .opening-title {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .opening-line {
+      flex: 0 1 30rem;
+      padding-bottom: 0.35rem;
+    }
+
+    .contents {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.25rem 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .contents-item {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.9rem;
+      padding: 0;
+    }
+
+    .contents li + li .contents-item {
+      border-top: 0;
+    }
+
+    .contents-name {
+      font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .opening-inner {
+      padding: 3.5rem 3rem 3.75rem;
+    }
+
+    .contents {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.25rem;
+    }
+  }
+
+  /* With a pointer: the print you point at lifts off the paper and the
+     others step back, the way a hand picks one out of a row. */
+  @media (hover: hover) {
+    .contents-item:hover .contents-print,
+    .contents-item:focus-visible .contents-print {
+      transform: translateY(-6px) rotate(-0.4deg);
+      box-shadow:
+        0 2px 2px rgb(25 20 16 / 0.1),
+        0 22px 34px -16px rgb(25 20 16 / 0.55);
+    }
+
+    .contents:has(.contents-item:hover) .contents-item:not(:hover) {
+      opacity: 0.6;
+    }
+
+    .contents-item {
+      transition: opacity 320ms ease;
+    }
+  }
+
+  /* LAID DOWN, NOT FADED IN. On arrival the prints come onto the paper
+     one after another from a little above, settling from a slight turn —
+     a quarter of a second each, the whole row inside a second. Once, on
+     load; never again on scroll. */
+  @keyframes contents-lay {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) rotate(var(--lay-turn, -1.2deg));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .contents li {
+    animation: contents-lay 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(160ms + var(--k, 0) * 110ms);
+  }
+
+  .contents li:nth-child(even) {
+    --lay-turn: 1deg;
+  }
+
+  .opening-head {
+    animation: contents-lay 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    --lay-turn: 0deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contents li,
+    .opening-head {
+      animation: none;
+    }
+
+    .contents-print,
+    .contents-item {
+      transition: none;
+    }
+  }
+
+  /* ── UNDER THE HEADER'S SEAM ────────────────────────────────
+     On a phone the header carries a 13px transparent strip below the
+     horizon for its menu word (.menu-seam in Header.astro). Transparent
+     means it shows whatever is behind the sticky header — and at the top
+     of this page that was the bare white body, a white band between the
+     header and the paper. So the album runs up under it by exactly that
+     much, the same thing the home page's desk does, and the opening
+     gives the 13px back inside so nothing it holds moves. */
+  @media (max-width: 767px) {
+    :global(html[data-js]) .album {
+      margin-top: -13px;
+    }
+
+    :global(html[data-js]) .opening-inner {
+      padding-top: calc(2.25rem + 13px);
+    }
   }
 
   @supports not (height: 100svh) {
@@ -544,6 +1060,31 @@ if (belowHorizon.length) {
       animation-fill-mode: both;
       animation-duration: auto;
       animation-timeline: view(block);
+    }
+  }
+
+  /* ── NOT ON A TOUCHSCREEN ───────────────────────────────────
+     On a phone the gutter was the white gaps. Two reasons, both
+     specific to touch:
+
+     1. A pane is 100svh tall — the viewport with the browser's
+        toolbar SHOWING. Scroll and the toolbar hides, the viewport
+        grows by its height, and the next pane rises into the space at
+        the bottom. That pane is at the start of its view timeline, so
+        it is fully contracted: a strip of pale paper with a shrunken
+        photograph in it, under every pane at rest.
+     2. A finger stops wherever it lets go, so the page spends most of
+        its time between panes, which is exactly where the gutter is
+        deepest. With a mouse the snap carries you through the seam in
+        a moment; with a thumb you sit in it.
+
+     So on touch the panes meet edge to edge, photograph to photograph.
+     The seam is a plain cut, and what peeks in under a pane is the
+     next cover, not paper. (hover: none) rather than a width, because
+     a tablet has the same toolbar and the same thumb. */
+  @media (hover: none) {
+    .pane {
+      animation: none;
     }
   }
 
@@ -606,7 +1147,7 @@ if (belowHorizon.length) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: var(--cover-focus, 50% 50%);
     display: block;
   }
 
@@ -695,29 +1236,20 @@ if (belowHorizon.length) {
     z-index: 2;
     top: 1.25rem;
     right: 1.25rem;
+    /* ON PAPER, NOT ON THE PICTURE. The ink sampled from the cover kept
+       it legible over plain sky and lost it over grass and stubble —
+       Tule Creek's label all but vanished. A slip of the desk's paper
+       under it reads on any photograph, and it is the same thing the
+       light table does: the caption is written on the mount. */
+    padding: 6px 10px;
+    background: rgb(243 240 232 / 0.9);
+    color: var(--color-iron, #1a1919);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     pointer-events: none;
     transform: translateY(calc(-24px * var(--reveal)));
-    color: color-mix(
-      in oklab,
-      var(--ink-plateline, rgb(255 255 255 / 0.78)) calc((1 - var(--reveal)) * 100%),
-      var(--color-iron, #1a1919)
-    );
-    text-shadow: 0 0 calc(7px * var(--halo-plateline-strength, 0.8))
-        color-mix(
-          in oklab,
-          var(--halo-plateline, rgb(0 0 0 / 0.55)) calc((1 - var(--reveal)) * 100%),
-          transparent
-        ),
-      0 1px 3px
-        color-mix(
-          in oklab,
-          var(--halo-plateline, rgb(0 0 0 / 0.55)) calc((1 - var(--reveal)) * 100%),
-          transparent
-        );
     transition: opacity 240ms ease;
   }
 
@@ -728,32 +1260,6 @@ if (belowHorizon.length) {
     }
   }
 
-  /* ── the lede on a phone ────────────────────────────────────
-     Measured at a 390px viewport, the ledes run 3 to 10 lines, so the
-     slip plus the strip covered between 60% and 91% of the photograph
-     — Water left about 60px of it visible — and was a different height
-     on every pane, because Water's lede is 410 characters and the
-     Courthouses one is 90.
-
-     Three lines says what the series is. The rest is the pitch, and on
-     a phone the photograph is a better pitch than 410 characters are.
-     All four slips now land within a few pixels of each other, which
-     matters as much as the height: the inconsistency was as
-     distracting as the size.
-
-     The full text STAYS IN THE DOM. This hides lines visually, it does
-     not remove them, so a screen reader still gets the whole lede.
-
-     THE DIAL: 3. Two is tighter; four gives most of Water back. */
-  @media (max-width: 767px) {
-    .slip-lede {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-      overflow: hidden;
-    }
-  }
 
   /* Departure state. The slip and the nav wash leave first so the
      photograph is alone as it contracts. */
@@ -869,6 +1375,20 @@ if (belowHorizon.length) {
      fix a problem desktop does not have. */
   @media (hover: none) {
     .pane.is-current {
+      --spread: 1;
+    }
+  }
+
+  /* With a pointer, arriving opens the fan a little — enough to say it
+     opens — and the pointer opens the rest. The stack shut at rest was
+     a fan most readers would never find. */
+  @media (hover: hover) {
+    .pane.is-current {
+      --spread: 0.3;
+    }
+
+    .pane.is-current:hover,
+    .pane.is-current:focus-within {
       --spread: 1;
     }
   }
@@ -1018,7 +1538,7 @@ if (belowHorizon.length) {
   .catchword {
     position: absolute;
     left: 50%;
-    bottom: 1.5rem;
+    bottom: 1.25rem;
     z-index: 2;
     transform: translateX(-50%);
     padding: 0.5rem 0.75rem;
@@ -1027,30 +1547,17 @@ if (belowHorizon.length) {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    /* Sampled from the patch of cover this actually sits on, not from
-       the image as a whole: an average over a bright sky and a dark
-       foreground lands on a mid grey that is wrong at both ends. The
-       polarity FLIPS per plate — a bright cover takes dark ink and a
-       light halo, a dark one takes the opposite. It is the plate's own
-       opposite, never a global 'make it darker'.
-
-       Unsampled covers keep white-with-a-shadow, which is correct
-       rather than broken. */
-    color: var(--ink-catchword, rgb(255 255 255 / 0.72));
-    text-shadow:
-      0 0 calc(7px * var(--halo-catchword-strength, 0.8))
-        var(--halo-catchword, rgb(0 0 0 / 0.55)),
-      0 1px 3px var(--halo-catchword, rgb(0 0 0 / 0.55));
-    transition: color 200ms ease, opacity 240ms ease;
+    /* On paper for the same reason as the plate label: ink sampled from
+       the cover could not hold over a textured foreground. */
+    background: rgb(243 240 232 / 0.9);
+    color: var(--color-iron, #1a1919);
+    transition: background-color 200ms ease, opacity 240ms ease;
   }
 
   .catchword:hover,
   .catchword:focus-visible {
-    color: var(--ink-catchword, #fff);
-    text-shadow:
-      0 0 calc(10px * var(--halo-catchword-strength, 0.8))
-        var(--halo-catchword, rgb(0 0 0 / 0.7)),
-      0 1px 3px var(--halo-catchword, rgb(0 0 0 / 0.7));
+    background: rgb(243 240 232 / 1);
+    color: var(--color-redbed, #a4553c);
   }
 
   /* ── the rail ───────────────────────────────────────────────
@@ -1108,6 +1615,37 @@ if (belowHorizon.length) {
     min-height: 26px;
   }
 
+  /* The series' name beside its mark on hover or focus, on the same
+     paper as the label and the catchword. Numerals alone named nothing. */
+  .rail-title {
+    padding: 4px 8px;
+    background: rgb(243 240 232 / 0.94);
+    color: var(--color-iron, #1a1919);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(6px);
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  .rail-mark:hover .rail-title,
+  .rail-mark:focus-visible .rail-title {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The rail is ink for photographs. Over the opening's paper it would
+     be white on white, and no pane is current there anyway. */
+  .album[data-at-opening] .rail,
+  .album[data-at-end] .rail {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .rail-no {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
@@ -1137,6 +1675,16 @@ if (belowHorizon.length) {
   .rail-mark:hover .rail-no,
   .rail-mark:focus-visible .rail-no {
     color: var(--ink-rail, #fff);
+  }
+
+  /* On a phone the rail sat over the fan of prints — its ticks and
+     numerals drawn across the photographs at the right of the run — and
+     the catchword at the foot of every pane already says what comes
+     next and how many are left, which was the rail's job there. */
+  @media (max-width: 767px) {
+    .rail {
+      display: none;
+    }
   }
 
   .album.is-leaving .rail {
@@ -1271,6 +1819,390 @@ if (belowHorizon.length) {
       --hover-contract: 0;
     }
   }
+
+  /* ── THE BACK MATTER ────────────────────────────────────────
+     The album's last sheet, on the opening's paper. No hairline or
+     band at its foot: the paper simply carries on down, and the
+     footer's sky rises out of it (THE PAPER UNDER THE FOOTER, in the
+     global sheet). */
+  .back {
+    position: relative;
+    background-color: var(--album-paper);
+    background-image: var(--album-fibre);
+    scroll-snap-align: none;
+    /* the catchword and the footer's links land it under the header */
+    scroll-margin-top: var(--header-h, 0px);
+  }
+
+  .back-inner {
+    max-width: 88rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem 4.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .back-inner {
+      padding: 5rem 3rem 6.5rem;
+    }
+  }
+
+  .back-eyebrow,
+  .back-label,
+  .back-sub,
+  .back-count,
+  .back-place,
+  .back-colophon dt,
+  .back-top {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .back-eyebrow {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: rgb(26 25 25 / 0.6);
+  }
+
+  .back-title {
+    margin: 0.5rem 0 0;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .back-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 900px) {
+    .back-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 2.75rem;
+    }
+
+    .back-cols--note {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .back-col {
+      padding: 0 clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .back-col:first-child {
+      padding-left: 0;
+    }
+
+    .back-col + .back-col {
+      border-left: 1px solid rgb(26 25 25 / 0.14);
+    }
+  }
+
+  .back-label {
+    margin: 0 0 1rem;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: rgb(26 25 25 / 0.6);
+  }
+
+  .back-index {
+    display: block;
+    padding: 0.85rem 0;
+    border-top: 1px solid rgb(26 25 25 / 0.14);
+    text-decoration: none;
+  }
+
+  .back-big {
+    display: block;
+    font-size: clamp(1.6rem, 2.2vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.1;
+    transition: color 0.2s ease;
+  }
+
+  .back-index:hover .back-big,
+  .back-index:focus-visible .back-big {
+    color: var(--color-redbed, #a4553c);
+  }
+
+  .back-sub {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: rgb(26 25 25 / 0.6);
+  }
+
+  .back-series {
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid rgb(26 25 25 / 0.14);
+  }
+
+  .back-series a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    color: var(--color-iron, #1a1919);
+    text-decoration: none;
+  }
+
+  .back-no {
+    flex: none;
+    width: 1.75rem;
+    font-size: 1.0625rem;
+    color: rgb(120 140 112 / 0.85);
+  }
+
+  .back-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 1.0625rem;
+  }
+
+  .back-series a:hover .back-name,
+  .back-series a:focus-visible .back-name {
+    color: var(--color-redbed, #a4553c);
+  }
+
+  .back-count {
+    flex: none;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: rgb(26 25 25 / 0.55);
+  }
+
+  .back-note {
+    margin: 0;
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+    line-height: 1.55;
+    color: rgb(26 25 25 / 0.85);
+  }
+
+  .back-sign {
+    margin: 1.25rem 0 0;
+    font-style: italic;
+    font-size: 1.375rem;
+  }
+
+  .back-place {
+    margin: 0.25rem 0 0;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: rgb(26 25 25 / 0.6);
+  }
+
+  .back-colophon {
+    margin: 0;
+  }
+
+  .back-colophon > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid rgb(26 25 25 / 0.14);
+  }
+
+  .back-colophon dt {
+    padding-top: 0.2rem;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: rgb(26 25 25 / 0.55);
+  }
+
+  .back-colophon dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    color: var(--color-iron, #1a1919);
+    overflow-wrap: anywhere;
+  }
+
+  .back-colophon a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgb(26 25 25 / 0.25);
+    text-underline-offset: 3px;
+  }
+
+  .back-colophon a:hover,
+  .back-colophon a:focus-visible {
+    color: var(--color-redbed, #a4553c);
+    text-decoration-color: currentColor;
+  }
+
+  .back-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(26 25 25 / 0.14);
+  }
+
+  .back-top {
+    padding: 0.4rem 0;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--color-redbed, #a4553c);
+    text-decoration: none;
+  }
+
+  .back-marks {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .back-marks a {
+    padding: 0.25rem;
+    font-size: 1.25rem;
+    color: rgb(120 140 112 / 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .back-marks a:hover,
+  .back-marks a:focus-visible {
+    color: var(--color-redbed, #a4553c);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-big,
+    .back-marks a {
+      transition: none;
+    }
+  }
+
+  .lede-short {
+    display: none;
+  }
+
+  /* ── A PHONE: THE PHOTOGRAPH, THEN THE DESK ─────────────────
+     Everything used to sit ON the cover — the label, the fan, the slip,
+     the catchword — and on a phone that left the top third of the
+     picture, mostly sky. Now the pane is a page in a book: the cover
+     whole at its own shape, directly under the header, and below it on
+     the desk the label, the slip, three prints and the next series.
+     Nothing is laid over the photograph, so nothing has to be legible
+     against it.
+
+     Width, not (hover: none): this is a question of room. The touch
+     tier above (no snap, no gutter) still applies on top of it. */
+  @media (max-width: 767px) {
+    .pane,
+    .pane.is-current {
+      height: auto;
+      scroll-snap-align: none;
+      /* the prints lie side by side here; nothing to spread */
+      --spread: 0;
+    }
+
+    .cast {
+      display: none;
+    }
+
+    .zoomer {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      aspect-ratio: var(--cover-ar, 3 / 2);
+      /* a tall portrait cover would otherwise push the slip off the
+         screen; past this it is cut to fit, from --cover-focus */
+      max-height: 72svh;
+    }
+
+    .plateline {
+      position: static;
+      display: block;
+      padding: 0.85rem 1.25rem 0;
+      background: none;
+      color: rgb(26 25 25 / 0.62);
+      font-size: 9.5px;
+      transform: none;
+    }
+
+    .foot {
+      position: static;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem 0;
+    }
+
+    .slip {
+      max-width: none;
+    }
+
+    .lede-full {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .lede-short {
+      display: inline;
+    }
+
+    /* Three prints, all on the screen, barely tilted, side by side. The
+       fan ran off the left edge with five. */
+    .strip {
+      gap: 0.85rem;
+      padding-left: 1px;
+    }
+
+    .strip-print:nth-child(n + 4) {
+      display: none;
+    }
+
+    .strip-print + .strip-print {
+      margin-left: 0;
+    }
+
+    .strip-print,
+    .pane .strip-print {
+      padding: 3px;
+      transform: rotate(calc(var(--tilt) * 0.6));
+    }
+
+    .strip-print img {
+      width: 102px;
+      height: 68px;
+    }
+
+    .catchword {
+      position: static;
+      display: block;
+      width: max-content;
+      max-width: calc(100% - 2.5rem);
+      margin: 0.5rem auto 0;
+      padding: 0.9rem 0.5rem 1.6rem;
+      background: none;
+      color: rgb(26 25 25 / 0.75);
+      white-space: normal;
+      text-align: center;
+      font-size: 10.5px;
+      transform: none;
+    }
+
+    .pane.is-leaving .foot,
+    .pane.is-leaving .plateline,
+    .pane.is-leaving .catchword {
+      transform: none;
+    }
+  }
 </style>
 
 <style is:global>
@@ -1312,6 +2244,24 @@ if (belowHorizon.length) {
      place removes the window entirely. Re-enabling it at scroll
      position 0 moves nothing, because by then pane one's snap area
      starts at 0 too. */
+  /* ── THE PAPER UNDER THE FOOTER ─────────────────────────────
+     The Caprock's sky starts transparent at its top and deepens to the
+     header's sky over the land, so whatever is behind it shows through
+     at first: on every other page the plain white page, here the album's
+     paper. The page itself is given that paper — the same colour and
+     fibre as the back matter — so the back matter does not stop at an
+     edge; it fades straight up into the sky over the escarpment.
+     :has() keeps it to the album; where it is not supported the page
+     keeps its own white, and the seam is only a slight change of tone. */
+  html:has(.album) {
+    background-color: #f3f0e9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+
+  html:has(.album) body {
+    background: transparent;
+  }
+
   html {
     scroll-snap-type: none;
     scroll-behavior: smooth;
@@ -1319,6 +2269,18 @@ if (belowHorizon.length) {
 
   html[data-album-ready] {
     scroll-snap-type: y proximity;
+  }
+
+  /* No snap on a touchscreen. Mobile browsers re-snap whenever the
+     viewport changes size, and the toolbar sliding in and out changes
+     it on nearly every reversal of direction, so the page jumped under
+     the reader's thumb; and proximity snap tugged a slow drag back to
+     the pane it was leaving. The catchwords and the rail still jump
+     to a pane exactly, and nothing else needs it. */
+  @media (hover: none) {
+    html[data-album-ready] {
+      scroll-snap-type: none;
+    }
   }
 
   /* The catchword and the rail both navigate by fragment, and a jump
@@ -1333,6 +2295,12 @@ if (belowHorizon.length) {
 </style>
 
 <script>
+  /* Imported HERE, in the client script. It used to be imported in the
+     frontmatter, which runs only at build time, so on the page these
+     names did not exist: the click threw before it could start the
+     contraction, and every series opened as a plain page load. */
+  import { ROOM_HANDOFF_KEY, cachedCloud, roomLight } from '../lib/room';
+
   const KEY = 'album:return';
 
   function init() {
@@ -1382,6 +2350,49 @@ if (belowHorizon.length) {
 
       const w = (window.innerWidth * exitVw) / 100;
       const h = w / aspect;
+
+      /* ON A PHONE the photograph is not a full-pane frame but a block
+         in the page's flow (see the phone tier), so it is lifted out
+         of the flow first: pinned where it stands on screen, then
+         contracted from there to the same place on the same contract.
+         Fixed rather than absolute so the page under it can be anywhere
+         in its scroll. */
+      if (getComputedStyle(zoomer!).position !== 'absolute') {
+        const r = zoomer!.getBoundingClientRect();
+        Object.assign(zoomer!.style, {
+          position: 'fixed',
+          left: `${r.left}px`,
+          top: `${r.top}px`,
+          width: `${r.width}px`,
+          height: `${r.height}px`,
+          maxHeight: 'none',
+          margin: '0',
+          zIndex: '46',
+        });
+        const phone = zoomer!.animate(
+          [
+            { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` },
+            {
+              left: `${Math.round((window.innerWidth - w) / 2)}px`,
+              top: `${Math.round(window.innerHeight / 2 - h / 2)}px`,
+              width: `${Math.round(w)}px`,
+              height: `${Math.round(h)}px`,
+            },
+          ],
+          { duration: 520, easing: 'cubic-bezier(0.33, 0, 0.2, 1)', fill: 'forwards' },
+        );
+        let left = false;
+        const leave = () => {
+          if (left) return;
+          left = true;
+          const url = new URL(link.href, window.location.origin);
+          url.searchParams.set('from', plate);
+          window.location.assign(url.toString());
+        };
+        phone.finished.then(leave).catch(leave);
+        window.setTimeout(leave, 900);
+        return;
+      }
 
       /* Centred in the VIEWPORT, not in the pane.
 
@@ -1507,7 +2518,9 @@ if (belowHorizon.length) {
       ro.observe(sticky);
       document.addEventListener('astro:before-swap', () => ro.disconnect(), { once: true });
     } else {
-      window.addEventListener('resize', set);
+      /* `as Window`: TypeScript narrows window to never once the 'in'
+         test above has failed, though the fallback is real. */
+      (window as Window).addEventListener('resize', set);
     }
   }
 
@@ -1575,9 +2588,18 @@ if (belowHorizon.length) {
     const rail = album.querySelector<HTMLElement>('.rail');
     const panes = album.querySelectorAll<HTMLElement>('.pane');
 
+    /* The opening: while it holds most of the screen the rail is hidden
+       (white ink on paper) and no mark is current. */
+    const opening = album.querySelector<HTMLElement>('.opening');
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          if (entry.target === opening) {
+            album.toggleAttribute('data-at-opening', entry.isIntersecting);
+            if (entry.isIntersecting) marks.forEach((m) => m.setAttribute('data-current', 'false'));
+            continue;
+          }
           if (!entry.isIntersecting) continue;
           const id = entry.target.id;
           marks.forEach((m) => m.setAttribute('data-current', String(m.dataset.for === id)));
@@ -1594,6 +2616,22 @@ if (belowHorizon.length) {
     );
 
     album.querySelectorAll('.pane').forEach((p) => io.observe(p));
+    if (opening) io.observe(opening);
+
+    /* THE BACK MATTER, and the footer after it. The rail is fixed at
+       the middle of the screen, white ink for photographs; once the back
+       matter's paper reaches that line there is no pane to mark and the
+       ink would be white on paper, then on the footer's rock, so it
+       goes. */
+    const footer = album.querySelector('.back') ?? document.querySelector('[data-caprock]');
+    if (footer) {
+      const end = new IntersectionObserver(
+        ([entry]) => album.toggleAttribute('data-at-end', entry.isIntersecting),
+        { rootMargin: '0px 0px -50% 0px' },
+      );
+      end.observe(footer);
+      document.addEventListener('astro:before-swap', () => end.disconnect(), { once: true });
+    }
     document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
   }
 
@@ -1639,7 +2677,11 @@ if (belowHorizon.length) {
        contraction, 34vw and centred. Cancel it explicitly. */
     document
       .querySelectorAll<HTMLElement>('.pane .zoomer')
-      .forEach((z) => z.getAnimations().forEach((a) => a.cancel()));
+      .forEach((z) => {
+        z.getAnimations().forEach((a) => a.cancel());
+        // the phone path pins the frame with inline styles; put it back in the flow
+        z.removeAttribute('style');
+      });
 
     /* NEXT FRAME, NOT THIS ONE. restore() scrolls the document, and the
        header's bfcache repair has to invalidate the sticky hit-test region
