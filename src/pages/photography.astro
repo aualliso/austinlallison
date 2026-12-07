@@ -165,6 +165,19 @@ const coverFocus = (s: (typeof series)[number]) =>
     ? s.coverFocus.trim()
     : '50% 50%';
 
+/* Where the opening looks in each cover. The letters are a band across
+   the middle of the screen, and on a pale cover the default crop can
+   fill them with sky, which is nearly the colour of the paper. Give a
+   SeriesEntry `openingFocus` ('50% 75%', 'center bottom', any
+   object-position) to put the strongest part of the picture in the
+   letters. Without one the opening uses `coverFocus`, the pane's own.
+   Series I moves from its openingFocus to its coverFocus during the fly-
+   through, so the frame that hands over to the pane still matches it. */
+const openingFocus = (s: (typeof series)[number]) =>
+  'openingFocus' in s && typeof s.openingFocus === 'string' && s.openingFocus.trim()
+    ? s.openingFocus.trim()
+    : coverFocus(s);
+
 /* What the contents list says under each title: how many plates the
    desk holds and where they were made — the catalogue facts, from the
    same records the light table reads. A series with no desk yet says so. */
@@ -221,6 +234,11 @@ const colophon: [string, string][] = [
 /* The opening's line is the page's own description, less the byline
    the header already carries. */
 const OPENING_LINE = DESCRIPTION.replace(/,? by Austin Allison\.?$/, '.');
+
+/* What the opening's top line counts: the series in the album and the
+   plates published across them, from the same totals as the colophon. */
+const SERIES_WORD = NUMBER_WORDS[series.length] ?? String(series.length);
+const OPENING_TALLY = `${SERIES_WORD[0].toUpperCase()}${SERIES_WORD.slice(1)} series \u00B7 ${backTotal} plates`;
 
 function stripFor(s: (typeof series)[number]) {
   const g = galleries.find((x) => x.slug === s.slug);
@@ -356,57 +374,149 @@ if (belowHorizon.length) {
 >
   <div class="album relative" data-exit-vw={EXIT_WIDTH_VW}>
     {/* ── THE OPENING ─────────────────────────────────────────────
-        The page had no <h1> — four h2s under nothing — and a first
-        visit landed on Series I filling the screen with no sign of what
-        the page was or that three more series followed. This is the
-        title page: what these are, and the four of them, each a link to
-        its own pane below. Series I's cover rises into view under it, so
-        the album still starts with a photograph one flick away. */}
+        The title as a window. "Visual Monographs" is cut out of the
+        album's paper, and the covers show through the letters, one
+        series after another. Scrolling flies you through the M: the
+        letters open until the photograph fills the screen, and that
+        frame IS the first spread, so the album starts without a cut.
+
+        How the stack works, back to front:
+          .opening-photos  the four covers, one lit at a time
+          .opening-paper   an SVG sheet of paper with the title masked
+                           out of it, so the photo shows only in the
+                           letters; the scroll scales the mask
+          .opening-top / .opening-foot   the small type, which fades as
+                           soon as you start to scroll
+
+        The section is taller than the screen by the length of the fly-
+        through, and the stage is sticky inside it. Its last screen
+        overlaps Series I (margin-bottom below), so when the fly-through
+        ends the stage is lying exactly over the first pane, showing the
+        same picture at the same crop, and simply stops being drawn.
+
+        Without JavaScript, or with reduced motion, it is a still title
+        page one screen tall, and Series I follows it as before. */}
     <section class="opening" id="contents" aria-labelledby="album-title">
-      <div class="opening-inner">
-        <div class="opening-head">
-          <div class="opening-title">
-            <p class="opening-eyebrow">Photography</p>
-            <h1 id="album-title" class="font-serif text-caprock">Visual Monographs</h1>
+      <div class="opening-stage">
+        <div class="opening-photos" aria-hidden="true">
+          {series.map((s, k) => (
+            <img
+              class={`opening-photo${k === 0 ? ' is-lit' : ''}`}
+              data-k={k}
+              src={k === 0 ? s.src : undefined}
+              srcset={k === 0 ? (s.wideSrcset ?? s.srcset) : undefined}
+              data-src={s.src}
+              data-srcset={s.wideSrcset ?? s.srcset}
+              sizes="100vw"
+              width={s.width}
+              height={s.height}
+              alt=""
+              loading={k === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              data-focus-from={openingFocus(s)}
+              data-focus-to={coverFocus(s)}
+              style={`object-position:${openingFocus(s)}`}
+            />
+          ))}
+          {/* Today's light, laid over whichever cover is in the letters:
+              the sky over Lubbock at this minute. The letters are windows,
+              and this is what it looks like outside them. Three plain
+              layers with blend modes, no filters (the thing that has been
+              slow in Firefox here). It fades as you fly through the M, so
+              the frame that hands over to Series I is the photograph as
+              the pane shows it, under its own sun. */}
+          <div class="opening-light">
+            <span class="opening-grey"></span>
+            <span class="opening-flat"></span>
+            <span class="opening-dim"></span>
+            <span class="opening-sun"></span>
           </div>
-          <p class="opening-line font-serif">{OPENING_LINE}</p>
         </div>
-        <ol class="contents" role="list">
-          {series.map((s, k) => {
-            const meta = contentsMeta(s);
-            return (
-              <li style={`--k:${k}`}>
-                <a href={`#${s.slug}`} class="contents-item">
-                  <span class="contents-print">
-                    <img
-                      src={s.src}
-                      srcset={s.srcset ?? s.wideSrcset}
-                      sizes="(min-width: 1024px) 24vw, (min-width: 768px) 44vw, 40vw"
-                      width={s.width}
-                      height={s.height}
-                      alt=""
-                      loading="eager"
-                      decoding="async"
-                      style={`object-position:${coverFocus(s)}`}
-                    />
-                  </span>
-                  <span class="contents-text">
+
+        {/* The paper. The mask is white (paper shows) with the title in
+            black (paper cut away). Its default geometry is a 1440 x 900
+            screen, which is what a reader without JavaScript gets; the
+            script refits it to the real stage and the real font. */}
+        <svg
+          class="opening-paper"
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <filter id="opening-shade" x="-2%" y="-2%" width="104%" height="104%">
+              <feOffset dx="2" dy="3" />
+              <feGaussianBlur stdDeviation="3.5" />
+            </filter>
+            <radialGradient id="opening-lamp" cx="50%" cy="0%" r="75%">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <mask id="opening-window" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">
+              <rect x="-100000" y="-100000" width="200000" height="200000" fill="#fff" />
+              {/* The stroke thickens every stroke of the letters by the same
+                  amount, hairlines included, so the photograph shows
+                  through the whole word and not just the round letters,
+                  while the letters stay the site's own Cormorant. The
+                  script sets its width from the type size (THICKEN). */}
+              <g class="opening-word font-serif" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round">
+                <text x="80" y="420" font-size="250">Visual</text>
+                <text x="80" y="650" font-size="250" textLength="1280" lengthAdjust="spacingAndGlyphs">Monographs</text>
+                <text x="80" y="880" font-size="250"></text>
+              </g>
+            </mask>
+          </defs>
+          {/* The paper's shadow on the photograph. A dark sheet cut the
+              same way as the paper, nudged down and right and blurred, so
+              that inside each letter there is a soft line of shade along
+              its top and left edges, as if the paper were lying over the
+              picture. The paper is then drawn over it, so only the part
+              that falls inside the letters shows. Drawn only while the
+              page is still: the script turns it off as the letters start
+              to grow, so the blur costs nothing while scrolling. */}
+          <g class="opening-shade" filter="url(#opening-shade)">
+            <rect x="0" y="0" width="100%" height="100%" mask="url(#opening-window)" />
+          </g>
+          <g mask="url(#opening-window)">
+            <rect class="opening-sheet" x="-100000" y="-100000" width="200000" height="200000" />
+            <rect x="0" y="0" width="100%" height="100%" fill="url(#opening-lamp)" />
+          </g>
+        </svg>
+
+        <h1 id="album-title" class="sr-only">Visual Monographs</h1>
+        <p class="sr-only">{OPENING_LINE}</p>
+
+        <div class="opening-top">
+          <p class="opening-eyebrow">Photography</p>
+          <p class="opening-eyebrow opening-hour" aria-live="off"></p>
+          <p class="opening-eyebrow opening-tally">{OPENING_TALLY}</p>
+        </div>
+
+        <div class="opening-foot">
+          <p class="opening-cue">
+            <span>Galleries</span>
+            <span class="opening-scroll" aria-hidden="true">Scroll to begin &darr;</span>
+          </p>
+          <ol class="contents" role="list">
+            {series.map((s, k) => {
+              const meta = contentsMeta(s);
+              return (
+                <li>
+                  <a href={`#${s.slug}`} class={`contents-item${k === 0 ? ' is-lit' : ''}`} data-k={k}>
                     <span class="contents-name">
                       <span class="contents-no font-serif" aria-hidden="true">{s.number}</span>
-                      <span class="font-serif text-caprock">
+                      <span class="font-serif">
                         <span class="sr-only">Series {s.number}. </span>{s.title}
                       </span>
                     </span>
-                    {meta && <span class="contents-meta">{meta}</span>}
-                    <span class={`contents-state ${s.built ? '' : 'is-pending'}`}>
-                      {s.built ? <>View the series &darr;</> : 'In preparation'}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ol>
+                    <span class={`contents-meta${s.built ? '' : ' is-pending'}`}>{meta ?? 'In preparation'}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -418,6 +528,9 @@ if (belowHorizon.length) {
       const next = series[i + 1];
 
       return (
+        /* .pane-hold: the pane plus the scroll it holds still for. See
+           THE HOLD in the stylesheet. */
+        <div class="pane-hold">
         <section class="pane" id={s.slug} aria-labelledby={headingId} style={paneStyles[i]}>
           {/* The room the light table stands in, waiting under the
               photograph. Invisible until the reader steps in, then it
@@ -551,6 +664,7 @@ if (belowHorizon.length) {
           </a>
 
         </section>
+        </div>
       );
     })}
 
@@ -743,125 +857,230 @@ if (belowHorizon.length) {
   }
 
   /* ── THE OPENING ────────────────────────────────────────────
-     A title page, set the way a catalogue opens: the title and the line
-     beside it, a hairline, then the four series as prints with the facts
-     under each — how many plates, where. Series I's cover rises into
-     view below, so the album is still a photograph one flick away.
+     The title as a window. See the markup for the stack. Everything that
+     moves is set by the script as one transform or one opacity per
+     frame; nothing here animates layout.
 
-     Shorter than a screen by 4rem on purpose: that strip is the top of
-     Series I, which says there is more below without a word. */
+     --stage-h is one pane: the screen less the header. The fly-through
+     adds 1.6 of those of scrolling, and the last screen of the section
+     lies over Series I (the negative margin), which is what lets the
+     stage hand over to the first pane without a seam. Only with
+     JavaScript and with motion allowed: otherwise it is one screen, and
+     the panes follow it as they always have. */
   .opening {
+    --stage-h: calc(100svh - var(--header-h, 0px));
+    --opening-pad: 1.25rem;
     position: relative;
-    min-height: calc(100svh - var(--header-h, 0px) - 4rem);
-    display: flex;
-    align-items: center;
-    background-color: var(--album-paper);
-    background-image:
-      radial-gradient(120% 70% at 50% 0%, rgb(255 255 255 / 0.55), transparent 70%),
-      var(--album-fibre);
-    scroll-snap-align: start;
+    /* above Series I where the two overlap — above its slip, plateline
+       and catchword too, which sit at 2 — and under the rail (20) and the
+       room's veil (44). The section itself takes no clicks, so once the
+       stage is gone the pane under it gets them. */
+    z-index: 10;
+    pointer-events: none;
+    height: var(--stage-h);
     scroll-margin-top: var(--header-h, 0px);
   }
 
   @supports not (height: 100svh) {
     .opening {
-      min-height: calc(100vh - var(--header-h, 0px) - 4rem);
+      --stage-h: calc(100vh - var(--header-h, 0px));
     }
   }
 
-  .opening-inner {
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-js]) .opening {
+      height: calc(var(--stage-h) * 2.6);
+      margin-bottom: calc(-1 * var(--stage-h));
+      /* Paper behind the stage, for the strip above it while it is
+         pinned (the header's transparent seam on a phone looks through
+         to here), but NOT over the overlap, where Series I has to show
+         once the stage has gone. */
+      background: linear-gradient(var(--album-paper), var(--album-paper)) top / 100%
+        calc(100% - var(--stage-h)) no-repeat;
+    }
+  }
+
+  .opening-stage {
+    position: sticky;
+    top: var(--header-h, 0px);
+    height: var(--stage-h);
+    overflow: hidden;
+    pointer-events: auto;
+    background-color: var(--album-paper);
+    contain: layout paint;
+  }
+
+  .opening-photos {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    transform-origin: 50% 50%;
+  }
+
+  .opening-photo {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-width: 88rem;
-    margin: 0 auto;
-    padding: 2.25rem 1.25rem 2.5rem;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 1200ms ease;
   }
 
-  .opening-head {
+  .opening-photo.is-lit {
+    opacity: 1;
+  }
+
+  /* ── TODAY'S LIGHT ──────────────────────────────────────────
+     Set by the script from the sun over Lubbock (lib/room.ts, the same
+     curves as the header's sky). All zero until it runs, so without it
+     the covers are simply themselves.
+       --l-warm     the low sun's colour, amber to gold
+       --l-warm-a   how much of it washes the whole picture
+       --l-glow-a   the stronger glow on the side the sun is on
+       --l-x        that side: the left in the morning, the right in
+                    the evening, as you face south from the Caprock
+       --l-dim      night: the picture taken down toward blue-black
+       --l-flat     cloud: the picture a shade darker and flatter
+       --l-grey     colour taken out, for night and a little for cloud */
+  .opening-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .opening-light span {
+    position: absolute;
+    inset: 0;
+  }
+
+  .opening-grey {
+    background: rgb(128 128 128 / var(--l-grey, 0));
+    mix-blend-mode: saturation;
+  }
+
+  .opening-dim {
+    background: rgb(24 33 56 / var(--l-dim, 0));
+    mix-blend-mode: multiply;
+  }
+
+  /* overcast: a grey day is flatter and a little darker, not paler */
+  .opening-flat {
+    background: rgb(74 76 80 / var(--l-flat, 0));
+    mix-blend-mode: multiply;
+  }
+
+  .opening-sun {
+    background:
+      radial-gradient(70% 80% at var(--l-x, 80%) 60%, rgb(var(--l-warm, 232 168 92) / var(--l-glow-a, 0)), transparent 72%),
+      linear-gradient(rgb(var(--l-warm, 232 168 92) / var(--l-warm-a, 0)), rgb(var(--l-warm, 232 168 92) / var(--l-warm-a, 0)));
+    mix-blend-mode: soft-light;
+  }
+
+  .opening-hour:empty {
+    display: none;
+  }
+
+  .opening-paper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .opening-sheet {
+    fill: var(--album-paper);
+  }
+
+  .opening-shade {
+    fill: rgb(38 28 16);
+    opacity: 0.4;
+  }
+
+  .opening-word {
+    font-weight: 700;
+  }
+
+  .opening-top,
+  .opening-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding-left: var(--opening-pad);
+    padding-right: var(--opening-pad);
+    opacity: var(--chrome, 1);
+  }
+
+  .opening-stage[data-flying] .opening-top,
+  .opening-stage[data-flying] .opening-foot {
+    visibility: hidden;
+  }
+
+  .opening-top {
+    top: 0;
+    padding-top: 1.25rem;
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     gap: 1rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid rgb(26 25 25 / 0.14);
   }
 
-  .opening-eyebrow {
+  .opening-foot {
+    bottom: 0;
+    padding-bottom: 1.25rem;
+  }
+
+  /* a phone has room for two of the three: the light wins over the count */
+  @media (max-width: 767px) {
+    .opening-top:has(.opening-hour:not(:empty)) .opening-tally {
+      display: none;
+    }
+  }
+
+  .opening-eyebrow,
+  .opening-cue {
     margin: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     color: rgb(26 25 25 / 0.6);
   }
 
-  .opening h1 {
-    margin: 0.5rem 0 0;
-    font-size: clamp(2.75rem, 7vw, 5.75rem);
-    font-weight: 500;
-    line-height: 0.95;
-    letter-spacing: -0.015em;
-  }
-
-  .opening-line {
-    margin: 0;
-    max-width: 34rem;
-    font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
-    line-height: 1.5;
-    color: rgb(26 25 25 / 0.78);
+  .opening-cue {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
   }
 
   .contents {
     list-style: none;
-    margin: 1.25rem 0 0;
+    margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
   }
 
   .contents-item {
-    display: grid;
-    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-    gap: 1rem;
-    align-items: center;
-    padding: 0.9rem 0;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  /* On a phone the list is an index: a print and its entry on each line,
-     ruled between, so the four read as a table of contents rather than
-     as a grid of tiles with titles wrapping under them. */
-  .contents li + li .contents-item {
-    border-top: 1px solid rgb(26 25 25 / 0.1);
-  }
-
-  .contents-print {
-    display: block;
-    padding: 4px;
-    background: #fff;
-    box-shadow:
-      0 1px 1px rgb(25 20 16 / 0.12),
-      0 10px 22px -12px rgb(25 20 16 / 0.5);
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
-  }
-
-  .contents-print img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    height: auto;
-    object-fit: cover;
-  }
-
-  .contents-text {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    min-width: 0;
+    gap: 0.3rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid rgb(26 25 25 / 0.18);
+    color: var(--color-iron, #1a1919);
+    text-decoration: none;
+    transition: border-color 400ms ease;
   }
 
   .contents-name {
     display: flex;
     align-items: baseline;
-    gap: 0.45rem;
-    font-size: 1.2rem;
+    gap: 0.4rem;
+    font-size: 1rem;
     font-weight: 500;
     line-height: 1.15;
   }
@@ -869,147 +1088,76 @@ if (belowHorizon.length) {
   .contents-no {
     flex: none;
     font-weight: 400;
-    color: rgb(120 140 112 / 0.85);
+    color: rgb(120 140 112 / 0.9);
+    transition: color 400ms ease;
   }
 
   .contents-meta {
+    display: none;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 9.5px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     line-height: 1.5;
-    color: rgb(26 25 25 / 0.6);
+    color: rgb(26 25 25 / 0.58);
   }
 
-  .contents-state {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-redbed, #a4553c);
+  /* The series in the letters right now: its rule and numeral in the
+     page's red. Pointing at an entry lights that one. */
+  .contents-item.is-lit {
+    border-top-color: var(--color-redbed, #8e3b26);
   }
 
-  .contents-state.is-pending {
-    color: rgb(26 25 25 / 0.55);
+  .contents-item.is-lit .contents-no {
+    color: var(--color-redbed, #8e3b26);
   }
 
-  /* From a tablet up: the title and its line side by side, the four as
-     prints in a row, each with its entry under it. */
   @media (min-width: 768px) {
-    .opening-inner {
-      padding: 3rem 2.5rem 3.25rem;
+    .opening {
+      --opening-pad: 2.5rem;
     }
 
-    .opening-head {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 3rem;
+    .opening-top {
+      padding-top: 1.75rem;
+    }
+
+    .opening-foot {
       padding-bottom: 2rem;
     }
 
-    .opening-title {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .opening-line {
-      flex: 0 1 30rem;
-      padding-bottom: 0.35rem;
-    }
-
-    .contents {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2.25rem 2rem;
-      margin-top: 2.5rem;
-    }
-
-    .contents-item {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.9rem;
-      padding: 0;
-    }
-
-    .contents li + li .contents-item {
-      border-top: 0;
-    }
-
-    .contents-name {
-      font-size: clamp(1.25rem, 1.6vw, 1.55rem);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .opening-inner {
-      padding: 3.5rem 3rem 3.75rem;
+    .opening-eyebrow,
+    .opening-cue {
+      font-size: 11px;
     }
 
     .contents {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2.25rem;
-    }
-  }
-
-  /* With a pointer: the print you point at lifts off the paper and the
-     others step back, the way a hand picks one out of a row. */
-  @media (hover: hover) {
-    .contents-item:hover .contents-print,
-    .contents-item:focus-visible .contents-print {
-      transform: translateY(-6px) rotate(-0.4deg);
-      box-shadow:
-        0 2px 2px rgb(25 20 16 / 0.1),
-        0 22px 34px -16px rgb(25 20 16 / 0.55);
-    }
-
-    .contents:has(.contents-item:hover) .contents-item:not(:hover) {
-      opacity: 0.6;
+      gap: 1.5rem;
     }
 
     .contents-item {
-      transition: opacity 320ms ease;
+      padding-top: 0.85rem;
+    }
+
+    .contents-name {
+      font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+    }
+
+    .contents-meta {
+      display: block;
     }
   }
 
-  /* LAID DOWN, NOT FADED IN. On arrival the prints come onto the paper
-     one after another from a little above, settling from a slight turn —
-     a quarter of a second each, the whole row inside a second. Once, on
-     load; never again on scroll. */
-  @keyframes contents-lay {
-    from {
-      opacity: 0;
-      transform: translateY(-10px) rotate(var(--lay-turn, -1.2deg));
+  @media (min-width: 1024px) {
+    .opening {
+      --opening-pad: 3rem;
     }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  .contents li {
-    animation: contents-lay 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(160ms + var(--k, 0) * 110ms);
-  }
-
-  .contents li:nth-child(even) {
-    --lay-turn: 1deg;
-  }
-
-  .opening-head {
-    animation: contents-lay 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    --lay-turn: 0deg;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .contents li,
-    .opening-head {
-      animation: none;
-    }
-
-    .contents-print,
-    .contents-item {
+    .opening-photo,
+    .contents-item,
+    .contents-no {
       transition: none;
     }
   }
@@ -1020,21 +1168,79 @@ if (belowHorizon.length) {
      means it shows whatever is behind the sticky header — and at the top
      of this page that was the bare white body, a white band between the
      header and the paper. So the album runs up under it by exactly that
-     much, the same thing the home page's desk does, and the opening
-     gives the 13px back inside so nothing it holds moves. */
+     much, the same thing the home page's desk does. The opening's stage
+     is sticky at the header's edge, so it is not pulled up with it; the
+     section's own paper fills the 13px behind the seam. */
   @media (max-width: 767px) {
     :global(html[data-js]) .album {
       margin-top: -13px;
     }
 
-    :global(html[data-js]) .opening-inner {
-      padding-top: calc(2.25rem + 13px);
-    }
   }
 
   @supports not (height: 100svh) {
     .pane {
       height: calc(100vh - var(--header-h, 0px));
+    }
+  }
+
+  /* ── THE HOLD ───────────────────────────────────────────────
+     A gallery used to be exactly one screen of scrolling, so the next
+     one started coming up the moment you arrived, and a couple of turns
+     of the wheel carried you past it. Now each pane holds still for a
+     stretch of scrolling before it moves on: it is sticky inside a
+     wrapper (.pane-hold) taller than itself by --hold, pinned under the
+     header at rest, and only when the wrapper's end reaches it does it
+     leave, with the gutter, exactly as before.
+
+     With a pointer and from a tablet up. On a phone a pane is already
+     longer than the screen (the cover, then the slip and the prints
+     under it), so it holds you for its own length, and a thumb stops
+     wherever it lets go.
+
+     It replaces the snap there (switched off in the global sheet, in
+     THE HOLD, NOT THE SNAP), which existed to land a pane exactly
+     at rest: a pinned pane IS exactly at rest, wherever in the hold the
+     wheel stops, and snapping inside a hold would only drag you back
+     to its start.
+
+     --hold is the one number to tune: how much scrolling, in screens,
+     a gallery waits for. 0.75 is three quarters of a screen; 0 puts
+     things back to one screen a gallery. */
+  @media (hover: hover) and (min-width: 768px) {
+    .album {
+      --hold: 0.75;
+    }
+
+    .pane-hold {
+      height: calc((100svh - var(--header-h, 0px)) * (1 + var(--hold)));
+    }
+
+    .pane {
+      position: sticky;
+      top: var(--header-h, 0px);
+    }
+  }
+
+  /* The gutter, retimed for the hold. Its old timing was percentages
+     of the pane's whole journey across the screen (rest from 38% to
+     62%), and a pinned pane spends longer on screen, so those
+     percentages fell in the wrong places: the photograph was still a
+     touch contracted as it pinned. These use the timeline's own named
+     ranges instead, measured below the header (the inset): fully open
+     from the moment the pane is all on screen (entry 100%, which is
+     the moment it pins) until the moment it starts to leave (exit 0%,
+     the moment it unpins). */
+  @keyframes album-gutter-held {
+    entry 0% {
+      --gutter-t: 1;
+    }
+    entry 100%,
+    exit 0% {
+      --gutter-t: 0;
+    }
+    exit 100% {
+      --gutter-t: 1;
     }
   }
 
@@ -1060,6 +1266,17 @@ if (belowHorizon.length) {
       animation-fill-mode: both;
       animation-duration: auto;
       animation-timeline: view(block);
+    }
+  }
+
+  /* Where the panes hold (THE HOLD), the retimed gutter. After the rule
+     above so it wins. */
+  @supports (animation-timeline: view()) {
+    @media (hover: hover) and (min-width: 768px) {
+      .pane {
+        animation-name: album-gutter-held;
+        animation-timeline: view(block var(--header-h, 0px) 0px);
+      }
     }
   }
 
@@ -1522,6 +1739,67 @@ if (belowHorizon.length) {
   .pane.is-leaving .veil,
   .album.is-leaving .room-veil {
     opacity: 1;
+  }
+
+  /* ── ARRIVING AT A GALLERY ──────────────────────────────────
+     The first time a gallery's slip comes on screen, the card is laid
+     down on the photograph: from a few pixels above, a degree off true,
+     settling flat in about half a second, the motion the contents
+     prints used to arrive with. A beat later the plate label and "Open
+     the light table" come up on it. Once per gallery per visit
+     (.is-arrived is never taken off), on arrival rather than tied to the
+     scroll, so a slow scroll never drags it about.
+
+     Hidden-until-arrived only under [data-arrivals], which the script
+     sets: without it, or with reduced motion (the script does not set
+     it then), every slip simply sits there as before.
+
+     The animations fill BACKWARDS only. After they end, the elements
+     drop back to their ordinary styles, so the departure state below
+     (opacity 0 as the photograph contracts) still wins on the way out.
+     And they move with `translate` and `rotate`, not `transform`, so
+     they compose with the transforms these elements already carry
+     instead of replacing them. */
+  .album[data-arrivals] .pane:not(.is-arrived) .slip,
+  .album[data-arrivals] .pane:not(.is-arrived) .plateline,
+  .album[data-arrivals] .pane:not(.is-arrived) .enter {
+    opacity: 0;
+  }
+
+  @keyframes slip-lay {
+    from {
+      opacity: 0;
+      translate: 0 -12px;
+      rotate: -1.1deg;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes slip-ink {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .album[data-arrivals] .pane.is-arrived .slip {
+    animation: slip-lay 560ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .album[data-arrivals] .pane.is-arrived .plateline {
+    animation: slip-ink 420ms ease-out 380ms backwards;
+  }
+
+  .album[data-arrivals] .pane.is-arrived .enter {
+    animation: slip-ink 420ms ease-out 480ms backwards;
   }
 
   .pane.is-leaving .foot,
@@ -2271,6 +2549,28 @@ if (belowHorizon.length) {
     scroll-snap-type: y proximity;
   }
 
+  /* NOT DURING THE OPENING. The fly-through is scroll you are meant to
+     stop anywhere inside, and proximity snap treated the whole of it as
+     the gap between two snap points: a flick from the title was carried
+     on to Series I, a short one pulled back to the title, and the dive
+     never showed. Off while the opening holds the screen (it flags
+     data-at-opening until 98% of the way through); back on for the last
+     few pixels, where it lands you exactly on the first pane. */
+  html[data-album-ready]:has(.album[data-at-opening]) {
+    scroll-snap-type: none;
+  }
+
+  /* THE HOLD, NOT THE SNAP. Where the panes hold still for a stretch of
+     scrolling (with a pointer, from a tablet up: see THE HOLD in the
+     page's sheet), a pinned pane is already exactly at rest, so there is
+     nothing to snap to, and proximity snap inside a hold would drag the
+     reader back to its start. */
+  @media (hover: hover) and (min-width: 768px) {
+    html[data-album-ready] {
+      scroll-snap-type: none;
+    }
+  }
+
   /* No snap on a touchscreen. Mobile browsers re-snap whenever the
      viewport changes size, and the toolbar sliding in and out changes
      it on nearly every reversal of direction, so the page jumped under
@@ -2299,7 +2599,16 @@ if (belowHorizon.length) {
      frontmatter, which runs only at build time, so on the page these
      names did not exist: the click threw before it could start the
      contraction, and every series opened as a plain page load. */
-  import { ROOM_HANDOFF_KEY, cachedCloud, roomLight } from '../lib/room';
+  import {
+    ROOM_HANDOFF_KEY,
+    cachedCloud,
+    easeGrazing,
+    grazingRGB,
+    nightness,
+    rawGrazing,
+    roomLight,
+    solarPosition,
+  } from '../lib/room';
 
   const KEY = 'album:return';
 
@@ -2313,6 +2622,8 @@ if (belowHorizon.length) {
     trackHeaderHeight();
     restore();
     trackRail(album);
+    wireOpening(album);
+    wireArrivals(album);
 
     album.addEventListener('click', (e) => {
       const link = (e.target as Element)?.closest<HTMLAnchorElement>('a.enter');
@@ -2588,18 +2899,13 @@ if (belowHorizon.length) {
     const rail = album.querySelector<HTMLElement>('.rail');
     const panes = album.querySelectorAll<HTMLElement>('.pane');
 
-    /* The opening: while it holds most of the screen the rail is hidden
-       (white ink on paper) and no mark is current. */
-    const opening = album.querySelector<HTMLElement>('.opening');
+    /* The opening flags itself (data-at-opening) from wireOpening(): the
+       section is now several screens tall, so "half of it on screen" no
+       longer means you are looking at it. */
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.target === opening) {
-            album.toggleAttribute('data-at-opening', entry.isIntersecting);
-            if (entry.isIntersecting) marks.forEach((m) => m.setAttribute('data-current', 'false'));
-            continue;
-          }
           if (!entry.isIntersecting) continue;
           const id = entry.target.id;
           marks.forEach((m) => m.setAttribute('data-current', String(m.dataset.for === id)));
@@ -2616,7 +2922,6 @@ if (belowHorizon.length) {
     );
 
     album.querySelectorAll('.pane').forEach((p) => io.observe(p));
-    if (opening) io.observe(opening);
 
     /* THE BACK MATTER, and the footer after it. The rail is fixed at
        the middle of the screen, white ink for photographs; once the back
@@ -2662,6 +2967,470 @@ if (belowHorizon.length) {
     }
   }
 
+  /* ── THE OPENING ────────────────────────────────────────────────
+     Fits the title to the stage, finds the point of the M to fly into,
+     and runs the fly-through from the scroll position. One passive
+     scroll listener that only asks for a frame; every frame writes one
+     transform on the mask, one on the photographs and a few opacities. */
+
+  /* The deepest point inside one glyph, and how far it is from the
+     nearest edge: the centre of the thickest stroke. The fly-through
+     scales the title about that point until that much stroke covers the
+     whole screen, so the M opens from its fattest part and never shows
+     a hairline. A two-pass chamfer distance over the glyph drawn on a
+     small canvas; under a millisecond for one letter. */
+  /* How much the stroke around the letters thickens them, as a share
+     of the type size: 0.03 adds 3% of the size to every stroke, about
+     7px at 230px. 0 is the bare typeface. */
+  const THICKEN = 0.001;
+
+  function thickest(ch: string, font: string, line: number) {
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.font = font;
+    // a font string it could not parse leaves the 10px default in place
+    if (ctx.font.startsWith('10px')) return null;
+    const m = ctx.measureText(ch);
+    const pad = 4 + Math.ceil(line);
+    const w = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight) + pad * 2;
+    const h = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) + pad * 2;
+    if (w < 3 || h < 3) return null;
+    c.width = w;
+    c.height = h;
+    ctx.font = font;
+    const ox = pad + m.actualBoundingBoxLeft;
+    const oy = pad + m.actualBoundingBoxAscent;
+    ctx.fillText(ch, ox, oy);
+    if (line > 0) {
+      ctx.lineWidth = line;
+      ctx.lineJoin = 'round';
+      ctx.strokeText(ch, ox, oy);
+    }
+    const a = ctx.getImageData(0, 0, w, h).data;
+    const d = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) d[i] = a[i * 4 + 3] > 127 ? 1e9 : 0;
+    const D = Math.SQRT2;
+    for (let y = 1; y < h; y++)
+      for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x;
+        if (!d[i]) continue;
+        d[i] = Math.min(d[i], d[i - 1] + 1, d[i - w] + 1, d[i - w - 1] + D, d[i - w + 1] + D);
+      }
+    let best = 0;
+    let bx = 0;
+    let by = 0;
+    for (let y = h - 2; y >= 0; y--)
+      for (let x = w - 2; x >= 1; x--) {
+        const i = y * w + x;
+        if (!d[i]) continue;
+        d[i] = Math.min(d[i], d[i + 1] + 1, d[i + w] + 1, d[i + w + 1] + D, d[i + w - 1] + D);
+        if (d[i] > best) {
+          best = d[i];
+          bx = x;
+          by = y;
+        }
+      }
+    if (!best) return null;
+    return { dx: bx - ox, dy: by - oy, r: best };
+  }
+
+  function wireOpening(album: HTMLElement) {
+    const opening = album.querySelector<HTMLElement>('.opening');
+    const stage = opening?.querySelector<HTMLElement>('.opening-stage');
+    const svg = stage?.querySelector<SVGSVGElement>('.opening-paper');
+    const word = svg?.querySelector<SVGGElement>('.opening-word');
+    const photos = stage?.querySelector<HTMLElement>('.opening-photos');
+    const top = stage?.querySelector<HTMLElement>('.opening-top');
+    const foot = stage?.querySelector<HTMLElement>('.opening-foot');
+    if (!opening || !stage || !svg || !word || !photos || !top || !foot) return;
+
+    const lines = [...word.querySelectorAll<SVGTextElement>('text')];
+    const imgs = [...photos.querySelectorAll<HTMLImageElement>('.opening-photo')];
+    const items = [...stage.querySelectorAll<HTMLAnchorElement>('.contents-item')];
+    const marks = album.querySelectorAll<HTMLElement>('.rail-mark');
+    const firstZoomer = album.querySelector<HTMLElement>('.pane .zoomer');
+    const lightEl = photos.querySelector<HTMLElement>('.opening-light');
+    const shade = svg.querySelector<SVGGElement>('.opening-shade');
+
+    /* Series I's crop, from where the opening looks to where its pane
+       does (openingFocus to coverFocus), as two percentages, or null if
+       either is written in a way this cannot interpolate (lengths). */
+    const focusPair = (() => {
+      const parse = (v: string | undefined): [number, number] | null => {
+        if (!v) return null;
+        let x = 50;
+        let y = 50;
+        const parts = v.trim().split(/\s+/);
+        for (const [i, t] of parts.entries()) {
+          if (t.endsWith('%')) {
+            const n = parseFloat(t);
+            if (Number.isNaN(n)) return null;
+            if (i === 0) x = n;
+            else y = n;
+          } else if (t === 'left') x = 0;
+          else if (t === 'right') x = 100;
+          else if (t === 'top') y = 0;
+          else if (t === 'bottom') y = 100;
+          else if (t !== 'center') return null;
+        }
+        return [x, y];
+      };
+      const from = parse(imgs[0]?.dataset.focusFrom);
+      const to = parse(imgs[0]?.dataset.focusTo);
+      if (!from || !to || (from[0] === to[0] && from[1] === to[1])) return null;
+      return { from, to };
+    })();
+    const hourEl = top.querySelector<HTMLElement>('.opening-hour');
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hover = matchMedia('(hover: hover)').matches;
+    const phone = matchMedia('(max-width: 767px)');
+    const ac = new AbortController();
+    const { signal } = ac;
+    document.addEventListener('astro:before-swap', () => ac.abort(), { once: true });
+
+    const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    let W = 0;
+    let H = 0;
+    let fx = 0;
+    let fy = 0;
+    let S = 1;
+    let fadeFrom = 1;
+    let endH = 0;
+    let lit = 0;
+    let mx = 0;
+    let my = 0;
+    let holding = false;
+    let atOpening = true;
+    album.toggleAttribute('data-at-opening', true);
+    let queued = false;
+    let last = '';
+
+    /* The three lines of the title, filled for the stage's shape: two on
+       a wide screen, three on a tall one, so the letters are as big as
+       the space between the small type allows. Left-aligned, set solid. */
+    function layout() {
+      W = stage!.clientWidth;
+      H = stage!.clientHeight;
+      if (!W || !H) return;
+      svg!.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg!.setAttribute('preserveAspectRatio', 'xMinYMin meet');
+
+      const words = W / H < 1.1 ? ['Visual', 'Mono', 'graphs'] : ['Visual', 'Monographs'];
+      lines.forEach((t, i) => {
+        t.textContent = words[i] ?? '';
+        t.removeAttribute('textLength');
+        t.removeAttribute('lengthAdjust');
+        t.setAttribute('font-size', '100');
+        t.setAttribute('x', '0');
+        t.setAttribute('y', '0');
+      });
+
+      const pad = parseFloat(getComputedStyle(top!).paddingLeft) || 20;
+      const box = stage!.getBoundingClientRect();
+      const roomTop = top!.getBoundingClientRect().bottom - box.top + 8;
+      const roomBottom = foot!.getBoundingClientRect().top - box.top - 12;
+      const roomW = W - pad * 2;
+      const roomH = Math.max(80, roomBottom - roomTop);
+
+      const lead = 0.86;
+      const widest = Math.max(1, ...lines.filter((t) => t.textContent).map((t) => t.getComputedTextLength()));
+      // block height: a cap above the first baseline, a descender below the last
+      const tall = 1 + (words.length - 1) * lead;
+      const F = Math.min((roomW / widest) * 100, roomH / tall);
+      const blockTop = roomTop + (roomH - F * tall) / 2;
+      word!.setAttribute('stroke-width', (THICKEN * F).toFixed(2));
+      lines.forEach((t, i) => {
+        t.setAttribute('font-size', F.toFixed(2));
+        t.setAttribute('x', pad.toFixed(1));
+        t.setAttribute('y', (blockTop + F * 0.76 + i * lead * F).toFixed(1));
+      });
+
+      // the M of "Mono…", and the deepest point in it
+      const mLine = lines[1];
+      const start = mLine.getStartPositionOfChar(0);
+      const cs = getComputedStyle(mLine);
+      const size = Math.min(F, 240);
+      // canvas refuses the whole font string if it holds a family it does
+      // not know as a keyword (ui-serif, ui-monospace), so those go
+      const family = cs.fontFamily
+        .split(',')
+        .filter((f) => !/^\s*ui-/.test(f))
+        .join(',');
+      const hit = thickest('M', `${cs.fontStyle} ${cs.fontWeight} ${size}px ${family || 'serif'}`, THICKEN * size);
+      const k = F / size;
+      if (hit) {
+        fx = start.x + hit.dx * k;
+        fy = start.y + hit.dy * k;
+        const far = Math.max(Math.hypot(fx, fy), Math.hypot(W - fx, fy), Math.hypot(fx, H - fy), Math.hypot(W - fx, H - fy));
+        S = (far / (hit.r * k)) * 1.08;
+      } else {
+        fx = start.x + F * 0.12;
+        fy = start.y - F * 0.3;
+        S = 400;
+      }
+
+      /* Browsers stop drawing text past a certain size: Chrome drops a
+         glyph somewhere between 7,500 and 15,000px, and the others are
+         unlikely to be more generous. So the letters grow to 5,000px at
+         most, and if the stroke has not covered the screen by then the
+         last of the paper fades instead. The fade starts earlier the
+         further short the letters fall. */
+      const cap = 5000 / F;
+      if (S > cap) {
+        fadeFrom = Math.max(0.45, 1 - Math.log(S / cap) / Math.log(S) - 0.1);
+        S = cap;
+      } else {
+        fadeFrom = 1;
+      }
+
+      // where the photograph has to end up: the whole pane on a desk,
+      // the cover's own frame on a phone, where the pane is laid out
+      endH = phone.matches && firstZoomer ? firstZoomer.offsetHeight || H : H;
+
+      // the paper under a phone's cover is the pane's, sun and all
+      const paneBg = firstZoomer?.parentElement ? getComputedStyle(firstZoomer.parentElement).backgroundColor : '';
+      if (paneBg) stage!.style.backgroundColor = paneBg;
+
+      last = '';
+      frame();
+    }
+
+    function setAtOpening(v: boolean) {
+      if (v === atOpening) return;
+      atOpening = v;
+      album.toggleAttribute('data-at-opening', v);
+      if (v) marks.forEach((m) => m.setAttribute('data-current', 'false'));
+      // Series I's slip has been under the stage; it can arrive now
+      else album.dispatchEvent(new Event('album:opened'));
+    }
+
+    function frame() {
+      queued = false;
+      if (!W) return;
+      const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+      const rect = opening!.getBoundingClientRect();
+      const run = opening!.offsetHeight - H;
+      const p = still || run < 2 ? 0 : clamp((hh - rect.top) / run);
+
+      setAtOpening(run < 2 ? rect.bottom > hh + H * 0.5 : p < 0.98);
+      if (p > 0.003 && lit !== 0) light(0);
+
+      const e = inOut(clamp(p / 0.82));
+      const settle = inOut(clamp((p - 0.8) / 0.2));
+      const s = Math.exp(Math.log(S) * e);
+      const drift = 1 - e;
+      const key = `${p.toFixed(4)}|${mx.toFixed(3)}|${my.toFixed(3)}`;
+      if (key === last) return;
+      last = key;
+
+      word!.setAttribute('transform', `translate(${fx} ${fy}) scale(${s.toFixed(4)}) translate(${-fx} ${-fy})`);
+      if (lightEl) lightEl.style.opacity = (1 - e).toFixed(3);
+      if (shade) {
+        const a = 1 - clamp(e / 0.04);
+        shade.style.display = a > 0 ? '' : 'none';
+        shade.style.opacity = a < 1 ? (0.4 * a).toFixed(3) : '';
+      }
+      if (focusPair && imgs[0]) {
+        const { from, to } = focusPair;
+        imgs[0].style.objectPosition = `${(from[0] + (to[0] - from[0]) * e).toFixed(2)}% ${(from[1] + (to[1] - from[1]) * e).toFixed(2)}%`;
+      } else if (imgs[0]?.dataset.focusFrom !== imgs[0]?.dataset.focusTo && imgs[0]) {
+        // not interpolable: switch to the pane's crop as soon as the dive starts
+        imgs[0].style.objectPosition = (p > 0.003 ? imgs[0].dataset.focusTo : imgs[0].dataset.focusFrom) ?? '';
+      }
+      svg!.style.visibility = e > 0.995 ? 'hidden' : '';
+      svg!.style.opacity = fadeFrom < 1 ? (1 - clamp((e - fadeFrom) / (1 - fadeFrom))).toFixed(3) : '';
+      const z = 1 + 0.06 * (1 - settle);
+      photos!.style.transform =
+        p >= 0.999 && !mx && !my
+          ? ''
+          : `translate(${(-mx * 26 * drift).toFixed(2)}px, ${(-my * 16 * drift).toFixed(2)}px) scale(${z.toFixed(4)})`;
+      photos!.style.height = endH === H ? '' : `${(H + (endH - H) * settle).toFixed(1)}px`;
+      stage!.style.setProperty('--chrome', (1 - clamp(p * 5)).toFixed(3));
+      stage!.toggleAttribute('data-flying', p > 0.2);
+      // the frame matches Series I exactly now; stop drawing the stage
+      stage!.style.visibility = p >= 0.999 ? 'hidden' : '';
+    }
+
+    const ask = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(frame);
+    };
+
+    // the other three covers come down once the page has settled
+    let loaded = false;
+    function loadAll() {
+      if (loaded) return;
+      loaded = true;
+      imgs.forEach((im) => {
+        if (im.getAttribute('src')) return;
+        if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+        if (im.dataset.src) im.src = im.dataset.src;
+      });
+    }
+
+    function light(k: number) {
+      if (k === lit) return;
+      lit = k;
+      loadAll();
+      imgs.forEach((im, i) => im.classList.toggle('is-lit', i === k));
+      items.forEach((a, i) => a.classList.toggle('is-lit', i === k));
+    }
+
+    items.forEach((a, i) => {
+      const on = () => {
+        holding = true;
+        light(i);
+      };
+      const off = () => {
+        holding = false;
+      };
+      a.addEventListener('pointerenter', on, { signal });
+      a.addEventListener('focus', on, { signal });
+      a.addEventListener('pointerleave', off, { signal });
+      a.addEventListener('blur', off, { signal });
+    });
+
+    if (hover && !still) {
+      stage.addEventListener(
+        'pointermove',
+        (e) => {
+          const r = stage.getBoundingClientRect();
+          mx = (e.clientX - r.left) / r.width - 0.5;
+          my = (e.clientY - r.top) / r.height - 0.5;
+          ask();
+        },
+        { signal, passive: true },
+      );
+    }
+
+    window.addEventListener('scroll', ask, { signal, passive: true });
+    window.addEventListener('resize', () => requestAnimationFrame(layout), { signal });
+    phone.addEventListener('change', () => requestAnimationFrame(layout), { signal });
+
+    if (!still) {
+      const timer = window.setInterval(() => {
+        if (holding || document.hidden || !atOpening) return;
+        const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+        if (opening!.getBoundingClientRect().top < hh - 2) return;
+        light((lit + 1) % imgs.length);
+      }, 4500);
+      signal.addEventListener('abort', () => clearInterval(timer));
+    }
+
+    const first = imgs[0];
+    const later = () => window.setTimeout(loadAll, 1200);
+    if (first?.complete) later();
+    else first?.addEventListener('load', later, { once: true, signal });
+
+    /* TODAY'S LIGHT. The sun over Lubbock now, by the header's own
+       curves, with the cloud the header has already read for this visit
+       (none read means a clear sky, the header's rule too). Once now and
+       then every minute; the light moves slowly. */
+    const clock = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZone: 'America/Chicago',
+    });
+    function sky() {
+      const now = new Date();
+      const sun = solarPosition(now);
+      const alt = sun.altitudeDeg;
+      const night = nightness(alt);
+      const graze = easeGrazing(rawGrazing(alt));
+      const warm = grazingRGB(alt);
+      const cloud = cachedCloud();
+      const morning = sun.azimuthDeg < 180;
+
+      const set = (k: string, v: string) => photos!.style.setProperty(k, v);
+      set('--l-warm', `${warm[0]} ${warm[1]} ${warm[2]}`);
+      set('--l-warm-a', (0.38 * graze * (1 - 0.7 * cloud) * (1 - 0.6 * night)).toFixed(3));
+      set('--l-glow-a', (0.6 * graze * (1 - cloud) * (1 - night)).toFixed(3));
+      set('--l-x', morning ? '16%' : '84%');
+      set('--l-dim', (0.66 * night).toFixed(3));
+      set('--l-flat', (0.22 * cloud * (1 - night)).toFixed(3));
+      set('--l-grey', Math.min(0.75, 0.45 * night + 0.18 * cloud * (1 - night)).toFixed(3));
+
+      if (hourEl) {
+        const time = clock.format(now).toLowerCase().replace(/\s+/g, '\u00A0');
+        const what =
+          alt < -6
+            ? 'after dark'
+            : alt < 0
+              ? morning ? 'dawn' : 'dusk'
+              : cloud > 0.7
+                ? 'overcast'
+                : alt < 12
+                  ? morning ? 'morning sun' : 'evening sun'
+                  : 'daylight';
+        hourEl.textContent = `Lubbock light \u00B7 ${time} \u00B7 ${what}`;
+      }
+    }
+    sky();
+    const skyTimer = window.setInterval(sky, 60_000);
+    signal.addEventListener('abort', () => clearInterval(skyTimer));
+
+    layout();
+    // the measurement that matters is with the real face, not the fallback
+    document.fonts?.ready.then(() => {
+      if (!signal.aborted) layout();
+    });
+  }
+
+  /* ── ARRIVING AT A GALLERY ──────────────────────────────────────
+     Marks a pane .is-arrived the first time 60% of its slip is on
+     screen; the stylesheet lays the slip down from that. Series I waits
+     while the opening is over it (its slip is on screen but under the
+     stage), and arrives when the opening hands over (album:opened). */
+  function wireArrivals(album: HTMLElement) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    const panes = [...album.querySelectorAll<HTMLElement>('.pane')];
+    const first = panes[0];
+    const visible = new Set<Element>();
+
+    const arrive = () =>
+      visible.forEach((slip) => {
+        const pane = slip.closest<HTMLElement>('.pane');
+        if (!pane || pane.classList.contains('is-arrived')) return;
+        if (pane === first && album.hasAttribute('data-at-opening')) return;
+        pane.classList.add('is-arrived');
+      });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
+        }
+        arrive();
+      },
+      { threshold: 0.6 },
+    );
+
+    for (const pane of panes) {
+      const slip = pane.querySelector('.slip');
+      if (slip) io.observe(slip);
+      else pane.classList.add('is-arrived');
+    }
+
+    album.setAttribute('data-arrivals', '');
+    album.addEventListener('album:opened', arrive);
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        io.disconnect();
+        album.removeEventListener('album:opened', arrive);
+      },
+      { once: true },
+    );
+  }
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   document.addEventListener('astro:page-load', init);
   window.addEventListener('pageshow', (e) => {
@@ -2691,4 +3460,4 @@ if (belowHorizon.length) {
     requestAnimationFrame(() => restore());
   });
   init();
-</script>
+</script>

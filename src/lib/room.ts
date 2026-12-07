@@ -74,12 +74,12 @@ export function nightness(altitudeDeg: number): number {
   return t * t * (3 - 2 * t);
 }
 
-function rawGrazing(altitudeDeg: number): number {
+export function rawGrazing(altitudeDeg: number): number {
   if (altitudeDeg >= 0) return Math.max(0, 1 - altitudeDeg / 12);
   return Math.max(0, 1 + altitudeDeg / 6);
 }
 
-function easeGrazing(raw: number): number {
+export function easeGrazing(raw: number): number {
   const HOLD = 0.35;
   if (raw >= 1 - HOLD) return 0.85 + 0.15 * ((raw - (1 - HOLD)) / HOLD);
   const t = Math.max(0, Math.min(1, raw / (1 - HOLD)));
@@ -88,7 +88,7 @@ function easeGrazing(raw: number): number {
 
 type RGB = [number, number, number];
 
-function grazingRGB(altitudeDeg: number): RGB {
+export function grazingRGB(altitudeDeg: number): RGB {
   const t = Math.pow(Math.max(0, Math.min(1, altitudeDeg / 12)), 1.8);
   return lerp([201, 98, 46], [232, 168, 92], t);
 }
