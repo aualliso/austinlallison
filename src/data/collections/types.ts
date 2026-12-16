@@ -62,6 +62,7 @@ export type ObjectFormat =
   | 'letter'
   | 'document'
   | 'newspaper'
+  | '8mm film'
   | 'unknown';
 
 /**
@@ -70,7 +71,7 @@ export type ObjectFormat =
  * photographs and 1 journal" - and to decide how the item is read: anything
  * with `pages` gets a page reader, whatever its kind.
  */
-export type ItemKind = 'photograph' | 'journal' | 'letter' | 'document' | 'artifact';
+export type ItemKind = 'photograph' | 'journal' | 'letter' | 'document' | 'artifact' | 'film';
 
 /**
  * Most family photographs are UNPUBLISHED works, so the pre-1930 rule that
@@ -468,6 +469,18 @@ export interface Item {
   related?: { slug: string; relation: string }[];
 
   /**
+   * A REEL OF FILM. Joins the item to its transfers in film-media.json by
+   * the reel's number, as written there: { reel: '1950, 4' }. An item with
+   * this is a film - its kind is 'film' without saying so - and its page is
+   * the film page, with the player, rather than the photograph record. Its
+   * recto is a photograph of the reel.
+   *
+   * `titleNote`: anything said about the title itself - where it is written,
+   * how legible it is ('lightly on reel').
+   */
+  film?: { reel: string; titleNote?: string };
+
+  /**
    * YOUR WORKLIST, not page content. Never rendered. This is the cataloguer's
    * note - what you would chase if you had an afternoon - and putting it on
    * the page made a described collection look like an unfinished one.
@@ -856,6 +869,7 @@ export const KIND_NOUN: Record<ItemKind, string> = {
   letter: 'letter',
   document: 'document',
   artifact: 'artifact',
+  film: 'film',
 };
 
 export const CONFIDENCE_LABEL: Record<Confidence, string> = {

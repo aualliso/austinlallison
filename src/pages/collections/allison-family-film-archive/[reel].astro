@@ -1,0 +1,648 @@
+---
+// src/pages/collections/allison-family-film-archive/[reel].astro
+//
+// THE FILM PAGE: one reel of the Allison Family Film Archive.
+//
+// Each reel is an item of its collection like any photograph - same
+// inventory, same filter, same guide - but it is read by WATCHING it, so it
+// has this page instead of the photograph record. The folder's name is the
+// collection's slug; a static folder wins over [collection]/[item], and
+// that page leaves films out of its own paths besides, so the two never
+// meet. If the collection's slug ever changes, rename this folder: the
+// build stops below and says so.
+//
+// WHAT IS ON IT
+//   THE SCREEN. The film on the collection's dark ground, as large as the
+//   window allows. The browser's own player: play, scrub, volume and full
+//   screen work as people expect on every device, and nothing has to be
+//   kept up here.
+//   THE TRANSFERS. Where a reel was transferred more than once - Austin's
+//   own 2013 transfer, a Legacybox scan - a switch changes between them and
+//   keeps your place: the time carries across in proportion, since the
+//   transfers do not run at the same speed. ?transfer=legacybox in the
+//   address opens on that one.
+//   THE RUNG. A narrow screen, or one asking to save data, gets the 480
+//   file; anything else the 960. Without JavaScript, the 960.
+//   THE RECORD. Harold Lamar Allison's title as he wrote it, the reel's
+//   number and year, every transfer with its length, the photographs of the
+//   reel itself, the rights, and a citation.
+//
+// PRIVATE REELS. On the public site a private reel has no page at all (it
+// is not in ALL_ITEMS). Signed in, its page is here, but its videos are in
+// the private bucket, which does not stream video yet; the screen says so.
+import RootLayout from '../../../layouts/RootLayout.astro';
+import FamilyBar from '../../../components/FamilyBar.astro';
+import {
+  ALL_ITEMS,
+  itemBySlug,
+  collectionBySlug,
+  itemsOf,
+  keyItemsOf,
+  compareArrangement,
+} from '../../../data/collections/index';
+import { RIGHTS } from '../../../data/collections/types';
+import { plate } from '../../../data/collections/images';
+import { mountTokens, mountStyle } from '../../../data/collections/mount';
+import { FILM_COLLECTION, requireFilm, formatRuntime } from '../../../data/collections/films';
+
+export function getStaticPaths() {
+  return ALL_ITEMS.filter((i) => i.collection === FILM_COLLECTION && i.film).map((i) => ({
+    params: { reel: i.slug },
+    props: { slug: i.slug },
+  }));
+}
+
+if (!Astro.url.pathname.startsWith(`/collections/${FILM_COLLECTION}/`)) {
+  throw new Error(
+    `[films] This page is in the folder for "${Astro.url.pathname.split('/')[2]}", but the film ` +
+      `collection's slug is "${FILM_COLLECTION}". Rename the folder src/pages/collections/` +
+      `${Astro.url.pathname.split('/')[2]} to ${FILM_COLLECTION}.`
+  );
+}
+
+const { slug } = Astro.props as { slug: string };
+const item = itemBySlug.get(slug)!;
+const c = collectionBySlug.get(item.collection)!;
+const film = requireFilm(item);
+const first = film.transfers[0];
+const site = Astro.site ?? Astro.url;
+const permalink = new URL(item.href, site).href;
+
+const reelNo = item.film!.reel;
+const inscribed = item.titleSource === 'inscribed';
+
+// The photographs of the reel: its recto, then any further views.
+const objects = await Promise.all(
+  item.faces.map(async (f) => ({ label: f.label, img: await plate(item.collection, f.surrogate.file, f.surrogate) }))
+);
+
+// The mount tone, sampled as the collection page samples it, so the two agree.
+const keyItem = keyItemsOf(c.slug, 1)[0];
+const keyRender = keyItem ? await plate(keyItem.collection, keyItem.recto.file, keyItem.recto) : null;
+const tone = await mountTokens(c.slug, c.mount, keyRender?.index, site);
+
+// Neighbours, in reel order.
+const siblings = [...itemsOf(c.slug)].filter((i) => i.film).sort(compareArrangement);
+const at = siblings.findIndex((i) => i.slug === item.slug);
+const prev = at > 0 ? siblings[at - 1] : null;
+const next = at >= 0 && at < siblings.length - 1 ? siblings[at + 1] : null;
+
+const fps = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(2).replace(/0$/, ''));
+const tech = (t: (typeof film.transfers)[number]) =>
+  `${t.width} \u00d7 ${t.height}, ${fps(t.fps)} frames a second, ${formatRuntime(t.duration)}`;
+const summary = (t: (typeof film.transfers)[number]) => `${t.label} \u00b7 ${formatRuntime(t.duration)}`;
+const srcOf = (t: (typeof film.transfers)[number]) => t.src960 ?? t.src480;
+
+const dateText = item.date.display.replace(/^\[|\]$/g, '');
+const rights = RIGHTS[item.rights.status];
+const citeTitle = item.title.replace(/\.$/, '');
+
+const MONO = 'font-mono text-[0.7rem] uppercase tracking-[0.12em]';
+const H2 = 'sec-h border-b border-haze pb-1.5 mt-10 mb-4';
+const DT = 'font-mono text-[0.7rem] uppercase tracking-[0.12em] text-sage sm:w-36 sm:shrink-0 sm:pt-1';
+const ROW = 'flex flex-col sm:flex-row sm:gap-4 border-b border-haze py-2';
+const LINK = 'text-caprock hover:underline';
+---
+
+<RootLayout
+  title={`${inscribed ? item.title : `Reel ${reelNo}`} | ${c.title} | Austin Allison`}
+  description={item.description ?? `Reel ${reelNo} of the ${c.title}: 8mm home movies, ${dateText}.`}
+  image={first.poster ?? objects[0]?.img.view}
+  prose={false}
+>
+  <noscript>
+    <style is:inline>
+      [data-js-only] { display: none !important; }
+    </style>
+  </noscript>
+  <div class="film max-w-4xl mx-auto py-6 text-iron font-serif" style={mountStyle(tone)} data-film>
+    <FamilyBar />
+
+    <section class="screen-band" aria-labelledby="film-title">
+      <div class="topline">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="/collections">Collections</a>
+          <span aria-hidden="true">/</span>
+          <a href={`/collections/${c.slug}`}>{c.title}</a>
+        </nav>
+        {siblings.length > 1 && (
+          <nav class="pager" aria-label="In this collection">
+            {prev ? (
+              <a href={prev.href} rel="prev" data-astro-prefetch="viewport" title={prev.title}>
+                <span aria-hidden="true">&larr;</span> Reel {prev.film!.reel}
+              </a>
+            ) : (
+              <span class="off"><span aria-hidden="true">&larr;</span> Previous</span>
+            )}
+            {next ? (
+              <a href={next.href} rel="next" data-astro-prefetch="viewport" title={next.title}>
+                Reel {next.film!.reel} <span aria-hidden="true">&rarr;</span>
+              </a>
+            ) : (
+              <span class="off">Next <span aria-hidden="true">&rarr;</span></span>
+            )}
+          </nav>
+        )}
+      </div>
+
+      <header class="head">
+        <p class="reel-no">Reel {reelNo} <span>&middot; {dateText}</span></p>
+        <h1 id="film-title" class:list={['title', { 'is-long': item.title.length > 70 }]}>
+          {inscribed ? item.title : `Reel ${reelNo}`}
+        </h1>
+        {inscribed && (
+          <p class="attrib">
+            Title as written by Harold Lamar Allison{item.film!.titleNote ? ` (${item.film!.titleNote})` : ''}
+          </p>
+        )}
+        {item.private && <p class="attrib">Private</p>}
+      </header>
+
+      <div class="screen">
+        {film.private || !srcOf(first) ? (
+          <div class="screen-off" style={`--ar:${(first.width / first.height).toFixed(4)}`}>
+            <p>This reel is private, and private films cannot be played on the site yet.</p>
+          </div>
+        ) : (
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster={first.poster ?? undefined}
+            width={first.width}
+            height={first.height}
+            src={srcOf(first)!}
+            data-video
+          >
+            <a href={srcOf(first)!}>Download the film</a>
+          </video>
+        )}
+      </div>
+
+      {!film.private && film.transfers.length > 1 && (
+        <div class="switch" data-js-only>
+          <span class="switch-k" id="transfer-k">Transfer</span>
+          <div class="seg" role="group" aria-labelledby="transfer-k">
+            {film.transfers.map((t) => (
+              <button
+                type="button"
+                class="seg-btn"
+                aria-pressed={t.isDefault ? 'true' : 'false'}
+                data-transfer={t.id}
+                data-src960={t.src960 ?? ''}
+                data-src480={t.src480 ?? ''}
+                data-poster={t.poster ?? ''}
+                data-duration={t.duration}
+                data-w={t.width}
+                data-h={t.height}
+                data-summary={summary(t)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <p class="now" aria-live="polite" data-now>{summary(first)}</p>
+    </section>
+
+    <div class="record">
+      {item.description && <p class="text-lg leading-relaxed mt-8 mb-0">{item.description}</p>}
+
+      <h2 class={H2}>The reel</h2>
+      <dl class="m-0 border-t border-haze">
+        <div class={ROW}>
+          <dt class={DT}>Reel</dt>
+          <dd class="m-0 min-w-0 flex-1">{reelNo}</dd>
+        </div>
+        <div class={ROW}>
+          <dt class={DT}>Title</dt>
+          <dd class="m-0 min-w-0 flex-1">
+            {inscribed ? (
+              <>
+                <i>{item.title}</i>
+                <span class="block text-sm opacity-75">
+                  As written by Harold Lamar Allison{item.film!.titleNote ? `, ${item.film!.titleNote}` : ''}.
+                </span>
+              </>
+            ) : (
+              <span class="opacity-75">None written on the reel.</span>
+            )}
+          </dd>
+        </div>
+        <div class={ROW}>
+          <dt class={DT}>Date</dt>
+          <dd class="m-0 min-w-0 flex-1">
+            {item.date.display}
+            {item.date.basis.map((b) => <span class="block text-sm opacity-75">{b}</span>)}
+          </dd>
+        </div>
+        <div class={ROW}>
+          <dt class={DT}>Format</dt>
+          <dd class="m-0 min-w-0 flex-1">{item.format ?? '8mm film'}</dd>
+        </div>
+        <div class={ROW}>
+          <dt class={DT}>Transfers</dt>
+          <dd class="m-0 min-w-0 flex-1">
+            <ul class="m-0 p-0 list-none">
+              {film.transfers.map((t) => (
+                <li class="mb-1.5">
+                  {t.label}{t.isDefault && film.transfers.length > 1 && <span class="opacity-70"> (shown first)</span>}
+                  <span class="block text-sm opacity-75">{t.made}. {tech(t)}.</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div class={ROW}>
+          <dt class={DT}>Rights</dt>
+          <dd class="m-0 min-w-0 flex-1">
+            <a href={rights.uri} class={LINK} rel="license">{rights.label}</a>
+            {item.rights.note && <span class="block text-sm opacity-75">{item.rights.note}</span>}
+          </dd>
+        </div>
+      </dl>
+
+      {objects.length > 0 && (
+        <section aria-labelledby="object-h">
+          <h2 id="object-h" class={H2}>The object</h2>
+          <div class="objects">
+            {objects.map((o) => (
+              <figure class="object">
+                <a href={o.img.detail} class="object-link">
+                  <img
+                    src={o.img.index}
+                    srcset={o.img.indexSrcset}
+                    width={o.img.width}
+                    height={o.img.height}
+                    alt={`Photograph of reel ${reelNo}: ${o.label.toLowerCase()}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption class={`${MONO} text-sage mt-2`}>{o.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="cite-h" data-pagefind-ignore>
+        <h2 id="cite-h" class={H2}>Cite this film</h2>
+        <p class="m-0">
+          {inscribed ? <i>{citeTitle}</i> : `[Reel ${reelNo}]`}. {dateText}. 8mm film, reel {reelNo}. {c.title}, collection of Austin Allison. {permalink}.
+        </p>
+      </section>
+
+      <p class={`${MONO} mt-10`}>
+        <a href={`/collections/${c.slug}`} class={LINK}>
+          <span aria-hidden="true">&larr;</span> All reels in the {c.title}
+        </a>
+      </p>
+    </div>
+  </div>
+</RootLayout>
+
+<style>
+  .film {
+    --c-caprock: var(--color-caprock, #9c5b3f);
+    --c-sage: var(--color-sage, #7a8471);
+    --c-haze: var(--color-haze, #dad3c4);
+    --c-iron: var(--color-iron, #3b3833);
+    --mono: var(--font-mono, ui-monospace, monospace);
+  }
+
+  /* THE SCREEN BAND: the collection's dark ground, wider than the reading
+     column and carried to the window edges by border-image outset (ink
+     overflow, so no sideways scroll), as on the collection page. The
+     negative top margin cancels the page's py-6 so the ground meets the
+     header. No filter, blend, mask or 3D. */
+  .screen-band {
+    --fw: min(76rem, 100vw - 2.5rem);
+    width: var(--fw);
+    margin: -1.5rem calc((100% - var(--fw)) / 2) 0;
+    padding: clamp(1.1rem, 2.5vw, 1.6rem) 0 1.4rem;
+    border-image: conic-gradient(var(--m-ground, #26221d) 0 0) fill 0 / / 0 100vmax;
+    color: var(--m-ink, #efe8da);
+  }
+  .topline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font: 0.7rem/1.4 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .topline a {
+    color: var(--m-quiet, #b3ab9c);
+    text-decoration: none;
+  }
+  .topline a:hover {
+    color: var(--m-ink, #efe8da);
+    text-decoration: underline;
+  }
+  .crumb span {
+    margin: 0 0.5rem;
+    opacity: 0.5;
+  }
+  .pager {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .pager .off {
+    opacity: 0.35;
+  }
+
+  .head {
+    max-width: 52rem;
+    margin: clamp(1.25rem, 3vw, 2rem) auto 0;
+    text-align: center;
+  }
+  .reel-no {
+    margin: 0;
+    color: var(--m-rule, #b8957c);
+    font: 0.72rem/1.4 var(--mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .reel-no span {
+    color: var(--m-quiet, #b3ab9c);
+  }
+  .title {
+    margin: 0.55rem 0 0;
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  /* Harold's longest titles are lists of a whole reel's scenes. */
+  .title.is-long {
+    font-size: clamp(1.35rem, 1rem + 1.3vw, 1.95rem);
+    line-height: 1.25;
+  }
+  .attrib {
+    margin: 0.6rem 0 0;
+    color: var(--m-quiet, #b3ab9c);
+    font: 0.68rem/1.6 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* The film, as large as the window allows with the title above it and
+     the switch below it in view. Width follows height, so nothing is
+     squashed. */
+  .screen {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(1.25rem, 3vw, 1.9rem);
+  }
+  .screen video,
+  .screen-off {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100vh - var(--header-h, 5.5rem) - 8rem);
+    max-height: calc(100svh - var(--header-h, 5.5rem) - 8rem);
+    background: #000;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.45),
+      0 30px 56px -28px rgb(0 0 0 / 0.85);
+  }
+  .screen-off {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 48rem);
+    aspect-ratio: var(--ar, 4 / 3);
+    padding: 2rem;
+    text-align: center;
+    color: var(--m-quiet, #b3ab9c);
+    font-style: italic;
+  }
+
+  .switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.9rem;
+    margin-top: 1.1rem;
+  }
+  .switch-k {
+    color: var(--m-quiet, #b3ab9c);
+    font: 0.7rem/1.4 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+  .seg-btn {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: transparent;
+    color: var(--m-ink, #efe8da);
+    font: 500 0.7rem/1.2 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .seg-btn + .seg-btn {
+    margin-left: -1px;
+  }
+  .seg-btn:hover {
+    position: relative;
+    border-color: var(--m-rule, #b8957c);
+  }
+  .seg-btn[aria-pressed='true'] {
+    position: relative;
+    background: var(--m-ink, #efe8da);
+    border-color: var(--m-ink, #efe8da);
+    color: var(--m-ground, #26221d);
+  }
+  .seg-btn:focus-visible,
+  .topline a:focus-visible {
+    outline: 2px solid var(--m-rule, #b8957c);
+    outline-offset: 2px;
+  }
+  .now {
+    margin: 0.7rem 0 0;
+    text-align: center;
+    color: var(--m-quiet, #b3ab9c);
+    font: 0.7rem/1.5 var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .record {
+    max-width: 46rem;
+  }
+  .objects {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.5rem;
+  }
+  .object {
+    margin: 0;
+  }
+  .object-link {
+    display: block;
+    line-height: 0;
+  }
+  /* max-height, not height, so a wide photograph is never squashed. */
+  .object img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 14rem;
+    box-shadow:
+      0 1px 1px rgb(26 25 25 / 0.18),
+      0 12px 18px -12px rgb(26 25 25 / 0.55);
+    transition: transform 0.25s ease;
+  }
+  .object-link:hover img {
+    transform: translateY(-3px);
+  }
+  .object-link:focus-visible {
+    outline: 2px solid var(--c-caprock);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .object img {
+      transition: none;
+    }
+    .object-link:hover img {
+      transform: none;
+    }
+  }
+  @media print {
+    .screen-band {
+      width: auto;
+      margin: 0 0 1rem;
+      border-image: none;
+      color: #3b3833;
+    }
+    .topline,
+    .screen,
+    .switch,
+    .now {
+      display: none;
+    }
+    .reel-no,
+    .reel-no span,
+    .attrib {
+      color: #3b3833 !important;
+    }
+  }
+</style>
+
+<script>
+  // THE TRANSFER SWITCH AND THE RUNG.
+  //
+  // Which file: the 480 on a narrow screen or when the browser asks to save
+  // data, otherwise the 960 - chosen when the page opens and again on each
+  // switch, never in the middle of playing.
+  //
+  // Switching keeps your place. The transfers do not run at the same speed
+  // (a 2013 transfer and a Legacybox scan of the same reel differ in length),
+  // so the time is carried across in PROPORTION to the two lengths, which
+  // lands on the same moment of the reel to within a second or two. Playing
+  // stays playing; paused stays paused.
+  function wire() {
+    const root = document.querySelector<HTMLElement>('[data-film]');
+    if (!root || root.dataset.wired) return;
+    root.dataset.wired = '1';
+    const ac = new AbortController();
+    document.addEventListener('astro:before-swap', () => ac.abort(), { once: true });
+
+    const video = root.querySelector<HTMLVideoElement>('[data-video]');
+    if (!video) return;
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-transfer]'));
+    const now = root.querySelector<HTMLElement>('[data-now]');
+
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const small = () => window.matchMedia('(max-width: 40rem)').matches || conn?.saveData === true;
+    const pick = (b: HTMLButtonElement) =>
+      (small() && b.dataset.src480) || b.dataset.src960 || b.dataset.src480 || '';
+
+    let current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') ?? null;
+
+    const choose = (b: HTMLButtonElement, keepPlace: boolean) => {
+      const src = pick(b);
+      if (!src) return;
+      const from = current ? Number(current.dataset.duration) : 0;
+      const to = Number(b.dataset.duration);
+      const t = video.currentTime;
+      const playing = !video.paused && !video.ended;
+      if (b.dataset.w && b.dataset.h) {
+        video.width = Number(b.dataset.w);
+        video.height = Number(b.dataset.h);
+      }
+      video.poster = b.dataset.poster ?? '';
+      if (video.getAttribute('src') !== src) {
+        video.src = src;
+        if (keepPlace && t > 0 && from > 0 && to > 0) {
+          video.addEventListener(
+            'loadedmetadata',
+            () => {
+              video.currentTime = Math.min((t * to) / from, Math.max(0, video.duration - 0.5));
+              if (playing) video.play().catch(() => {});
+            },
+            { once: true, signal: ac.signal }
+          );
+        }
+      }
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (now && b.dataset.summary) now.textContent = b.dataset.summary;
+      current = b;
+    };
+
+    // The rung for the transfer the page opened on, before anything plays.
+    if (current) choose(current, false);
+    else {
+      const smallSrc = small() ? video.getAttribute('src')?.replace(/\/960\.mp4$/, '/480.mp4') : null;
+      if (smallSrc && smallSrc !== video.getAttribute('src')) video.src = smallSrc;
+    }
+
+    // ?transfer=<id> opens on that transfer.
+    const asked = new URLSearchParams(location.search).get('transfer');
+    const askedBtn = asked ? buttons.find((b) => b.dataset.transfer === asked) : undefined;
+    if (askedBtn) choose(askedBtn, false);
+    
+    // ARRIVING BY A LINK. The site's page transitions build the new page in
+    // a detached document and then move it in, and a <video> made that way
+    // never starts loading - its controls sit dead until something sets its
+    // source again. So if nothing has loaded yet, start it here. (A full
+    // page load never needs this; it costs nothing when it does not.)
+    if (video.readyState === HTMLMediaElement.HAVE_NOTHING && video.networkState !== HTMLMediaElement.NETWORK_LOADING) {
+      video.load();
+    }
+
+    buttons.forEach((b) =>
+      b.addEventListener(
+        'click',
+        () => {
+          if (b === current) return;
+          choose(b, true);
+          const url = new URL(location.href);
+          if (b === buttons[0]) url.searchParams.delete('transfer');
+          else url.searchParams.set('transfer', b.dataset.transfer ?? '');
+          history.replaceState(history.state, '', url);
+        },
+        { signal: ac.signal }
+      )
+    );
+
+    // Leaving the page stops the film; a view transition would otherwise
+    // keep its sound going until the old page is collected.
+    ac.signal.addEventListener('abort', () => video.pause());
+  }
+
+  document.addEventListener('astro:page-load', wire);
+</script>

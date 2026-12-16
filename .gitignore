@@ -29,3 +29,5 @@ pnpm-debug.log*
 *.tiff
 
 src/assets/collections/
+
+film-work/

@@ -107,7 +107,8 @@ import iiifImages from '../../../data/collections/iiif-images.json';
 import { mountTokens, mountStyle } from '../../../data/collections/mount';
 
 export function getStaticPaths() {
-  return ALL_ITEMS.map((i) => ({
+  // Films have their own page: src/pages/collections/allison-family-film-archive/[reel].astro
+  return ALL_ITEMS.filter((i) => i.kind !== 'film').map((i) => ({
     params: { collection: i.collection, item: i.slug },
     props: { slug: i.slug },
   }));

@@ -112,6 +112,7 @@ import type { ResolvedItem, Face } from '../../data/collections/index';
 import { plate } from '../../data/collections/images';
 import { mountTokens, mountStyle } from '../../data/collections/mount';
 import { CONFIDENCE_LABEL } from '../../data/collections/types';
+import { runtimeOf, totalRuntime, formatRuntime } from '../../data/collections/films';
 
 export function getStaticPaths() {
   return COLLECTIONS.map((c) => ({ params: { collection: c.slug } }));
@@ -120,6 +121,15 @@ export function getStaticPaths() {
 const { collection } = Astro.params;
 const c = collectionBySlug.get(collection!)!;
 const items = itemsOf(c.slug);
+
+// A COLLECTION OF FILMS (2026-12) counts reels, not photographs, and gives
+// their running time. Its reels open on the film page, not the photograph
+// record (see src/pages/collections/allison-family-film-archive/). Every
+// other word on this page is the same for both.
+const isFilms = items.length > 0 && items.every((i) => i.kind === 'film');
+const unit = isFilms ? 'reel' : 'photograph';
+const Units = isFilms ? 'Reels' : 'Photographs';
+const runtime = isFilms ? totalRuntime(items) : 0;
 
 const EN = '\u2013';
 const plural = (n: number, one: string, many = `${one}s`) =>
@@ -297,7 +307,7 @@ const epigraph = c.epigraph
 const collNo = COLLECTIONS.findIndex((x) => x.slug === c.slug) + 1;
 const pad2 = (n: number) => String(n).padStart(2, '0');
 // What the line at the foot of the band promises.
-const cueFig = `${plural(items.length, 'photograph')}${sections.length > 1 ? ` in ${sections.length} series` : ''}`;
+const cueFig = `${plural(items.length, unit)}${sections.length > 1 ? ` in ${sections.length} series` : ''}`;
 
 const tone = await mountTokens(c.slug, c.mount, key ? thumbs.get(key.slug)?.index : undefined, Astro.site ?? Astro.url);
 
@@ -362,7 +372,7 @@ const custodyKnown = !/^TODO/i.test(c.custody);
 // the private items are in the inventory with everything else, marked.
 const held = withheldIn(c.slug);
 const heldParts = [
-  held.items ? plural(held.items, 'photograph') : '',
+  held.items ? plural(held.items, unit) : '',
   held.pages ? plural(held.pages, 'album page') : '',
 ].filter(Boolean);
 const heldLine = heldParts.length ? `${heldParts.join(' and ')} withheld` : '';
@@ -384,7 +394,7 @@ const PRIVATE_MARK =
     </style>
   </noscript>
 
-  <div class="collection max-w-4xl mx-auto py-6 text-iron font-serif" style={mountStyle(tone)} data-collection>
+  <div class="collection max-w-4xl mx-auto py-6 text-iron font-serif" style={mountStyle(tone)} data-collection data-unit={unit}>
     <FamilyBar />
     <!-- THE SPREAD: frontispiece and title page -->
     {fronti && frontR && record && (
@@ -415,7 +425,7 @@ const PRIVATE_MARK =
             )}
             <dl class="tp-figs">
               <div>
-                <dt>Photographs</dt>
+                <dt>{Units}</dt>
                 <dd>{items.length.toLocaleString('en-US')}</dd>
               </div>
               {extent && (
@@ -492,7 +502,7 @@ const PRIVATE_MARK =
         <p class="lede">{c.scope}</p>
         <dl class="figs">
           <div>
-            <dt>Photographs</dt>
+            <dt>{Units}</dt>
             <dd>{items.length.toLocaleString('en-US')}</dd>
           </div>
           {extent && (
@@ -575,7 +585,10 @@ const PRIVATE_MARK =
       </div>
       <div class={ROW}>
         <dt class={DT}>Extent</dt>
-        <dd class="m-0 min-w-0 flex-1">{plural(items.length, 'photograph')}</dd>
+        <dd class="m-0 min-w-0 flex-1">
+          {plural(items.length, unit)}
+          {runtime > 0 && <span class="opacity-70">; running time {formatRuntime(runtime)}</span>}
+        </dd>
       </div>
       {extent && (
         <div class={ROW}>
@@ -613,7 +626,7 @@ const PRIVATE_MARK =
               <li class="contents-row" data-contents={s.id}>
                 <a href={`#${s.id}`} class="contents-link">{s.title}</a>
                 <span class="contents-fig">
-                  <span data-contents-n data-total={s.n}>{plural(s.n, 'photograph')}</span>
+                  <span data-contents-n data-total={s.n}>{plural(s.n, unit)}</span>
                   {s.years && <span> &middot; {s.years}</span>}
                 </span>
               </li>
@@ -717,10 +730,11 @@ const PRIVATE_MARK =
                     {i.format && <span>{i.format} &middot; </span>}
                     <span>{i.date.display}</span>
                     {i.verso && <span> &middot; verso</span>}
+                    {i.kind === 'film' && runtimeOf(i) && <span> &middot; {runtimeOf(i)}</span>}
                     {i.pageCount > 0 && <span> &middot; {i.pageCount} {i.pageCount === 1 ? 'page' : 'pages'}</span>}
                   </div>
                   <div class="entry-names text-sm opacity-75 mt-0.5">
-                    {i.depicts.length > 0 ? (
+                    {i.kind === 'film' ? null : i.depicts.length > 0 ? (
                       depictedNames(i).join(', ')
                     ) : i.mentions.length > 0 ? (
                       (() => {
@@ -1819,6 +1833,7 @@ const PRIVATE_MARK =
         .trim();
     const hay = new Map(rows.map((r) => [r, (r.dataset.hay ?? '').split(' ')]));
     const plural = (n: number, one: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : `${one}s`}`;
+    const unit = root.dataset.unit || 'photograph';
 
     const apply = (q: string) => {
       const words = fold(q).split(' ').filter(Boolean);
@@ -1847,12 +1862,12 @@ const PRIVATE_MARK =
         const fig = row?.querySelector<HTMLElement>('[data-contents-n]');
         if (row && fig) {
           const t = Number(fig.dataset.total ?? 0);
-          fig.textContent = words.length ? `${n} of ${plural(t, 'photograph')}` : plural(t, 'photograph');
+          fig.textContent = words.length ? `${n} of ${plural(t, unit)}` : plural(t, unit);
           row.classList.toggle('is-empty', words.length > 0 && n === 0);
         }
       });
       if (empty) empty.hidden = !(words.length && shown === 0);
-      if (status) status.textContent = words.length ? `Showing ${shown} of ${plural(total, 'photograph')}` : '';
+      if (status) status.textContent = words.length ? `Showing ${shown} of ${plural(total, unit)}` : '';
       // Keep it in the address, so a filtered inventory is a link.
       const url = new URL(location.href);
       if (words.length) url.searchParams.set('q', q.trim());

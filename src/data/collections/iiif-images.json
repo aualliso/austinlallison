@@ -1,4 +1,6260 @@
 {
+  "allison-family-film-archive/1947-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-1-e7498f934e",
+    "width": 2491,
+    "height": 1204,
+    "sizes": [
+      {
+        "width": 312,
+        "height": 151
+      },
+      {
+        "width": 340,
+        "height": 164
+      },
+      {
+        "width": 680,
+        "height": 329
+      },
+      {
+        "width": 800,
+        "height": 387
+      },
+      {
+        "width": 1200,
+        "height": 580
+      },
+      {
+        "width": 1900,
+        "height": 918
+      },
+      {
+        "width": 2491,
+        "height": 1204
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2491,
+      "study": null
+    },
+    "hash": "e7498f934e2cb07c2591438ebdfa4474481080f39b4804887637d4872f08b22b",
+    "download": {
+      "full": {
+        "file": "1947-1.jpg",
+        "width": 2491,
+        "height": 1204,
+        "bytes": 538738
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1947-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-2-7f0aee2fd7",
+    "width": 2319,
+    "height": 1293,
+    "sizes": [
+      {
+        "width": 290,
+        "height": 162
+      },
+      {
+        "width": 340,
+        "height": 190
+      },
+      {
+        "width": 680,
+        "height": 379
+      },
+      {
+        "width": 800,
+        "height": 446
+      },
+      {
+        "width": 1200,
+        "height": 669
+      },
+      {
+        "width": 1900,
+        "height": 1059
+      },
+      {
+        "width": 2319,
+        "height": 1293
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2319,
+      "study": null
+    },
+    "hash": "7f0aee2fd76ad672c49e7459f4cd34a4da321e902314427e163d2278646f6074",
+    "download": {
+      "full": {
+        "file": "1947-2.jpg",
+        "width": 2319,
+        "height": 1293,
+        "bytes": 532738
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1947-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-3-f317f7f183",
+    "width": 2448,
+    "height": 1225,
+    "sizes": [
+      {
+        "width": 306,
+        "height": 154
+      },
+      {
+        "width": 340,
+        "height": 170
+      },
+      {
+        "width": 680,
+        "height": 340
+      },
+      {
+        "width": 800,
+        "height": 400
+      },
+      {
+        "width": 1200,
+        "height": 600
+      },
+      {
+        "width": 1900,
+        "height": 951
+      },
+      {
+        "width": 2448,
+        "height": 1225
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2448,
+      "study": null
+    },
+    "hash": "f317f7f1833d08a0be0c8dfd00b25abfd72cc91ba10d6dc480e664075073c96a",
+    "download": {
+      "full": {
+        "file": "1947-3.jpg",
+        "width": 2448,
+        "height": 1225,
+        "bytes": 528554
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1947-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-4-212c72a8d4",
+    "width": 1705,
+    "height": 1759,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 351
+      },
+      {
+        "width": 427,
+        "height": 440
+      },
+      {
+        "width": 680,
+        "height": 702
+      },
+      {
+        "width": 800,
+        "height": 825
+      },
+      {
+        "width": 1200,
+        "height": 1238
+      },
+      {
+        "width": 1705,
+        "height": 1759
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1705
+      ],
+      "detail": 1705,
+      "study": null
+    },
+    "hash": "212c72a8d4c0b3b4e142d66bfd43330bd523fa0a11f1581e601e11610ce21026",
+    "download": {
+      "full": {
+        "file": "1947-4.jpg",
+        "width": 1705,
+        "height": 1759,
+        "bytes": 851981
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1947-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-5-ee46b850c8",
+    "width": 1783,
+    "height": 1682,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 321
+      },
+      {
+        "width": 446,
+        "height": 421
+      },
+      {
+        "width": 680,
+        "height": 641
+      },
+      {
+        "width": 800,
+        "height": 755
+      },
+      {
+        "width": 1200,
+        "height": 1132
+      },
+      {
+        "width": 1783,
+        "height": 1682
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1783
+      ],
+      "detail": 1783,
+      "study": null
+    },
+    "hash": "ee46b850c82deeaa293d68da39b82db35b70cb57a71a789461d278c5a2d6e71f",
+    "download": {
+      "full": {
+        "file": "1947-5.jpg",
+        "width": 1783,
+        "height": 1682,
+        "bytes": 619778
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1947-6.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-6-63992dfff9",
+    "width": 1799,
+    "height": 1667,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 315
+      },
+      {
+        "width": 450,
+        "height": 417
+      },
+      {
+        "width": 680,
+        "height": 630
+      },
+      {
+        "width": 800,
+        "height": 741
+      },
+      {
+        "width": 1200,
+        "height": 1112
+      },
+      {
+        "width": 1799,
+        "height": 1667
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1799
+      ],
+      "detail": 1799,
+      "study": null
+    },
+    "hash": "63992dfff986973da0199854f58e2c9f96fb74dfc4fdf4457a638f411229c77c",
+    "download": {
+      "full": {
+        "file": "1947-6.jpg",
+        "width": 1799,
+        "height": 1667,
+        "bytes": 668304
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1947-7.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-7-aadec37201",
+    "width": 1841,
+    "height": 1629,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 301
+      },
+      {
+        "width": 461,
+        "height": 408
+      },
+      {
+        "width": 680,
+        "height": 602
+      },
+      {
+        "width": 800,
+        "height": 708
+      },
+      {
+        "width": 1200,
+        "height": 1062
+      },
+      {
+        "width": 1841,
+        "height": 1629
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1841
+      ],
+      "detail": 1841,
+      "study": null
+    },
+    "hash": "aadec37201adfa04dfc0d4dd81ce2353e4b9160d14bd328f837b30085c279a6d",
+    "download": {
+      "full": {
+        "file": "1947-7.jpg",
+        "width": 1841,
+        "height": 1629,
+        "bytes": 750938
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1947-8.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1947-8-e480c2508f",
+    "width": 1807,
+    "height": 1659,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 312
+      },
+      {
+        "width": 452,
+        "height": 415
+      },
+      {
+        "width": 680,
+        "height": 624
+      },
+      {
+        "width": 800,
+        "height": 734
+      },
+      {
+        "width": 1200,
+        "height": 1102
+      },
+      {
+        "width": 1807,
+        "height": 1659
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1807
+      ],
+      "detail": 1807,
+      "study": null
+    },
+    "hash": "e480c2508f8a359ee7976f3ec64a4431ce3368ac538135966e9658e239aba76d",
+    "download": {
+      "full": {
+        "file": "1947-8.jpg",
+        "width": 1807,
+        "height": 1659,
+        "bytes": 869884
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1948-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1948-1-a4963abe25",
+    "width": 2389,
+    "height": 1255,
+    "sizes": [
+      {
+        "width": 299,
+        "height": 157
+      },
+      {
+        "width": 340,
+        "height": 179
+      },
+      {
+        "width": 680,
+        "height": 357
+      },
+      {
+        "width": 800,
+        "height": 420
+      },
+      {
+        "width": 1200,
+        "height": 630
+      },
+      {
+        "width": 1900,
+        "height": 998
+      },
+      {
+        "width": 2389,
+        "height": 1255
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2389,
+      "study": null
+    },
+    "hash": "a4963abe25a0bcac5e6397549eda446f4f858e5fbb7f99915e447e1882e96fdf",
+    "download": {
+      "full": {
+        "file": "1948-1.jpg",
+        "width": 2389,
+        "height": 1255,
+        "bytes": 682160
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1948-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1948-2-8fc3beb3e7",
+    "width": 1784,
+    "height": 1681,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 320
+      },
+      {
+        "width": 446,
+        "height": 421
+      },
+      {
+        "width": 680,
+        "height": 641
+      },
+      {
+        "width": 800,
+        "height": 754
+      },
+      {
+        "width": 1200,
+        "height": 1131
+      },
+      {
+        "width": 1784,
+        "height": 1681
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1784
+      ],
+      "detail": 1784,
+      "study": null
+    },
+    "hash": "8fc3beb3e7a17fa6fbc5774e03afa48ab257836b13520abe4672d30fddeba54c",
+    "download": {
+      "full": {
+        "file": "1948-2.jpg",
+        "width": 1784,
+        "height": 1681,
+        "bytes": 946753
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1948-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1948-3-3d7102d2de",
+    "width": 1780,
+    "height": 1684,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 322
+      },
+      {
+        "width": 445,
+        "height": 421
+      },
+      {
+        "width": 680,
+        "height": 643
+      },
+      {
+        "width": 800,
+        "height": 757
+      },
+      {
+        "width": 1200,
+        "height": 1135
+      },
+      {
+        "width": 1780,
+        "height": 1684
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1780
+      ],
+      "detail": 1780,
+      "study": null
+    },
+    "hash": "3d7102d2defe2502bf99eac3ca6d8c35c3dda3696fd3acc6e4a485c81aa9d816",
+    "download": {
+      "full": {
+        "file": "1948-3.jpg",
+        "width": 1780,
+        "height": 1684,
+        "bytes": 819412
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1948-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1948-4-4b5e53a87d",
+    "width": 1786,
+    "height": 1679,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 320
+      },
+      {
+        "width": 447,
+        "height": 420
+      },
+      {
+        "width": 680,
+        "height": 639
+      },
+      {
+        "width": 800,
+        "height": 752
+      },
+      {
+        "width": 1200,
+        "height": 1128
+      },
+      {
+        "width": 1786,
+        "height": 1679
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1786
+      ],
+      "detail": 1786,
+      "study": null
+    },
+    "hash": "4b5e53a87d0f341116b5afddce89a62003b5ffb27f65149f0aad771dbbb6952b",
+    "download": {
+      "full": {
+        "file": "1948-4.jpg",
+        "width": 1786,
+        "height": 1679,
+        "bytes": 659353
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1948-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1948-5-952de00873",
+    "width": 1706,
+    "height": 1758,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 350
+      },
+      {
+        "width": 427,
+        "height": 440
+      },
+      {
+        "width": 680,
+        "height": 701
+      },
+      {
+        "width": 800,
+        "height": 824
+      },
+      {
+        "width": 1200,
+        "height": 1237
+      },
+      {
+        "width": 1706,
+        "height": 1758
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1706
+      ],
+      "detail": 1706,
+      "study": null
+    },
+    "hash": "952de00873a6c36d897415f815fcd8058e92c9b9536ccffae85f6bf412644b26",
+    "download": {
+      "full": {
+        "file": "1948-5.jpg",
+        "width": 1706,
+        "height": 1758,
+        "bytes": 697281
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1948-6.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1948-6-6bcff3e5f2",
+    "width": 1716,
+    "height": 1747,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 346
+      },
+      {
+        "width": 429,
+        "height": 437
+      },
+      {
+        "width": 680,
+        "height": 692
+      },
+      {
+        "width": 800,
+        "height": 814
+      },
+      {
+        "width": 1200,
+        "height": 1222
+      },
+      {
+        "width": 1716,
+        "height": 1747
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1716
+      ],
+      "detail": 1716,
+      "study": null
+    },
+    "hash": "6bcff3e5f2022bf358b22d976cf0b13ab24236cd2b429129d4a5d87a6da8f3f8",
+    "download": {
+      "full": {
+        "file": "1948-6.jpg",
+        "width": 1716,
+        "height": 1747,
+        "bytes": 761232
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1949-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1949-1-92241a6cbd",
+    "width": 1712,
+    "height": 1752,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 348
+      },
+      {
+        "width": 428,
+        "height": 438
+      },
+      {
+        "width": 680,
+        "height": 696
+      },
+      {
+        "width": 800,
+        "height": 819
+      },
+      {
+        "width": 1200,
+        "height": 1228
+      },
+      {
+        "width": 1712,
+        "height": 1752
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1712
+      ],
+      "detail": 1712,
+      "study": null
+    },
+    "hash": "92241a6cbd5be326ef732326d9230ae803945fd3bdde31486b236ba396e1225f",
+    "download": {
+      "full": {
+        "file": "1949-1.jpg",
+        "width": 1712,
+        "height": 1752,
+        "bytes": 805009
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1949-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1949-2-425a824b48",
+    "width": 1785,
+    "height": 1680,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 320
+      },
+      {
+        "width": 447,
+        "height": 420
+      },
+      {
+        "width": 680,
+        "height": 640
+      },
+      {
+        "width": 800,
+        "height": 753
+      },
+      {
+        "width": 1200,
+        "height": 1129
+      },
+      {
+        "width": 1785,
+        "height": 1680
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1785
+      ],
+      "detail": 1785,
+      "study": null
+    },
+    "hash": "425a824b48aac08696292accb17dfdb59542e93331565aa4a6d914d5ceb5f59e",
+    "download": {
+      "full": {
+        "file": "1949-2.jpg",
+        "width": 1785,
+        "height": 1680,
+        "bytes": 682387
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1949-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1949-4-51aaedac24",
+    "width": 1717,
+    "height": 1747,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 346
+      },
+      {
+        "width": 430,
+        "height": 437
+      },
+      {
+        "width": 680,
+        "height": 692
+      },
+      {
+        "width": 800,
+        "height": 814
+      },
+      {
+        "width": 1200,
+        "height": 1221
+      },
+      {
+        "width": 1717,
+        "height": 1747
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1717
+      ],
+      "detail": 1717,
+      "study": null
+    },
+    "hash": "51aaedac24ce14e7536adbda015d81aea7b3a7f5dc123b422a2a3a8cf323f4af",
+    "download": {
+      "full": {
+        "file": "1949-4.jpg",
+        "width": 1717,
+        "height": 1747,
+        "bytes": 640344
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1950-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1950-1-ea368463e0",
+    "width": 1801,
+    "height": 1664,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 314
+      },
+      {
+        "width": 451,
+        "height": 416
+      },
+      {
+        "width": 680,
+        "height": 628
+      },
+      {
+        "width": 800,
+        "height": 739
+      },
+      {
+        "width": 1200,
+        "height": 1109
+      },
+      {
+        "width": 1801,
+        "height": 1664
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1801
+      ],
+      "detail": 1801,
+      "study": null
+    },
+    "hash": "ea368463e007dc7f2469622ce492d6f3151bf5390924ee8f5f7450499355b2a9",
+    "download": {
+      "full": {
+        "file": "1950-1.jpg",
+        "width": 1801,
+        "height": 1664,
+        "bytes": 765544
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1950-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1950-2-a8cd860406",
+    "width": 1763,
+    "height": 1701,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 328
+      },
+      {
+        "width": 441,
+        "height": 426
+      },
+      {
+        "width": 680,
+        "height": 656
+      },
+      {
+        "width": 800,
+        "height": 772
+      },
+      {
+        "width": 1200,
+        "height": 1158
+      },
+      {
+        "width": 1763,
+        "height": 1701
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1763
+      ],
+      "detail": 1763,
+      "study": null
+    },
+    "hash": "a8cd86040622cce46eb951fa719404d09cfb7a91b8a649f81567553f05973bc7",
+    "download": {
+      "full": {
+        "file": "1950-2.jpg",
+        "width": 1763,
+        "height": 1701,
+        "bytes": 680522
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1950-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1950-3-4c359c4a57",
+    "width": 1753,
+    "height": 1711,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 332
+      },
+      {
+        "width": 439,
+        "height": 428
+      },
+      {
+        "width": 680,
+        "height": 664
+      },
+      {
+        "width": 800,
+        "height": 781
+      },
+      {
+        "width": 1200,
+        "height": 1171
+      },
+      {
+        "width": 1753,
+        "height": 1711
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1753
+      ],
+      "detail": 1753,
+      "study": null
+    },
+    "hash": "4c359c4a57bfdde4e83f94686429613e548088e80f3b0417db20545f6d8ad3b1",
+    "download": {
+      "full": {
+        "file": "1950-3.jpg",
+        "width": 1753,
+        "height": 1711,
+        "bytes": 847654
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1950-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1950-4-89b5dd4a43",
+    "width": 1770,
+    "height": 1693,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 325
+      },
+      {
+        "width": 443,
+        "height": 424
+      },
+      {
+        "width": 680,
+        "height": 650
+      },
+      {
+        "width": 800,
+        "height": 765
+      },
+      {
+        "width": 1200,
+        "height": 1148
+      },
+      {
+        "width": 1770,
+        "height": 1693
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1770
+      ],
+      "detail": 1770,
+      "study": null
+    },
+    "hash": "89b5dd4a434c652bd286dd7af73e3273feb0e788bfa96e0df1217b35ac2c826c",
+    "download": {
+      "full": {
+        "file": "1950-4.jpg",
+        "width": 1770,
+        "height": 1693,
+        "bytes": 731025
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1950-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1950-5-068544ce4d",
+    "width": 1726,
+    "height": 1738,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 342
+      },
+      {
+        "width": 432,
+        "height": 435
+      },
+      {
+        "width": 680,
+        "height": 685
+      },
+      {
+        "width": 800,
+        "height": 806
+      },
+      {
+        "width": 1200,
+        "height": 1208
+      },
+      {
+        "width": 1726,
+        "height": 1738
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1726
+      ],
+      "detail": 1726,
+      "study": null
+    },
+    "hash": "068544ce4d0d6b0c9e09d15ff7d389b91b86a61f4e3309922ee63b6dbeb55e32",
+    "download": {
+      "full": {
+        "file": "1950-5.jpg",
+        "width": 1726,
+        "height": 1738,
+        "bytes": 774555
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1950-6.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1950-6-9e25eae09f",
+    "width": 1830,
+    "height": 1639,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 305
+      },
+      {
+        "width": 458,
+        "height": 410
+      },
+      {
+        "width": 680,
+        "height": 609
+      },
+      {
+        "width": 800,
+        "height": 717
+      },
+      {
+        "width": 1200,
+        "height": 1075
+      },
+      {
+        "width": 1830,
+        "height": 1639
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1830
+      ],
+      "detail": 1830,
+      "study": null
+    },
+    "hash": "9e25eae09fb73ad30d1ef5232bc1ea15f5e253b89c8532e3393cf95d649de688",
+    "download": {
+      "full": {
+        "file": "1950-6.jpg",
+        "width": 1830,
+        "height": 1639,
+        "bytes": 752410
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1950-7.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1950-7-57c56acf16",
+    "width": 1803,
+    "height": 1662,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 313
+      },
+      {
+        "width": 451,
+        "height": 416
+      },
+      {
+        "width": 680,
+        "height": 627
+      },
+      {
+        "width": 800,
+        "height": 737
+      },
+      {
+        "width": 1200,
+        "height": 1106
+      },
+      {
+        "width": 1803,
+        "height": 1662
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1803
+      ],
+      "detail": 1803,
+      "study": null
+    },
+    "hash": "57c56acf16cf5e5bd42d7349fc53c1f3d13648d18a91fa651fd228cc9fd50529",
+    "download": {
+      "full": {
+        "file": "1950-7.jpg",
+        "width": 1803,
+        "height": 1662,
+        "bytes": 745135
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1951-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1951-1-2cf68497c2",
+    "width": 2180,
+    "height": 1375,
+    "sizes": [
+      {
+        "width": 273,
+        "height": 172
+      },
+      {
+        "width": 340,
+        "height": 214
+      },
+      {
+        "width": 680,
+        "height": 429
+      },
+      {
+        "width": 800,
+        "height": 505
+      },
+      {
+        "width": 1200,
+        "height": 757
+      },
+      {
+        "width": 1900,
+        "height": 1198
+      },
+      {
+        "width": 2180,
+        "height": 1375
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2180,
+      "study": null
+    },
+    "hash": "2cf68497c216492eb99a8ea32d6e731c4bde01e10b88aca7a25f7e791c690c43",
+    "download": {
+      "full": {
+        "file": "1951-1.jpg",
+        "width": 2180,
+        "height": 1375,
+        "bytes": 692595
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1951-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1951-2-149c194563",
+    "width": 1904,
+    "height": 1575,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 281
+      },
+      {
+        "width": 476,
+        "height": 394
+      },
+      {
+        "width": 680,
+        "height": 563
+      },
+      {
+        "width": 800,
+        "height": 662
+      },
+      {
+        "width": 1200,
+        "height": 993
+      },
+      {
+        "width": 1900,
+        "height": 1572
+      },
+      {
+        "width": 1904,
+        "height": 1575
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 1904,
+      "study": null
+    },
+    "hash": "149c194563f73aec640e3e0950bac9bbe3422aa77aac65a88ded1a164287033d",
+    "download": {
+      "full": {
+        "file": "1951-2.jpg",
+        "width": 1904,
+        "height": 1575,
+        "bytes": 745937
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1951-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1951-3-ef2aca6417",
+    "width": 1823,
+    "height": 1644,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 307
+      },
+      {
+        "width": 456,
+        "height": 411
+      },
+      {
+        "width": 680,
+        "height": 613
+      },
+      {
+        "width": 800,
+        "height": 721
+      },
+      {
+        "width": 1200,
+        "height": 1082
+      },
+      {
+        "width": 1823,
+        "height": 1644
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1823
+      ],
+      "detail": 1823,
+      "study": null
+    },
+    "hash": "ef2aca641778ee38d43337c667c9102774a6ae7f191953fbec59bc9727fc6f57",
+    "download": {
+      "full": {
+        "file": "1951-3.jpg",
+        "width": 1823,
+        "height": 1644,
+        "bytes": 658757
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1952-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1952-1-32a34072ef",
+    "width": 2392,
+    "height": 1253,
+    "sizes": [
+      {
+        "width": 299,
+        "height": 157
+      },
+      {
+        "width": 340,
+        "height": 178
+      },
+      {
+        "width": 680,
+        "height": 356
+      },
+      {
+        "width": 800,
+        "height": 419
+      },
+      {
+        "width": 1200,
+        "height": 629
+      },
+      {
+        "width": 1900,
+        "height": 995
+      },
+      {
+        "width": 2392,
+        "height": 1253
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2392,
+      "study": null
+    },
+    "hash": "32a34072efb32d40c639d2a587f19c22c4901ab9ff6363a4d8ad5292c0eab374",
+    "download": {
+      "full": {
+        "file": "1952-1.jpg",
+        "width": 2392,
+        "height": 1253,
+        "bytes": 646774
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1952-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1952-2-8a204d1c94",
+    "width": 1845,
+    "height": 1626,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 300
+      },
+      {
+        "width": 462,
+        "height": 407
+      },
+      {
+        "width": 680,
+        "height": 599
+      },
+      {
+        "width": 800,
+        "height": 705
+      },
+      {
+        "width": 1200,
+        "height": 1058
+      },
+      {
+        "width": 1845,
+        "height": 1626
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1845
+      ],
+      "detail": 1845,
+      "study": null
+    },
+    "hash": "8a204d1c9412f85f761defd0866e604d0ceafe509bbf11cada3115debe72e419",
+    "download": {
+      "full": {
+        "file": "1952-2.jpg",
+        "width": 1845,
+        "height": 1626,
+        "bytes": 511667
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1952-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1952-3-99ed931ff6",
+    "width": 2412,
+    "height": 1243,
+    "sizes": [
+      {
+        "width": 302,
+        "height": 156
+      },
+      {
+        "width": 340,
+        "height": 175
+      },
+      {
+        "width": 680,
+        "height": 350
+      },
+      {
+        "width": 800,
+        "height": 412
+      },
+      {
+        "width": 1200,
+        "height": 618
+      },
+      {
+        "width": 1900,
+        "height": 979
+      },
+      {
+        "width": 2412,
+        "height": 1243
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2412,
+      "study": null
+    },
+    "hash": "99ed931ff6fa84a4e25b074ba3c63171eb0cb7b6b6ceb6a23ff01e758956d4e4",
+    "download": {
+      "full": {
+        "file": "1952-3.jpg",
+        "width": 2412,
+        "height": 1243,
+        "bytes": 495377
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1952-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1952-4-0ea6d6716e",
+    "width": 1829,
+    "height": 1639,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 305
+      },
+      {
+        "width": 458,
+        "height": 410
+      },
+      {
+        "width": 680,
+        "height": 609
+      },
+      {
+        "width": 800,
+        "height": 717
+      },
+      {
+        "width": 1200,
+        "height": 1075
+      },
+      {
+        "width": 1829,
+        "height": 1639
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1829
+      ],
+      "detail": 1829,
+      "study": null
+    },
+    "hash": "0ea6d6716e8e61eb12f5978e380e3c73defa07e45105f25a92acb284472ec3f3",
+    "download": {
+      "full": {
+        "file": "1952-4.jpg",
+        "width": 1829,
+        "height": 1639,
+        "bytes": 491335
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1952-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1952-5-8a22cd542f",
+    "width": 1692,
+    "height": 1772,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 356
+      },
+      {
+        "width": 423,
+        "height": 443
+      },
+      {
+        "width": 680,
+        "height": 712
+      },
+      {
+        "width": 800,
+        "height": 838
+      },
+      {
+        "width": 1200,
+        "height": 1257
+      },
+      {
+        "width": 1692,
+        "height": 1772
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1692
+      ],
+      "detail": 1692,
+      "study": null
+    },
+    "hash": "8a22cd542fd65c787fecfa0033d50ca69060b5f08ea8d5bfe5652b49e3074b02",
+    "download": {
+      "full": {
+        "file": "1952-5.jpg",
+        "width": 1692,
+        "height": 1772,
+        "bytes": 682881
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1952-6.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1952-6-923bfd9498",
+    "width": 1791,
+    "height": 1675,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 318
+      },
+      {
+        "width": 448,
+        "height": 419
+      },
+      {
+        "width": 680,
+        "height": 636
+      },
+      {
+        "width": 800,
+        "height": 748
+      },
+      {
+        "width": 1200,
+        "height": 1122
+      },
+      {
+        "width": 1791,
+        "height": 1675
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1791
+      ],
+      "detail": 1791,
+      "study": null
+    },
+    "hash": "923bfd9498d4aa9b5c1168864f8d550759d73f7cd8356b60f506515a8a85fa39",
+    "download": {
+      "full": {
+        "file": "1952-6.jpg",
+        "width": 1791,
+        "height": 1675,
+        "bytes": 589797
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1953-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1953-1-869284e198",
+    "width": 2427,
+    "height": 1236,
+    "sizes": [
+      {
+        "width": 304,
+        "height": 155
+      },
+      {
+        "width": 340,
+        "height": 173
+      },
+      {
+        "width": 680,
+        "height": 346
+      },
+      {
+        "width": 800,
+        "height": 407
+      },
+      {
+        "width": 1200,
+        "height": 611
+      },
+      {
+        "width": 1900,
+        "height": 968
+      },
+      {
+        "width": 2427,
+        "height": 1236
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2427,
+      "study": null
+    },
+    "hash": "869284e1982d8888f2d0b8e72855df2df37f117a5864fb6028318ade449b6c8f",
+    "download": {
+      "full": {
+        "file": "1953-1.jpg",
+        "width": 2427,
+        "height": 1236,
+        "bytes": 706891
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1953-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1953-2-220ff97f23",
+    "width": 2397,
+    "height": 1251,
+    "sizes": [
+      {
+        "width": 300,
+        "height": 157
+      },
+      {
+        "width": 340,
+        "height": 177
+      },
+      {
+        "width": 680,
+        "height": 355
+      },
+      {
+        "width": 800,
+        "height": 418
+      },
+      {
+        "width": 1200,
+        "height": 626
+      },
+      {
+        "width": 1900,
+        "height": 992
+      },
+      {
+        "width": 2397,
+        "height": 1251
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2397,
+      "study": null
+    },
+    "hash": "220ff97f239882088afbdaed642971c302203ac25f156dd834dce19a28f09d40",
+    "download": {
+      "full": {
+        "file": "1953-2.jpg",
+        "width": 2397,
+        "height": 1251,
+        "bytes": 686979
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1953-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1953-3-d2b5ece0bd",
+    "width": 1818,
+    "height": 1649,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 308
+      },
+      {
+        "width": 455,
+        "height": 413
+      },
+      {
+        "width": 680,
+        "height": 617
+      },
+      {
+        "width": 800,
+        "height": 726
+      },
+      {
+        "width": 1200,
+        "height": 1088
+      },
+      {
+        "width": 1818,
+        "height": 1649
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1818
+      ],
+      "detail": 1818,
+      "study": null
+    },
+    "hash": "d2b5ece0bdddc8c4d76e658800c9ce340e206e258d0d7de9a7d8578af30c4334",
+    "download": {
+      "full": {
+        "file": "1953-3.jpg",
+        "width": 1818,
+        "height": 1649,
+        "bytes": 690080
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1953-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1953-4-d0e47f0278",
+    "width": 1756,
+    "height": 1707,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 331
+      },
+      {
+        "width": 439,
+        "height": 427
+      },
+      {
+        "width": 680,
+        "height": 661
+      },
+      {
+        "width": 800,
+        "height": 778
+      },
+      {
+        "width": 1200,
+        "height": 1167
+      },
+      {
+        "width": 1756,
+        "height": 1707
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1756
+      ],
+      "detail": 1756,
+      "study": null
+    },
+    "hash": "d0e47f0278e50702b376dba8734ba91efc389de6db631897ab57174a70d2e74c",
+    "download": {
+      "full": {
+        "file": "1953-4.jpg",
+        "width": 1756,
+        "height": 1707,
+        "bytes": 601544
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1954-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1954-1-b0a24818eb",
+    "width": 2295,
+    "height": 1307,
+    "sizes": [
+      {
+        "width": 287,
+        "height": 164
+      },
+      {
+        "width": 340,
+        "height": 194
+      },
+      {
+        "width": 680,
+        "height": 387
+      },
+      {
+        "width": 800,
+        "height": 456
+      },
+      {
+        "width": 1200,
+        "height": 683
+      },
+      {
+        "width": 1900,
+        "height": 1082
+      },
+      {
+        "width": 2295,
+        "height": 1307
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2295,
+      "study": null
+    },
+    "hash": "b0a24818ebbcb731d7a20d437846b7d0bad468b0f04ab4ad6dd72c2dd03defda",
+    "download": {
+      "full": {
+        "file": "1954-1.jpg",
+        "width": 2295,
+        "height": 1307,
+        "bytes": 564810
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1954-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1954-2-1ef710432d",
+    "width": 2367,
+    "height": 1267,
+    "sizes": [
+      {
+        "width": 296,
+        "height": 159
+      },
+      {
+        "width": 340,
+        "height": 182
+      },
+      {
+        "width": 680,
+        "height": 364
+      },
+      {
+        "width": 800,
+        "height": 428
+      },
+      {
+        "width": 1200,
+        "height": 642
+      },
+      {
+        "width": 1900,
+        "height": 1017
+      },
+      {
+        "width": 2367,
+        "height": 1267
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2367,
+      "study": null
+    },
+    "hash": "1ef710432dd5f7a3338c75097bdad7282d3357ebf083b96cee911a9ead75e7ab",
+    "download": {
+      "full": {
+        "file": "1954-2.jpg",
+        "width": 2367,
+        "height": 1267,
+        "bytes": 526128
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1954-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1954-3-3b6db77f4e",
+    "width": 2369,
+    "height": 1265,
+    "sizes": [
+      {
+        "width": 297,
+        "height": 159
+      },
+      {
+        "width": 340,
+        "height": 182
+      },
+      {
+        "width": 680,
+        "height": 363
+      },
+      {
+        "width": 800,
+        "height": 427
+      },
+      {
+        "width": 1200,
+        "height": 641
+      },
+      {
+        "width": 1900,
+        "height": 1015
+      },
+      {
+        "width": 2369,
+        "height": 1265
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2369,
+      "study": null
+    },
+    "hash": "3b6db77f4e49edfeadb15e4e12402b87d3ba4dfaa0fe2c9799b0724dc80bfc74",
+    "download": {
+      "full": {
+        "file": "1954-3.jpg",
+        "width": 2369,
+        "height": 1265,
+        "bytes": 622213
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1954-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1954-4-60afc2981e",
+    "width": 2405,
+    "height": 1246,
+    "sizes": [
+      {
+        "width": 301,
+        "height": 156
+      },
+      {
+        "width": 340,
+        "height": 176
+      },
+      {
+        "width": 680,
+        "height": 352
+      },
+      {
+        "width": 800,
+        "height": 414
+      },
+      {
+        "width": 1200,
+        "height": 622
+      },
+      {
+        "width": 1900,
+        "height": 984
+      },
+      {
+        "width": 2405,
+        "height": 1246
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2405,
+      "study": null
+    },
+    "hash": "60afc2981ed1cbda694fab983f18612e304b36567955917259dd5141db4f7827",
+    "download": {
+      "full": {
+        "file": "1954-4.jpg",
+        "width": 2405,
+        "height": 1246,
+        "bytes": 545813
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1954-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1954-5-c98b2c25db",
+    "width": 1755,
+    "height": 1708,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 331
+      },
+      {
+        "width": 439,
+        "height": 427
+      },
+      {
+        "width": 680,
+        "height": 662
+      },
+      {
+        "width": 800,
+        "height": 779
+      },
+      {
+        "width": 1200,
+        "height": 1168
+      },
+      {
+        "width": 1755,
+        "height": 1708
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1755
+      ],
+      "detail": 1755,
+      "study": null
+    },
+    "hash": "c98b2c25db2127c8668586ccad2236cdbc451df0a98f85c6247a27969a675195",
+    "download": {
+      "full": {
+        "file": "1954-5.jpg",
+        "width": 1755,
+        "height": 1708,
+        "bytes": 505036
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1955-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1955-1-79f281b92c",
+    "width": 2439,
+    "height": 1229,
+    "sizes": [
+      {
+        "width": 305,
+        "height": 154
+      },
+      {
+        "width": 340,
+        "height": 171
+      },
+      {
+        "width": 680,
+        "height": 343
+      },
+      {
+        "width": 800,
+        "height": 403
+      },
+      {
+        "width": 1200,
+        "height": 605
+      },
+      {
+        "width": 1900,
+        "height": 957
+      },
+      {
+        "width": 2439,
+        "height": 1229
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2439,
+      "study": null
+    },
+    "hash": "79f281b92c43fb677c591dd8477b64c8349b4a625fe0001f2fb3890fbfa5aafa",
+    "download": {
+      "full": {
+        "file": "1955-1.jpg",
+        "width": 2439,
+        "height": 1229,
+        "bytes": 469720
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1955-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1955-2-80524a95ca",
+    "width": 2443,
+    "height": 1227,
+    "sizes": [
+      {
+        "width": 306,
+        "height": 154
+      },
+      {
+        "width": 340,
+        "height": 171
+      },
+      {
+        "width": 680,
+        "height": 342
+      },
+      {
+        "width": 800,
+        "height": 402
+      },
+      {
+        "width": 1200,
+        "height": 603
+      },
+      {
+        "width": 1900,
+        "height": 954
+      },
+      {
+        "width": 2443,
+        "height": 1227
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2443,
+      "study": null
+    },
+    "hash": "80524a95ca11361de389302098c72476d4b9de3a2210bd8f299edb01388ed7aa",
+    "download": {
+      "full": {
+        "file": "1955-2.jpg",
+        "width": 2443,
+        "height": 1227,
+        "bytes": 494490
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1955-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1955-3-d94e1977b3",
+    "width": 2409,
+    "height": 1245,
+    "sizes": [
+      {
+        "width": 302,
+        "height": 156
+      },
+      {
+        "width": 340,
+        "height": 176
+      },
+      {
+        "width": 680,
+        "height": 351
+      },
+      {
+        "width": 800,
+        "height": 413
+      },
+      {
+        "width": 1200,
+        "height": 620
+      },
+      {
+        "width": 1900,
+        "height": 982
+      },
+      {
+        "width": 2409,
+        "height": 1245
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2409,
+      "study": null
+    },
+    "hash": "d94e1977b31577b91b049cf4e2457104191d101c2a6d4c9f93f120ec69316043",
+    "download": {
+      "full": {
+        "file": "1955-3.jpg",
+        "width": 2409,
+        "height": 1245,
+        "bytes": 500356
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1955-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1955-4-6224b79642",
+    "width": 2411,
+    "height": 1244,
+    "sizes": [
+      {
+        "width": 302,
+        "height": 156
+      },
+      {
+        "width": 340,
+        "height": 175
+      },
+      {
+        "width": 680,
+        "height": 351
+      },
+      {
+        "width": 800,
+        "height": 413
+      },
+      {
+        "width": 1200,
+        "height": 619
+      },
+      {
+        "width": 1900,
+        "height": 980
+      },
+      {
+        "width": 2411,
+        "height": 1244
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2411,
+      "study": null
+    },
+    "hash": "6224b79642f2b89febd35c29ab9982e2d64b619781f22587127721dd6e5fb88e",
+    "download": {
+      "full": {
+        "file": "1955-4.jpg",
+        "width": 2411,
+        "height": 1244,
+        "bytes": 491946
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-1-2729943c8e",
+    "width": 2489,
+    "height": 1204,
+    "sizes": [
+      {
+        "width": 312,
+        "height": 151
+      },
+      {
+        "width": 340,
+        "height": 164
+      },
+      {
+        "width": 680,
+        "height": 329
+      },
+      {
+        "width": 800,
+        "height": 387
+      },
+      {
+        "width": 1200,
+        "height": 580
+      },
+      {
+        "width": 1900,
+        "height": 919
+      },
+      {
+        "width": 2489,
+        "height": 1204
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2489,
+      "study": null
+    },
+    "hash": "2729943c8e5dac561a1ca7786494d3f5575ecd10f8d9ed3ff9340728ff0ba757",
+    "download": {
+      "full": {
+        "file": "1956-1.jpg",
+        "width": 2489,
+        "height": 1204,
+        "bytes": 511840
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-3-1ed36a2684",
+    "width": 2427,
+    "height": 1236,
+    "sizes": [
+      {
+        "width": 304,
+        "height": 155
+      },
+      {
+        "width": 340,
+        "height": 173
+      },
+      {
+        "width": 680,
+        "height": 346
+      },
+      {
+        "width": 800,
+        "height": 407
+      },
+      {
+        "width": 1200,
+        "height": 611
+      },
+      {
+        "width": 1900,
+        "height": 968
+      },
+      {
+        "width": 2427,
+        "height": 1236
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2427,
+      "study": null
+    },
+    "hash": "1ed36a26846dca595d1e8f7991cb2ed3671462ffe1d40d80fbfd0fed3e6a0999",
+    "download": {
+      "full": {
+        "file": "1956-3.jpg",
+        "width": 2427,
+        "height": 1236,
+        "bytes": 458379
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-4-8e613df098",
+    "width": 2417,
+    "height": 1241,
+    "sizes": [
+      {
+        "width": 303,
+        "height": 156
+      },
+      {
+        "width": 340,
+        "height": 175
+      },
+      {
+        "width": 680,
+        "height": 349
+      },
+      {
+        "width": 800,
+        "height": 411
+      },
+      {
+        "width": 1200,
+        "height": 616
+      },
+      {
+        "width": 1900,
+        "height": 976
+      },
+      {
+        "width": 2417,
+        "height": 1241
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2417,
+      "study": null
+    },
+    "hash": "8e613df098d3bff057abc853fb83377302bc28d2d6d9061fa74101424199aeaa",
+    "download": {
+      "full": {
+        "file": "1956-4.jpg",
+        "width": 2417,
+        "height": 1241,
+        "bytes": 510174
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-5-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-5-2-96c7e36895",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "96c7e3689506c792727a36c9f6b2aaecc27d7ec8377ac614d7d2d3e0c281af46",
+    "download": {
+      "full": {
+        "file": "1956-5-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 502238
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-5-9dda9966e8",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "9dda9966e8a738274598a2c323a1691bfc6096a318d07e740295dca81733e37d",
+    "download": {
+      "full": {
+        "file": "1956-5.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 500871
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-6.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-6-4841247549",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "48412475494d22b81d1d2d60078bff71ad901ff239bce443abe4d029d17dadbc",
+    "download": {
+      "full": {
+        "file": "1956-6.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 475486
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-7.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-7-87bbd1db40",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "87bbd1db4049ff1759e409411147588c49c7220a0174d82b84321a0560c0ab0b",
+    "download": {
+      "full": {
+        "file": "1956-7.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 504295
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-8.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-8-cc53516d8b",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "cc53516d8b9866ec176d30f37213262c3ff6dd8dfb1e37d3a041ac91fd52843a",
+    "download": {
+      "full": {
+        "file": "1956-8.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 445970
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1956-9.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1956-9-ce0f3cb065",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "ce0f3cb0651b90f4a3812bf13f8a9e3a2850314ccbf193df6edc8a3991a1abdf",
+    "download": {
+      "full": {
+        "file": "1956-9.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 491861
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1957-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1957-1-d386e4833d",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "d386e4833d82bf6b5355d76457921477b2f19530c369b5d26676787ad1ec5d62",
+    "download": {
+      "full": {
+        "file": "1957-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 441717
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1957-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1957-2-7364ad74c2",
+    "width": 2407,
+    "height": 1246,
+    "sizes": [
+      {
+        "width": 301,
+        "height": 156
+      },
+      {
+        "width": 340,
+        "height": 176
+      },
+      {
+        "width": 680,
+        "height": 352
+      },
+      {
+        "width": 800,
+        "height": 414
+      },
+      {
+        "width": 1200,
+        "height": 621
+      },
+      {
+        "width": 1900,
+        "height": 984
+      },
+      {
+        "width": 2407,
+        "height": 1246
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2407,
+      "study": null
+    },
+    "hash": "7364ad74c20cf6ff9d9f9b43604967ad90739580d6220b9cda5a7f31eda81319",
+    "download": {
+      "full": {
+        "file": "1957-2.jpg",
+        "width": 2407,
+        "height": 1246,
+        "bytes": 475576
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1957-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1957-3-8206fc954b",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "8206fc954bea0eaadf6dd280846419dd509903947ce8ab1b0120e925489b47c2",
+    "download": {
+      "full": {
+        "file": "1957-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 548323
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1957-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1957-4-794d3f0220",
+    "width": 1852,
+    "height": 1618,
+    "sizes": [
+      {
+        "width": 340,
+        "height": 297
+      },
+      {
+        "width": 463,
+        "height": 405
+      },
+      {
+        "width": 680,
+        "height": 594
+      },
+      {
+        "width": 800,
+        "height": 699
+      },
+      {
+        "width": 1200,
+        "height": 1048
+      },
+      {
+        "width": 1852,
+        "height": 1618
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1852
+      ],
+      "detail": 1852,
+      "study": null
+    },
+    "hash": "794d3f0220e82898011e295a0a0b5f2880cff5f50eed9f64c836644601521cd1",
+    "download": {
+      "full": {
+        "file": "1957-4.jpg",
+        "width": 1852,
+        "height": 1618,
+        "bytes": 506333
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1958-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1958-1-ee122969fb",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "ee122969fbe87af82a4c7a4dd1eefac9bb3f6fff5367109839f2632609c2b40e",
+    "download": {
+      "full": {
+        "file": "1958-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 471379
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1958-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1958-2-9b2f4680f8",
+    "width": 2403,
+    "height": 1248,
+    "sizes": [
+      {
+        "width": 301,
+        "height": 156
+      },
+      {
+        "width": 340,
+        "height": 177
+      },
+      {
+        "width": 680,
+        "height": 353
+      },
+      {
+        "width": 800,
+        "height": 415
+      },
+      {
+        "width": 1200,
+        "height": 623
+      },
+      {
+        "width": 1900,
+        "height": 987
+      },
+      {
+        "width": 2403,
+        "height": 1248
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2403,
+      "study": null
+    },
+    "hash": "9b2f4680f850c24cf163c5e6be5c01714431670f933daff776486e1834746f0e",
+    "download": {
+      "full": {
+        "file": "1958-2.jpg",
+        "width": 2403,
+        "height": 1248,
+        "bytes": 539206
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1958-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1958-3-dd75fdaf49",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "dd75fdaf49475c58e7c4f2c62917173a8d6d806fe0773be1df66c27315ed3e6a",
+    "download": {
+      "full": {
+        "file": "1958-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 529637
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1958-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1958-4-99f23f849f",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "99f23f849fd49439f5f540af16dbc069803ebb1f28a29aff8387b0ef4ba5adfd",
+    "download": {
+      "full": {
+        "file": "1958-4.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 525170
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1959-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1959-1-26b88eacb0",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "26b88eacb01ba7b2fbb14d2bb74dd5533b3a951b235ec797f470f8f4986197fb",
+    "download": {
+      "full": {
+        "file": "1959-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 438824
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1959-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1959-2-b94bae5bb1",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "b94bae5bb119fcc7b3f718007da8367d3f9530baa91315895f0d88ffb32a035c",
+    "download": {
+      "full": {
+        "file": "1959-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 484375
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1959-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1959-4-fc73b4e7ab",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "fc73b4e7abb3ce54e154e05149a25285edffffe7e204d4675f7cb12c28826ed7",
+    "download": {
+      "full": {
+        "file": "1959-4.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 446948
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1960-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1960-1-3de5c6cc28",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "3de5c6cc288c71f9d2882802cdf21b9c9a3e51342d633621be17cf1586b22734",
+    "download": {
+      "full": {
+        "file": "1960-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 480153
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1960-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1960-2-43d47cad78",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "43d47cad782fe2e008388dfdddaa319b8af3f4e6c1e0cb5ea9e6e6a2217b8498",
+    "download": {
+      "full": {
+        "file": "1960-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 486135
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1962-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1962-1-1a34be75a8",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "1a34be75a850bbca966a8003780df22397a85f32eaf68955d59a78c85dbab4ec",
+    "download": {
+      "full": {
+        "file": "1962-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 598881
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1963-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1963-1-c0688d4dbc",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "c0688d4dbc868da790cbc6ffac66de0d89f0870045ad870ca664212d2458d4cd",
+    "download": {
+      "full": {
+        "file": "1963-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 477222
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1964-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1964-1-92371f584a",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "92371f584adf5d8552189834d901b85303c3cd7d3a8afe47540fd449356a1eb1",
+    "download": {
+      "full": {
+        "file": "1964-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 716246
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1964-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1964-2-c30a3ccf5d",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "c30a3ccf5d2fa3c1f1eb18e3b8653138eda96745cbf37c357b5d0a22f9680d92",
+    "download": {
+      "full": {
+        "file": "1964-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 637510
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1964-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1964-3-53c745d3c1",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "53c745d3c10cd32d4d64ada23554c2ce4f4dae9d53190da36764038f33bd047e",
+    "download": {
+      "full": {
+        "file": "1964-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 480721
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1964-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1964-4-f6cdaa8b1b",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "f6cdaa8b1b544f5d3e7fa209177a1cd5b0666ed5faf4dc72298d77a6b4baaa2e",
+    "download": {
+      "full": {
+        "file": "1964-4.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 255333
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1964-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1964-5-67da2cf731",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "67da2cf731ced09a75b8efd4713a2a479da57491f2edf13634195dea4c77426e",
+    "download": {
+      "full": {
+        "file": "1964-5.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 304541
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1964-6.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1964-6-fda01848cc",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "fda01848ccbd0447c0d686a586b12d78c9d8f6fd6c989f5b65b19a1f350b5b86",
+    "download": {
+      "full": {
+        "file": "1964-6.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 351631
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1964-7.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1964-7-f90b42b24f",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "f90b42b24f43769b6a289566354736b9b0462fee7da464c83a87b7ec0fc066fc",
+    "download": {
+      "full": {
+        "file": "1964-7.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 262834
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1965-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1965-1-91d0b4d38d",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "91d0b4d38d160164616576d570eddacb71f6c48ee31b18ee78bc2917f79524a6",
+    "download": {
+      "full": {
+        "file": "1965-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 355198
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1966-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1966-1-65ba7ab11b",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "65ba7ab11b7af65f47aca09b9eefb41c5d7821f04ffcf89357cf9f6e6c95cf5b",
+    "download": {
+      "full": {
+        "file": "1966-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 457643
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1967-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1967-1-821d38e149",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "821d38e1495df683a50d0ecce26896ddc84a639d2dde0a8dab446768be7ebe51",
+    "download": {
+      "full": {
+        "file": "1967-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 613048
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1967-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1967-2-c79f90a7ea",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "c79f90a7ea67abda2a85bdd4a1134e076b85b3b95efeebdbcf42080fb5566aba",
+    "download": {
+      "full": {
+        "file": "1967-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 604896
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1969-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1969-1-df28a516bb",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "df28a516bb799aea54a05bf3d789f9166ec66ae4e2f085f8c1b175f0919c741e",
+    "download": {
+      "full": {
+        "file": "1969-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 516538
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1969-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1969-2-f6c2e30a34",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "f6c2e30a34c4ef96b95e5a6b2aa73dba1955e184bca53065cc118acdce5f010c",
+    "download": {
+      "full": {
+        "file": "1969-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 522468
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1969-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1969-3-c1a3814809",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "c1a3814809bbe231623cd95e9af295e0689c15d70005f272734ce4b3f9f6521d",
+    "download": {
+      "full": {
+        "file": "1969-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 528553
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1970-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1970-1-e962a5f900",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "e962a5f900fbc92ad7d2721cc75106327884da5b411f9756a369a3e0a12ecec5",
+    "download": {
+      "full": {
+        "file": "1970-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 529945
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1970-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1970-2-1b5cce77db",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "1b5cce77dbc1809ad45713b26a147785aaa6af8c4a7ff5c4c15c6ff07d7e28f1",
+    "download": {
+      "full": {
+        "file": "1970-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 558534
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1971-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1971-1-294cf10d54",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "294cf10d543550467851c5bb397b3bc6589ca51f51f17bbdfcef8195733924f5",
+    "download": {
+      "full": {
+        "file": "1971-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 598740
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1971-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1971-3-83cc3152ab",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "83cc3152ab3d5f59d8764a562c2df00febee69071bb812fb76d8e5b7b359291b",
+    "download": {
+      "full": {
+        "file": "1971-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 537072
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1971-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1971-4-2a17be5688",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "2a17be5688ebe8d1fd79ae9a3da2228b941d52f5a277c817442b23ea00aa8cf2",
+    "download": {
+      "full": {
+        "file": "1971-4.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 560548
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1971-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1971-5-7ad1731cf4",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "7ad1731cf49f65565cfd2cb5e067faec4a7e938f8c098cfca5fd8858c97b0f7e",
+    "download": {
+      "full": {
+        "file": "1971-5.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 487528
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1971-6.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1971-6-5a49e349ae",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "5a49e349ae96f3fa149a890e1119b81a4ef94a414ed59d5b3ae8c19ed72dec73",
+    "download": {
+      "full": {
+        "file": "1971-6.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 524732
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1972-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1972-1-a6674a9067",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "a6674a906776b6a05df93f58d4fb89b42d04d01d666fc50374e728002be98744",
+    "download": {
+      "full": {
+        "file": "1972-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 535670
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1973-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1973-1-93645a7f5b",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "93645a7f5ba9420801431fcdb1be02595cfac2ee8bf19e3f05d76109bdd3afb3",
+    "download": {
+      "full": {
+        "file": "1973-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 548843
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1973-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1973-2-70771f9ec6",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "70771f9ec6fde74ee071770246eed4c61334e0593e57b02369a3f3d46af808f7",
+    "download": {
+      "full": {
+        "file": "1973-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 492225
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1975-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1975-1-b828898d36",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "b828898d36f19e288f9d9014ea7dc4fe471c416a7dab4487bae991a83e341c25",
+    "download": {
+      "full": {
+        "file": "1975-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 557047
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1976-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1976-1-797776998a",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "797776998ab8b9eaa0e11745f62be5e06061607460ebe474b01c6420668e3dd4",
+    "download": {
+      "full": {
+        "file": "1976-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 564801
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1977-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1977-1-6ba7fd575f",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "6ba7fd575f3951dc227015d163203d1e5b9480a6fcf20f11bdbc50590164dc96",
+    "download": {
+      "full": {
+        "file": "1977-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 559970
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1977-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1977-2-9a6fdc73a5",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "9a6fdc73a5f1d6218b12dac0cb02c16cf718b0cea9e0f7d161a0bacbd0ff470a",
+    "download": {
+      "full": {
+        "file": "1977-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 414939
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1977-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1977-3-e646e8cd82",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "e646e8cd82dd91fa9aa72a3eeae172415241ebd3a52173894ea002c47cc5a881",
+    "download": {
+      "full": {
+        "file": "1977-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 492399
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1977-4.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1977-4-d01457bf77",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "d01457bf77484d41f9fb208471623367d439a171a3a8a11e9b473f5d9dad27ba",
+    "download": {
+      "full": {
+        "file": "1977-4.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 545909
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1977-5.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1977-5-acb143132b",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "acb143132b48d259926bd121eebf5e36c0962e9de019ef915e7e9909f511f3f2",
+    "download": {
+      "full": {
+        "file": "1977-5.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 345622
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1978-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1978-2-a4dba4beff",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "a4dba4beffb5e893c39f0450e0e531235d98e9aae33deebea573a270be31a5d2",
+    "download": {
+      "full": {
+        "file": "1978-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 422734
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1978-3-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1978-3-2-5ea701349f",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "5ea701349fdfbd765edfc7084ec610a008c2c2bb3802e13a95057589356c9527",
+    "download": {
+      "full": {
+        "file": "1978-3-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 667097
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1978-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1978-3-5a41525f0d",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "5a41525f0d74e5722470c3d6278b4b2cd0626904617546975b40a4afc7f9a5d2",
+    "download": {
+      "full": {
+        "file": "1978-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 692559
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1980-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1980-1-094030eb10",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "094030eb103489db86c20c49e38a0d2556b5528f3e507d151f3160fe8bb25ee8",
+    "download": {
+      "full": {
+        "file": "1980-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 563804
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1986-1.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1986-1-874748e983",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "874748e983390ad7c7d31b4ef0caaf7b09405d27b60a307263e02c08e09abbb0",
+    "download": {
+      "full": {
+        "file": "1986-1.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 544446
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1986-2.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1986-2-4d6dc0b46a",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "4d6dc0b46a88ca14f0a97a7db796353e7371bdc7b88760b1def27e249c12775e",
+    "download": {
+      "full": {
+        "file": "1986-2.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 493270
+      },
+      "share": null
+    }
+  },
+  "allison-family-film-archive/1986-3.jpg": {
+    "v": 2,
+    "id": "https://iiif.austinlallison.com/iiif/3/allison-family-film-archive/1986-3-daad2cd4cc",
+    "width": 2379,
+    "height": 1261,
+    "sizes": [
+      {
+        "width": 298,
+        "height": 158
+      },
+      {
+        "width": 340,
+        "height": 180
+      },
+      {
+        "width": 680,
+        "height": 360
+      },
+      {
+        "width": 800,
+        "height": 424
+      },
+      {
+        "width": 1200,
+        "height": 636
+      },
+      {
+        "width": 1900,
+        "height": 1007
+      },
+      {
+        "width": 2379,
+        "height": 1261
+      }
+    ],
+    "rungs": {
+      "index": [
+        340,
+        680
+      ],
+      "view": [
+        800,
+        1200,
+        1900
+      ],
+      "detail": 2379,
+      "study": null
+    },
+    "hash": "daad2cd4cc94ca780eb948f5cd750897793c9274851447d4a61dca0bd1fe479f",
+    "download": {
+      "full": {
+        "file": "1986-3.jpg",
+        "width": 2379,
+        "height": 1261,
+        "bytes": 485055
+      },
+      "share": null
+    }
+  },
   "allison-family/allison-austin-baseball-ubars-recto.jpg": {
     "v": 2,
     "id": "https://iiif.austinlallison.com/iiif/3/allison-family/allison-austin-baseball-ubars-recto-ae1cb5f6a8",

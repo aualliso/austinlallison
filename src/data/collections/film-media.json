@@ -1,0 +1,3913 @@
+{
+  "reel-001": {
+    "reel": "1947, 1",
+    "versions": {
+      "own-full-best": {
+        "kind": "own",
+        "source": "1947\\1\\Originals\\Full (best).MOV",
+        "note": null,
+        "hash": "14808204130a",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 944.443,
+        "bytes": 692249167,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-001/own-full-best-14808204130a/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-001/own-full-best-14808204130a/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-001/own-full-best-14808204130a/poster.jpg",
+        "key": "films/reel-001/own-full-best-14808204130a/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947, 1 - 2343086-01.mp4",
+        "note": null,
+        "hash": "ce0ad64b8772",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 1021.882,
+        "bytes": 188738870,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-001/legacybox-ce0ad64b8772/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-001/legacybox-ce0ad64b8772/poster.jpg",
+        "key": "films/reel-001/legacybox-ce0ad64b8772/"
+      },
+      "own-dsc-6855": {
+        "kind": "own",
+        "source": "1947\\1\\DSC_6855.MOV",
+        "note": null,
+        "hash": "f078366281ee",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 901.801,
+        "bytes": 526316611,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6855-f078366281ee/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6855-f078366281ee/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6855-f078366281ee/poster.jpg",
+        "key": "films/reel-001/own-dsc-6855-f078366281ee/"
+      },
+      "own-dsc-6329": {
+        "kind": "own",
+        "source": "1947\\1\\Originals\\DSC_6329.MOV",
+        "note": null,
+        "hash": "dc7e7a3a32c7",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 101.101,
+        "bytes": 79369359,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6329-dc7e7a3a32c7/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6329-dc7e7a3a32c7/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6329-dc7e7a3a32c7/poster.jpg",
+        "key": "films/reel-001/own-dsc-6329-dc7e7a3a32c7/"
+      },
+      "own-dsc-6335": {
+        "kind": "own",
+        "source": "1947\\1\\Originals\\DSC_6335.MOV",
+        "note": null,
+        "hash": "40223a2642f2",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 596.796,
+        "bytes": 347440862,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6335-40223a2642f2/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6335-40223a2642f2/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6335-40223a2642f2/poster.jpg",
+        "key": "films/reel-001/own-dsc-6335-40223a2642f2/"
+      },
+      "own-dsc-6358": {
+        "kind": "own",
+        "source": "1947\\1\\Originals\\DSC_6358.MOV",
+        "note": null,
+        "hash": "c28420d1475f",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 940.74,
+        "bytes": 817112508,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6358-c28420d1475f/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6358-c28420d1475f/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6358-c28420d1475f/poster.jpg",
+        "key": "films/reel-001/own-dsc-6358-c28420d1475f/"
+      }
+    },
+    "default": "own-full-best"
+  },
+  "reel-002": {
+    "reel": "1947, 2",
+    "versions": {
+      "own-full-best": {
+        "kind": "own",
+        "source": "1947\\2\\Full (Best).MOV",
+        "note": null,
+        "hash": "b6c474c6d96c",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 762.962,
+        "bytes": 817557102,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-002/own-full-best-b6c474c6d96c/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-002/own-full-best-b6c474c6d96c/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-002/own-full-best-b6c474c6d96c/poster.jpg",
+        "key": "films/reel-002/own-full-best-b6c474c6d96c/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947, 2 - 2343086-02.mp4",
+        "note": null,
+        "hash": "d0f34b776db6",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 873.647,
+        "bytes": 278865286,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-002/legacybox-d0f34b776db6/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-002/legacybox-d0f34b776db6/poster.jpg",
+        "key": "films/reel-002/legacybox-d0f34b776db6/"
+      },
+      "own-dsc-6378": {
+        "kind": "own",
+        "source": "1947\\2\\DSC_6378.MOV",
+        "note": null,
+        "hash": "e257d36e6aa8",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 755.955,
+        "bytes": 860754162,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-002/own-dsc-6378-e257d36e6aa8/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-002/own-dsc-6378-e257d36e6aa8/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-002/own-dsc-6378-e257d36e6aa8/poster.jpg",
+        "key": "films/reel-002/own-dsc-6378-e257d36e6aa8/"
+      },
+      "own-dsc-6856": {
+        "kind": "own",
+        "source": "1947\\2\\DSC_6856.MOV",
+        "note": null,
+        "hash": "224f112cadb9",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 757.056,
+        "bytes": 869357973,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-002/own-dsc-6856-224f112cadb9/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-002/own-dsc-6856-224f112cadb9/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-002/own-dsc-6856-224f112cadb9/poster.jpg",
+        "key": "films/reel-002/own-dsc-6856-224f112cadb9/"
+      }
+    },
+    "default": "own-full-best"
+  },
+  "reel-003": {
+    "reel": "1947, 3",
+    "versions": {
+      "own-full-best": {
+        "kind": "own",
+        "source": "1947\\3\\Full (best).MOV",
+        "note": null,
+        "hash": "326077de41e8",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 871.871,
+        "bytes": 874944867,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-003/own-full-best-326077de41e8/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-003/own-full-best-326077de41e8/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-003/own-full-best-326077de41e8/poster.jpg",
+        "key": "films/reel-003/own-full-best-326077de41e8/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947, 3 - 2343086-03.mp4",
+        "note": null,
+        "hash": "f0958166f6c5",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 923.471,
+        "bytes": 365575323,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-003/legacybox-f0958166f6c5/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-003/legacybox-f0958166f6c5/poster.jpg",
+        "key": "films/reel-003/legacybox-f0958166f6c5/"
+      },
+      "own-dsc-6381": {
+        "kind": "own",
+        "source": "1947\\3\\DSC_6381.MOV",
+        "note": null,
+        "hash": "a711e662cec9",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 856.656,
+        "bytes": 951400804,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-003/own-dsc-6381-a711e662cec9/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-003/own-dsc-6381-a711e662cec9/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-003/own-dsc-6381-a711e662cec9/poster.jpg",
+        "key": "films/reel-003/own-dsc-6381-a711e662cec9/"
+      }
+    },
+    "default": "own-full-best"
+  },
+  "reel-004": {
+    "reel": "1947, 4",
+    "versions": {
+      "own-dsc-6386": {
+        "kind": "own",
+        "source": "1947\\4\\DSC_6386.MOV",
+        "note": null,
+        "hash": "257e65b61a5b",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.009,
+        "bytes": 156336252,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-004/own-dsc-6386-257e65b61a5b/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-004/own-dsc-6386-257e65b61a5b/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-004/own-dsc-6386-257e65b61a5b/poster.jpg",
+        "key": "films/reel-004/own-dsc-6386-257e65b61a5b/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947, 4 - 2343086-04.mp4",
+        "note": null,
+        "hash": "f9cec1cf15bd",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 241.353,
+        "bytes": 56369322,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-004/legacybox-f9cec1cf15bd/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-004/legacybox-f9cec1cf15bd/poster.jpg",
+        "key": "films/reel-004/legacybox-f9cec1cf15bd/"
+      }
+    },
+    "default": "own-dsc-6386"
+  },
+  "reel-005": {
+    "reel": "1947, 5",
+    "versions": {
+      "own-dsc-6387": {
+        "kind": "own",
+        "source": "1947\\5\\DSC_6387.MOV",
+        "note": null,
+        "hash": "dc4714309e18",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 211.712,
+        "bytes": 141697333,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-005/own-dsc-6387-dc4714309e18/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-005/own-dsc-6387-dc4714309e18/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-005/own-dsc-6387-dc4714309e18/poster.jpg",
+        "key": "films/reel-005/own-dsc-6387-dc4714309e18/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947, 5 - 2343086-05.mp4",
+        "note": null,
+        "hash": "8543ad178265",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 242.882,
+        "bytes": 177615834,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-005/legacybox-8543ad178265/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-005/legacybox-8543ad178265/poster.jpg",
+        "key": "films/reel-005/legacybox-8543ad178265/"
+      }
+    },
+    "default": "own-dsc-6387"
+  },
+  "reel-006": {
+    "reel": "1947, 6",
+    "versions": {
+      "own-dsc-6789": {
+        "kind": "own",
+        "source": "1947\\6\\DSC_6789.MOV",
+        "note": null,
+        "hash": "da7e52b078a7",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 196.296,
+        "bytes": 196462052,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-006/own-dsc-6789-da7e52b078a7/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-006/own-dsc-6789-da7e52b078a7/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-006/own-dsc-6789-da7e52b078a7/poster.jpg",
+        "key": "films/reel-006/own-dsc-6789-da7e52b078a7/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947, 6 - 2343086-06.mp4",
+        "note": null,
+        "hash": "8229f6010f3c",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 225.353,
+        "bytes": 86984096,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-006/legacybox-8229f6010f3c/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-006/legacybox-8229f6010f3c/poster.jpg",
+        "key": "films/reel-006/legacybox-8229f6010f3c/"
+      }
+    },
+    "default": "own-dsc-6789"
+  },
+  "reel-007": {
+    "reel": "1947, 7",
+    "versions": {
+      "own-dsc-6790": {
+        "kind": "own",
+        "source": "1947\\7\\DSC_6790.MOV",
+        "note": null,
+        "hash": "24ee7f6ede21",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 195.595,
+        "bytes": 166041988,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-007/own-dsc-6790-24ee7f6ede21/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-007/own-dsc-6790-24ee7f6ede21/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-007/own-dsc-6790-24ee7f6ede21/poster.jpg",
+        "key": "films/reel-007/own-dsc-6790-24ee7f6ede21/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947. 7 - 2343086-07.mp4",
+        "note": null,
+        "hash": "fdd30b6e64bb",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 241.412,
+        "bytes": 61687741,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-007/legacybox-fdd30b6e64bb/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-007/legacybox-fdd30b6e64bb/poster.jpg",
+        "key": "films/reel-007/legacybox-fdd30b6e64bb/"
+      }
+    },
+    "default": "own-dsc-6790"
+  },
+  "reel-008": {
+    "reel": "1947, 8",
+    "versions": {
+      "own-dsc-6792": {
+        "kind": "own",
+        "source": "1947\\8\\DSC_6792.MOV",
+        "note": null,
+        "hash": "70dd4d1c9c66",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 200.701,
+        "bytes": 136201884,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-008/own-dsc-6792-70dd4d1c9c66/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-008/own-dsc-6792-70dd4d1c9c66/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-008/own-dsc-6792-70dd4d1c9c66/poster.jpg",
+        "key": "films/reel-008/own-dsc-6792-70dd4d1c9c66/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1947, 8 - 2343086-08.mp4",
+        "note": null,
+        "hash": "1f2520ac8f7c",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 228.471,
+        "bytes": 66578310,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-008/legacybox-1f2520ac8f7c/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-008/legacybox-1f2520ac8f7c/poster.jpg",
+        "key": "films/reel-008/legacybox-1f2520ac8f7c/"
+      }
+    },
+    "default": "own-dsc-6792"
+  },
+  "reel-009": {
+    "reel": "1948, 1",
+    "versions": {
+      "own-dsc-6389": {
+        "kind": "own",
+        "source": "1948\\1\\DSC_6389.MOV",
+        "note": null,
+        "hash": "093a008d4cf9",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 1042.041,
+        "bytes": 718093181,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-009/own-dsc-6389-093a008d4cf9/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-009/own-dsc-6389-093a008d4cf9/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-009/own-dsc-6389-093a008d4cf9/poster.jpg",
+        "key": "films/reel-009/own-dsc-6389-093a008d4cf9/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1948, 1 - 2343086-09.mp4",
+        "note": null,
+        "hash": "87072c22427c",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 1128.294,
+        "bytes": 413076864,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-009/legacybox-87072c22427c/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-009/legacybox-87072c22427c/poster.jpg",
+        "key": "films/reel-009/legacybox-87072c22427c/"
+      },
+      "own-dsc-6346": {
+        "kind": "own",
+        "source": "1948\\1\\DSC_6346.MOV",
+        "note": null,
+        "hash": "20f24f882326",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 978.277,
+        "bytes": 787520680,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-009/own-dsc-6346-20f24f882326/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-009/own-dsc-6346-20f24f882326/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-009/own-dsc-6346-20f24f882326/poster.jpg",
+        "key": "films/reel-009/own-dsc-6346-20f24f882326/"
+      }
+    },
+    "default": "own-dsc-6389"
+  },
+  "reel-010": {
+    "reel": "1948, 2",
+    "versions": {
+      "own-dsc-6384": {
+        "kind": "own",
+        "source": "1948\\2\\DSC_6384.MOV",
+        "note": null,
+        "hash": "1ea7a3e634a0",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 213.013,
+        "bytes": 202385004,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-010/own-dsc-6384-1ea7a3e634a0/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-010/own-dsc-6384-1ea7a3e634a0/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-010/own-dsc-6384-1ea7a3e634a0/poster.jpg",
+        "key": "films/reel-010/own-dsc-6384-1ea7a3e634a0/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1948, 2 - 2343086-10.mp4",
+        "note": null,
+        "hash": "e9358bf112be",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 240.118,
+        "bytes": 243986840,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-010/legacybox-e9358bf112be/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-010/legacybox-e9358bf112be/poster.jpg",
+        "key": "films/reel-010/legacybox-e9358bf112be/"
+      }
+    },
+    "default": "own-dsc-6384"
+  },
+  "reel-011": {
+    "reel": "1948, 3",
+    "versions": {
+      "own-dsc-6431": {
+        "kind": "own",
+        "source": "1948\\3\\DSC_6431.MOV",
+        "note": null,
+        "hash": "51f81be78c35",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 278.278,
+        "bytes": 187189232,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-011/own-dsc-6431-51f81be78c35/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-011/own-dsc-6431-51f81be78c35/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-011/own-dsc-6431-51f81be78c35/poster.jpg",
+        "key": "films/reel-011/own-dsc-6431-51f81be78c35/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1948, 3 - 2343086-11.mp4",
+        "note": null,
+        "hash": "ec80ad41460b",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 286.529,
+        "bytes": 123597696,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-011/legacybox-ec80ad41460b/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-011/legacybox-ec80ad41460b/poster.jpg",
+        "key": "films/reel-011/legacybox-ec80ad41460b/"
+      }
+    },
+    "default": "own-dsc-6431"
+  },
+  "reel-012": {
+    "reel": "1948, 4",
+    "versions": {
+      "own-dsc-6778": {
+        "kind": "own",
+        "source": "1948\\4\\DSC_6778.MOV",
+        "note": null,
+        "hash": "8ee9519c1d4f",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.209,
+        "bytes": 115286017,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6778-8ee9519c1d4f/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6778-8ee9519c1d4f/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6778-8ee9519c1d4f/poster.jpg",
+        "key": "films/reel-012/own-dsc-6778-8ee9519c1d4f/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1948, 4 - 2343086-12.mp4",
+        "note": null,
+        "hash": "26cca50dd442",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 239.529,
+        "bytes": 92917182,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-012/legacybox-26cca50dd442/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-012/legacybox-26cca50dd442/poster.jpg",
+        "key": "films/reel-012/legacybox-26cca50dd442/"
+      },
+      "own-dsc-6777": {
+        "kind": "own",
+        "source": "1948\\4\\DSC_6777.MOV",
+        "note": null,
+        "hash": "276b9fd79fce",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.204,
+        "bytes": 119386445,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6777-276b9fd79fce/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6777-276b9fd79fce/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6777-276b9fd79fce/poster.jpg",
+        "key": "films/reel-012/own-dsc-6777-276b9fd79fce/"
+      },
+      "own-dsc-6779": {
+        "kind": "own",
+        "source": "1948\\4\\DSC_6779.MOV",
+        "note": null,
+        "hash": "001e82a2219b",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 207.507,
+        "bytes": 116866003,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6779-001e82a2219b/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6779-001e82a2219b/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-012/own-dsc-6779-001e82a2219b/poster.jpg",
+        "key": "films/reel-012/own-dsc-6779-001e82a2219b/"
+      }
+    },
+    "default": "own-dsc-6778"
+  },
+  "reel-013": {
+    "reel": "1948, 5",
+    "versions": {
+      "own-dsc-6784": {
+        "kind": "own",
+        "source": "1948\\5\\DSC_6784.MOV",
+        "note": null,
+        "hash": "6dcf6cba28e9",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 163.363,
+        "bytes": 85308775,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-013/own-dsc-6784-6dcf6cba28e9/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-013/own-dsc-6784-6dcf6cba28e9/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-013/own-dsc-6784-6dcf6cba28e9/poster.jpg",
+        "key": "films/reel-013/own-dsc-6784-6dcf6cba28e9/"
+      }
+    },
+    "default": "own-dsc-6784"
+  },
+  "reel-014": {
+    "reel": "1948, 6",
+    "versions": {
+      "own-dsc-6798": {
+        "kind": "own",
+        "source": "1948\\6\\DSC_6798.MOV",
+        "note": null,
+        "hash": "91f45d388a05",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 202.202,
+        "bytes": 154079335,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-014/own-dsc-6798-91f45d388a05/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-014/own-dsc-6798-91f45d388a05/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-014/own-dsc-6798-91f45d388a05/poster.jpg",
+        "key": "films/reel-014/own-dsc-6798-91f45d388a05/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1948, 6 - 2343086-13.mp4",
+        "note": null,
+        "hash": "510b8849845a",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 233.059,
+        "bytes": 61428912,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-014/legacybox-510b8849845a/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-014/legacybox-510b8849845a/poster.jpg",
+        "key": "films/reel-014/legacybox-510b8849845a/"
+      }
+    },
+    "default": "own-dsc-6798"
+  },
+  "reel-015": {
+    "reel": "1949, 1",
+    "versions": {
+      "own-dsc-6786": {
+        "kind": "own",
+        "source": "1949\\1\\DSC_6786.MOV",
+        "note": null,
+        "hash": "3ca9a8282d4c",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 215.515,
+        "bytes": 154485750,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-015/own-dsc-6786-3ca9a8282d4c/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-015/own-dsc-6786-3ca9a8282d4c/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-015/own-dsc-6786-3ca9a8282d4c/poster.jpg",
+        "key": "films/reel-015/own-dsc-6786-3ca9a8282d4c/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1949, 1 - 2343086-14.mp4",
+        "note": null,
+        "hash": "26c8a7fa9018",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 246.765,
+        "bytes": 60632879,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-015/legacybox-26c8a7fa9018/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-015/legacybox-26c8a7fa9018/poster.jpg",
+        "key": "films/reel-015/legacybox-26c8a7fa9018/"
+      }
+    },
+    "default": "own-dsc-6786"
+  },
+  "reel-016": {
+    "reel": "1949, 2",
+    "versions": {
+      "own-dsc-6787": {
+        "kind": "own",
+        "source": "1949\\2\\DSC_6787.MOV",
+        "note": null,
+        "hash": "a66cfe68fded",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.509,
+        "bytes": 132473351,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-016/own-dsc-6787-a66cfe68fded/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-016/own-dsc-6787-a66cfe68fded/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-016/own-dsc-6787-a66cfe68fded/poster.jpg",
+        "key": "films/reel-016/own-dsc-6787-a66cfe68fded/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1949, 2 - 2343086-15.mp4",
+        "note": null,
+        "hash": "339fb7ea61c4",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 245.294,
+        "bytes": 129191800,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-016/legacybox-339fb7ea61c4/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-016/legacybox-339fb7ea61c4/poster.jpg",
+        "key": "films/reel-016/legacybox-339fb7ea61c4/"
+      }
+    },
+    "default": "own-dsc-6787"
+  },
+  "reel-017": {
+    "reel": "1949, 4",
+    "versions": {
+      "own-dsc-6796": {
+        "kind": "own",
+        "source": "1949\\4\\DSC_6796.MOV",
+        "note": null,
+        "hash": "1044b0226d44",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 193.393,
+        "bytes": 141622105,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-017/own-dsc-6796-1044b0226d44/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-017/own-dsc-6796-1044b0226d44/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-017/own-dsc-6796-1044b0226d44/poster.jpg",
+        "key": "films/reel-017/own-dsc-6796-1044b0226d44/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1949, 4 - 2343086-16.mp4",
+        "note": null,
+        "hash": "3c53a7a3dbd1",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 237,
+        "bytes": 113776929,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-017/legacybox-3c53a7a3dbd1/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-017/legacybox-3c53a7a3dbd1/poster.jpg",
+        "key": "films/reel-017/legacybox-3c53a7a3dbd1/"
+      }
+    },
+    "default": "own-dsc-6796"
+  },
+  "reel-018": {
+    "reel": "1950, 1",
+    "versions": {
+      "own-dsc-6419": {
+        "kind": "own",
+        "source": "1950\\1\\DSC_6419.MOV",
+        "note": null,
+        "hash": "a912dda75bd6",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 214.614,
+        "bytes": 151736815,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-018/own-dsc-6419-a912dda75bd6/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-018/own-dsc-6419-a912dda75bd6/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-018/own-dsc-6419-a912dda75bd6/poster.jpg",
+        "key": "films/reel-018/own-dsc-6419-a912dda75bd6/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1950, 1 - 2343086-17.mp4",
+        "note": null,
+        "hash": "fe34b23c7da5",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 248.824,
+        "bytes": 51261299,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-018/legacybox-fe34b23c7da5/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-018/legacybox-fe34b23c7da5/poster.jpg",
+        "key": "films/reel-018/legacybox-fe34b23c7da5/"
+      },
+      "own-dsc-6418": {
+        "kind": "own",
+        "source": "1950\\1\\DSC_6418.MOV",
+        "note": null,
+        "hash": "3bae6fee8399",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 212.312,
+        "bytes": 160344149,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-018/own-dsc-6418-3bae6fee8399/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-018/own-dsc-6418-3bae6fee8399/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-018/own-dsc-6418-3bae6fee8399/poster.jpg",
+        "key": "films/reel-018/own-dsc-6418-3bae6fee8399/"
+      }
+    },
+    "default": "own-dsc-6419"
+  },
+  "reel-019": {
+    "reel": "1950, 2",
+    "versions": {
+      "own-dsc-6774": {
+        "kind": "own",
+        "source": "1950\\2\\DSC_6774.MOV",
+        "note": null,
+        "hash": "2eacacad7172",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 194.795,
+        "bytes": 127991941,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-019/own-dsc-6774-2eacacad7172/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-019/own-dsc-6774-2eacacad7172/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-019/own-dsc-6774-2eacacad7172/poster.jpg",
+        "key": "films/reel-019/own-dsc-6774-2eacacad7172/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1950, 2 - 2343086-18.mp4",
+        "note": null,
+        "hash": "66408ddbc4f0",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 240.471,
+        "bytes": 55693054,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-019/legacybox-66408ddbc4f0/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-019/legacybox-66408ddbc4f0/poster.jpg",
+        "key": "films/reel-019/legacybox-66408ddbc4f0/"
+      }
+    },
+    "default": "own-dsc-6774"
+  },
+  "reel-020": {
+    "reel": "1950, 3",
+    "versions": {
+      "own-dsc-6785": {
+        "kind": "own",
+        "source": "1950\\3\\DSC_6785.MOV",
+        "note": null,
+        "hash": "455f384c40f4",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 213.013,
+        "bytes": 140592424,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-020/own-dsc-6785-455f384c40f4/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-020/own-dsc-6785-455f384c40f4/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-020/own-dsc-6785-455f384c40f4/poster.jpg",
+        "key": "films/reel-020/own-dsc-6785-455f384c40f4/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1950, 3 - 2343086-19.mp4",
+        "note": null,
+        "hash": "5014e3036b4e",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 237.882,
+        "bytes": 60408812,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-020/legacybox-5014e3036b4e/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-020/legacybox-5014e3036b4e/poster.jpg",
+        "key": "films/reel-020/legacybox-5014e3036b4e/"
+      }
+    },
+    "default": "own-dsc-6785"
+  },
+  "reel-021": {
+    "reel": "1950, 4",
+    "versions": {
+      "own-dsc-6791": {
+        "kind": "own",
+        "source": "1950\\4\\DSC_6791.MOV",
+        "note": null,
+        "hash": "6a4f850404b4",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 214.014,
+        "bytes": 258975515,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-021/own-dsc-6791-6a4f850404b4/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-021/own-dsc-6791-6a4f850404b4/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-021/own-dsc-6791-6a4f850404b4/poster.jpg",
+        "key": "films/reel-021/own-dsc-6791-6a4f850404b4/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1950, 4 - 2343086-20.mp4",
+        "note": null,
+        "hash": "bf40440249a3",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 243.412,
+        "bytes": 60872752,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-021/legacybox-bf40440249a3/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-021/legacybox-bf40440249a3/poster.jpg",
+        "key": "films/reel-021/legacybox-bf40440249a3/"
+      }
+    },
+    "default": "own-dsc-6791"
+  },
+  "reel-022": {
+    "reel": "1950, 5",
+    "versions": {
+      "own-dsc-6793": {
+        "kind": "own",
+        "source": "1950\\5\\DSC_6793.MOV",
+        "note": null,
+        "hash": "dd27781b6aa4",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 217.317,
+        "bytes": 157177432,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-022/own-dsc-6793-dd27781b6aa4/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-022/own-dsc-6793-dd27781b6aa4/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-022/own-dsc-6793-dd27781b6aa4/poster.jpg",
+        "key": "films/reel-022/own-dsc-6793-dd27781b6aa4/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1950, 5 - 2343086-21.mp4",
+        "note": null,
+        "hash": "e41de4eb95b5",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 246.647,
+        "bytes": 63545154,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-022/legacybox-e41de4eb95b5/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-022/legacybox-e41de4eb95b5/poster.jpg",
+        "key": "films/reel-022/legacybox-e41de4eb95b5/"
+      }
+    },
+    "default": "own-dsc-6793"
+  },
+  "reel-023": {
+    "reel": "1950, 6",
+    "versions": {
+      "own-dsc-6788": {
+        "kind": "own",
+        "source": "1950\\6\\DSC_6788.MOV",
+        "note": null,
+        "hash": "a9ad859df407",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.609,
+        "bytes": 129295775,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-023/own-dsc-6788-a9ad859df407/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-023/own-dsc-6788-a9ad859df407/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-023/own-dsc-6788-a9ad859df407/poster.jpg",
+        "key": "films/reel-023/own-dsc-6788-a9ad859df407/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1950, 6 - 2343086-22.mp4",
+        "note": null,
+        "hash": "8c88b38f3c25",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 244.235,
+        "bytes": 56016515,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-023/legacybox-8c88b38f3c25/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-023/legacybox-8c88b38f3c25/poster.jpg",
+        "key": "films/reel-023/legacybox-8c88b38f3c25/"
+      }
+    },
+    "default": "own-dsc-6788"
+  },
+  "reel-024": {
+    "reel": "1950, 7",
+    "versions": {
+      "own-1950-7": {
+        "kind": "own",
+        "source": "1950\\7\\Master\\1950, 7.MOV",
+        "note": null,
+        "hash": "00ceebfcbd94",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 195.195,
+        "bytes": 211778364,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-024/own-1950-7-00ceebfcbd94/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-024/own-1950-7-00ceebfcbd94/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-024/own-1950-7-00ceebfcbd94/poster.jpg",
+        "key": "films/reel-024/own-1950-7-00ceebfcbd94/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1950, 7 - 2343086-23.mp4",
+        "note": null,
+        "hash": "8a812f9ace30",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 242.882,
+        "bytes": 83023140,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-024/legacybox-8a812f9ace30/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-024/legacybox-8a812f9ace30/poster.jpg",
+        "key": "films/reel-024/legacybox-8a812f9ace30/"
+      }
+    },
+    "default": "own-1950-7"
+  },
+  "reel-025": {
+    "reel": "1951, 1",
+    "versions": {
+      "own-dsc-6393": {
+        "kind": "own",
+        "source": "1951\\1\\DSC_6393.MOV",
+        "note": null,
+        "hash": "2dbb5dbfd245",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 208.608,
+        "bytes": 127228405,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-025/own-dsc-6393-2dbb5dbfd245/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-025/own-dsc-6393-2dbb5dbfd245/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-025/own-dsc-6393-2dbb5dbfd245/poster.jpg",
+        "key": "films/reel-025/own-dsc-6393-2dbb5dbfd245/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1951, 1 - 2343086-24.mp4",
+        "note": null,
+        "hash": "099bf979d91a",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 130.353,
+        "bytes": 20898599,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-025/legacybox-099bf979d91a/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-025/legacybox-099bf979d91a/poster.jpg",
+        "key": "films/reel-025/legacybox-099bf979d91a/"
+      }
+    },
+    "default": "own-dsc-6393"
+  },
+  "reel-026": {
+    "reel": "1951, 2",
+    "versions": {
+      "own-dsc-6776": {
+        "kind": "own",
+        "source": "1951\\2\\DSC_6776.MOV",
+        "note": null,
+        "hash": "3374127943e4",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 184.584,
+        "bytes": 120525153,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-026/own-dsc-6776-3374127943e4/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-026/own-dsc-6776-3374127943e4/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-026/own-dsc-6776-3374127943e4/poster.jpg",
+        "key": "films/reel-026/own-dsc-6776-3374127943e4/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1951, 2 - 2343086-25.mp4",
+        "note": null,
+        "hash": "4de00fff8f00",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 222.118,
+        "bytes": 48408436,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-026/legacybox-4de00fff8f00/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-026/legacybox-4de00fff8f00/poster.jpg",
+        "key": "films/reel-026/legacybox-4de00fff8f00/"
+      }
+    },
+    "default": "own-dsc-6776"
+  },
+  "reel-027": {
+    "reel": "1951, 3",
+    "versions": {
+      "own-dsc-6797": {
+        "kind": "own",
+        "source": "1951\\3\\DSC_6797.MOV",
+        "note": null,
+        "hash": "54ec10c91e01",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.504,
+        "bytes": 159982226,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-027/own-dsc-6797-54ec10c91e01/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-027/own-dsc-6797-54ec10c91e01/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-027/own-dsc-6797-54ec10c91e01/poster.jpg",
+        "key": "films/reel-027/own-dsc-6797-54ec10c91e01/"
+      }
+    },
+    "default": "own-dsc-6797"
+  },
+  "reel-028": {
+    "reel": "1952, 1",
+    "versions": {
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1952, 1 - 2343086-26.mp4",
+        "note": null,
+        "hash": "d0fbf5458cc0",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 235.059,
+        "bytes": 94706683,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-028/legacybox-d0fbf5458cc0/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-028/legacybox-d0fbf5458cc0/poster.jpg",
+        "key": "films/reel-028/legacybox-d0fbf5458cc0/"
+      }
+    },
+    "default": "legacybox"
+  },
+  "reel-029": {
+    "reel": "1952, 2",
+    "versions": {
+      "own-dsc-6773": {
+        "kind": "own",
+        "source": "1952\\2\\DSC_6773.MOV",
+        "note": null,
+        "hash": "7f64aeb8d824",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 201.001,
+        "bytes": 143025353,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-029/own-dsc-6773-7f64aeb8d824/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-029/own-dsc-6773-7f64aeb8d824/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-029/own-dsc-6773-7f64aeb8d824/poster.jpg",
+        "key": "films/reel-029/own-dsc-6773-7f64aeb8d824/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1952, 2 - 2343086-27.mp4",
+        "note": null,
+        "hash": "e43b0241098c",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 233.471,
+        "bytes": 65099647,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-029/legacybox-e43b0241098c/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-029/legacybox-e43b0241098c/poster.jpg",
+        "key": "films/reel-029/legacybox-e43b0241098c/"
+      }
+    },
+    "default": "own-dsc-6773"
+  },
+  "reel-030": {
+    "reel": "1952, 3",
+    "versions": {
+      "own-1952-3": {
+        "kind": "own",
+        "source": "1952\\3\\1952, 3.MOV",
+        "note": null,
+        "hash": "cd599b2d4725",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 257.057,
+        "bytes": 187888752,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-030/own-1952-3-cd599b2d4725/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-030/own-1952-3-cd599b2d4725/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-030/own-1952-3-cd599b2d4725/poster.jpg",
+        "key": "films/reel-030/own-1952-3-cd599b2d4725/"
+      }
+    },
+    "default": "own-1952-3"
+  },
+  "reel-031": {
+    "reel": "1952, 4",
+    "versions": {
+      "own-dsc-6400": {
+        "kind": "own",
+        "source": "1952\\4\\DSC_6400.MOV",
+        "note": null,
+        "hash": "6b75f7b01b76",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 205.405,
+        "bytes": 151422934,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6400-6b75f7b01b76/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6400-6b75f7b01b76/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6400-6b75f7b01b76/poster.jpg",
+        "key": "films/reel-031/own-dsc-6400-6b75f7b01b76/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1952, 4 - 2343086-28.mp4",
+        "note": null,
+        "hash": "0d3f4972b34c",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 244.706,
+        "bytes": 63207516,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-031/legacybox-0d3f4972b34c/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-031/legacybox-0d3f4972b34c/poster.jpg",
+        "key": "films/reel-031/legacybox-0d3f4972b34c/"
+      },
+      "own-dsc-6383": {
+        "kind": "own",
+        "source": "1952\\4\\DSC_6383.MOV",
+        "note": null,
+        "hash": "2938827a8520",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.609,
+        "bytes": 174498125,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6383-2938827a8520/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6383-2938827a8520/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6383-2938827a8520/poster.jpg",
+        "key": "films/reel-031/own-dsc-6383-2938827a8520/"
+      },
+      "own-dsc-6399": {
+        "kind": "own",
+        "source": "1952\\4\\DSC_6399.MOV",
+        "note": null,
+        "hash": "8ca3d2ddf9dd",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 211.912,
+        "bytes": 158574035,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6399-8ca3d2ddf9dd/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6399-8ca3d2ddf9dd/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-031/own-dsc-6399-8ca3d2ddf9dd/poster.jpg",
+        "key": "films/reel-031/own-dsc-6399-8ca3d2ddf9dd/"
+      }
+    },
+    "default": "own-dsc-6400"
+  },
+  "reel-032": {
+    "reel": "1952, 5",
+    "versions": {
+      "own-dsc-6385": {
+        "kind": "own",
+        "source": "1952\\5\\DSC_6385.MOV",
+        "note": null,
+        "hash": "9d5e77caf676",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 219.119,
+        "bytes": 178292509,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-032/own-dsc-6385-9d5e77caf676/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-032/own-dsc-6385-9d5e77caf676/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-032/own-dsc-6385-9d5e77caf676/poster.jpg",
+        "key": "films/reel-032/own-dsc-6385-9d5e77caf676/"
+      },
+      "own-dsc-6437": {
+        "kind": "own",
+        "source": "1952\\5\\DSC_6437.MOV",
+        "note": null,
+        "hash": "39947b10b074",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 215.315,
+        "bytes": 159372577,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-032/own-dsc-6437-39947b10b074/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-032/own-dsc-6437-39947b10b074/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-032/own-dsc-6437-39947b10b074/poster.jpg",
+        "key": "films/reel-032/own-dsc-6437-39947b10b074/"
+      }
+    },
+    "default": "own-dsc-6385"
+  },
+  "reel-033": {
+    "reel": "1952, 6",
+    "versions": {
+      "own-dsc-6434": {
+        "kind": "own",
+        "source": "1952\\6\\DSC_6434.MOV",
+        "note": null,
+        "hash": "4b2baa0e53f7",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 211.812,
+        "bytes": 156994933,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6434-4b2baa0e53f7/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6434-4b2baa0e53f7/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6434-4b2baa0e53f7/poster.jpg",
+        "key": "films/reel-033/own-dsc-6434-4b2baa0e53f7/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1952, 6 - 2343086-29.mp4",
+        "note": null,
+        "hash": "4dadfc00572f",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 243,
+        "bytes": 63690259,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-033/legacybox-4dadfc00572f/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-033/legacybox-4dadfc00572f/poster.jpg",
+        "key": "films/reel-033/legacybox-4dadfc00572f/"
+      },
+      "own-dsc-6432": {
+        "kind": "own",
+        "source": "1952\\6\\DSC_6432.MOV",
+        "note": null,
+        "hash": "4ebebb1b8d41",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 208.308,
+        "bytes": 171429961,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6432-4ebebb1b8d41/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6432-4ebebb1b8d41/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6432-4ebebb1b8d41/poster.jpg",
+        "key": "films/reel-033/own-dsc-6432-4ebebb1b8d41/"
+      },
+      "own-dsc-6436": {
+        "kind": "own",
+        "source": "1952\\6\\DSC_6436.MOV",
+        "note": null,
+        "hash": "68a9f99c0feb",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 207.007,
+        "bytes": 146751738,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6436-68a9f99c0feb/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6436-68a9f99c0feb/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-033/own-dsc-6436-68a9f99c0feb/poster.jpg",
+        "key": "films/reel-033/own-dsc-6436-68a9f99c0feb/"
+      }
+    },
+    "default": "own-dsc-6434"
+  },
+  "reel-034": {
+    "reel": "1953, 1",
+    "versions": {
+      "own-dsc-6406": {
+        "kind": "own",
+        "source": "1953\\1\\DSC_6406.MOV",
+        "note": null,
+        "hash": "c4abd023d716",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.604,
+        "bytes": 195250737,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-034/own-dsc-6406-c4abd023d716/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-034/own-dsc-6406-c4abd023d716/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-034/own-dsc-6406-c4abd023d716/poster.jpg",
+        "key": "films/reel-034/own-dsc-6406-c4abd023d716/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1953, 1 - 2343086-30.mp4",
+        "note": null,
+        "hash": "bcd33d8857ce",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 236.471,
+        "bytes": 187827510,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-034/legacybox-bcd33d8857ce/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-034/legacybox-bcd33d8857ce/poster.jpg",
+        "key": "films/reel-034/legacybox-bcd33d8857ce/"
+      }
+    },
+    "default": "own-dsc-6406"
+  },
+  "reel-035": {
+    "reel": "1953, 2",
+    "versions": {
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1953, 2 - 2343086-31.mp4",
+        "note": null,
+        "hash": "3979104eb377",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 235.647,
+        "bytes": 74018148,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-035/legacybox-3979104eb377/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-035/legacybox-3979104eb377/poster.jpg",
+        "key": "films/reel-035/legacybox-3979104eb377/"
+      }
+    },
+    "default": "legacybox"
+  },
+  "reel-036": {
+    "reel": "1953, 3",
+    "versions": {
+      "own-dsc-6775": {
+        "kind": "own",
+        "source": "1953\\3\\DSC_6775.MOV",
+        "note": null,
+        "hash": "e186ffef5df8",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.204,
+        "bytes": 191496833,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-036/own-dsc-6775-e186ffef5df8/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-036/own-dsc-6775-e186ffef5df8/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-036/own-dsc-6775-e186ffef5df8/poster.jpg",
+        "key": "films/reel-036/own-dsc-6775-e186ffef5df8/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1953, 3 - 2343086-32.mp4",
+        "note": null,
+        "hash": "9b98879a44ff",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 233.471,
+        "bytes": 78039407,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-036/legacybox-9b98879a44ff/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-036/legacybox-9b98879a44ff/poster.jpg",
+        "key": "films/reel-036/legacybox-9b98879a44ff/"
+      }
+    },
+    "default": "own-dsc-6775"
+  },
+  "reel-037": {
+    "reel": "1953, 4",
+    "versions": {
+      "own-dsc-6799": {
+        "kind": "own",
+        "source": "1953\\4\\DSC_6799.MOV",
+        "note": null,
+        "hash": "ee2bcfd1763e",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 201.301,
+        "bytes": 203327465,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-037/own-dsc-6799-ee2bcfd1763e/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-037/own-dsc-6799-ee2bcfd1763e/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-037/own-dsc-6799-ee2bcfd1763e/poster.jpg",
+        "key": "films/reel-037/own-dsc-6799-ee2bcfd1763e/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1953, 4 - 2343086-33.mp4",
+        "note": null,
+        "hash": "5689bdc1ddc0",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 226.118,
+        "bytes": 74832877,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-037/legacybox-5689bdc1ddc0/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-037/legacybox-5689bdc1ddc0/poster.jpg",
+        "key": "films/reel-037/legacybox-5689bdc1ddc0/"
+      }
+    },
+    "default": "own-dsc-6799"
+  },
+  "reel-038": {
+    "reel": "1954, 1",
+    "versions": {
+      "own-dsc-6401": {
+        "kind": "own",
+        "source": "1954\\1\\DSC_6401.MOV",
+        "note": null,
+        "hash": "c1404af3326e",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 210.911,
+        "bytes": 203549039,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-038/own-dsc-6401-c1404af3326e/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-038/own-dsc-6401-c1404af3326e/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-038/own-dsc-6401-c1404af3326e/poster.jpg",
+        "key": "films/reel-038/own-dsc-6401-c1404af3326e/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1954, 1 - 2343086-34.mp4",
+        "note": null,
+        "hash": "bf4157806a7f",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 243.353,
+        "bytes": 203650578,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-038/legacybox-bf4157806a7f/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-038/legacybox-bf4157806a7f/poster.jpg",
+        "key": "films/reel-038/legacybox-bf4157806a7f/"
+      },
+      "own-1954-1": {
+        "kind": "own",
+        "source": "1954\\1\\1954, 1.MOV",
+        "note": null,
+        "hash": "a6fc0d3c4b58",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 207.507,
+        "bytes": 196061131,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-038/own-1954-1-a6fc0d3c4b58/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-038/own-1954-1-a6fc0d3c4b58/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-038/own-1954-1-a6fc0d3c4b58/poster.jpg",
+        "key": "films/reel-038/own-1954-1-a6fc0d3c4b58/"
+      }
+    },
+    "default": "own-dsc-6401"
+  },
+  "reel-039": {
+    "reel": "1954, 2",
+    "versions": {
+      "own-dsc-6402": {
+        "kind": "own",
+        "source": "1954\\2\\DSC_6402.MOV",
+        "note": null,
+        "hash": "6087b9aba5aa",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 198.398,
+        "bytes": 179984707,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-039/own-dsc-6402-6087b9aba5aa/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-039/own-dsc-6402-6087b9aba5aa/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-039/own-dsc-6402-6087b9aba5aa/poster.jpg",
+        "key": "films/reel-039/own-dsc-6402-6087b9aba5aa/"
+      }
+    },
+    "default": "own-dsc-6402"
+  },
+  "reel-040": {
+    "reel": "1954, 3",
+    "versions": {
+      "own-dsc-6391": {
+        "kind": "own",
+        "source": "1954\\3\\DSC_6391.MOV",
+        "note": null,
+        "hash": "0eb6967a2163",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 203.203,
+        "bytes": 168709821,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-040/own-dsc-6391-0eb6967a2163/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-040/own-dsc-6391-0eb6967a2163/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-040/own-dsc-6391-0eb6967a2163/poster.jpg",
+        "key": "films/reel-040/own-dsc-6391-0eb6967a2163/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1954, 3 - 2343086-35.mp4",
+        "note": null,
+        "hash": "518e845f11fd",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 238.059,
+        "bytes": 206261649,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-040/legacybox-518e845f11fd/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-040/legacybox-518e845f11fd/poster.jpg",
+        "key": "films/reel-040/legacybox-518e845f11fd/"
+      }
+    },
+    "default": "own-dsc-6391"
+  },
+  "reel-041": {
+    "reel": "1954, 4",
+    "versions": {
+      "own-dsc-6438": {
+        "kind": "own",
+        "source": "1954\\4\\DSC_6438.MOV",
+        "note": null,
+        "hash": "b12b3db90faa",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 205.105,
+        "bytes": 143152186,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6438-b12b3db90faa/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6438-b12b3db90faa/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6438-b12b3db90faa/poster.jpg",
+        "key": "films/reel-041/own-dsc-6438-b12b3db90faa/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1954, 4 - 2343086-36.mp4",
+        "note": null,
+        "hash": "19e3d8f9dfa9",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 241.647,
+        "bytes": 45202679,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-041/legacybox-19e3d8f9dfa9/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-041/legacybox-19e3d8f9dfa9/poster.jpg",
+        "key": "films/reel-041/legacybox-19e3d8f9dfa9/"
+      },
+      "own-dsc-6379": {
+        "kind": "own",
+        "source": "1954\\4\\DSC_6379.MOV",
+        "note": null,
+        "hash": "f4c4a150a0e7",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 256.556,
+        "bytes": 165049152,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6379-f4c4a150a0e7/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6379-f4c4a150a0e7/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6379-f4c4a150a0e7/poster.jpg",
+        "key": "films/reel-041/own-dsc-6379-f4c4a150a0e7/"
+      },
+      "own-dsc-6858": {
+        "kind": "own",
+        "source": "1954\\4\\DSC_6858.MOV",
+        "note": null,
+        "hash": "458e37cc1e71",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 203.303,
+        "bytes": 127003812,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6858-458e37cc1e71/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6858-458e37cc1e71/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-041/own-dsc-6858-458e37cc1e71/poster.jpg",
+        "key": "films/reel-041/own-dsc-6858-458e37cc1e71/"
+      }
+    },
+    "default": "own-dsc-6438"
+  },
+  "reel-042": {
+    "reel": "1954, 5",
+    "versions": {
+      "own-dsc-6542": {
+        "kind": "own",
+        "source": "1954\\5\\DSC_6542.MOV",
+        "note": null,
+        "hash": "098670584df6",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 203.703,
+        "bytes": 154497006,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-042/own-dsc-6542-098670584df6/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-042/own-dsc-6542-098670584df6/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-042/own-dsc-6542-098670584df6/poster.jpg",
+        "key": "films/reel-042/own-dsc-6542-098670584df6/"
+      }
+    },
+    "default": "own-dsc-6542"
+  },
+  "reel-043": {
+    "reel": "1955, 1",
+    "versions": {
+      "own-dsc-6388": {
+        "kind": "own",
+        "source": "1955\\1\\DSC_6388.MOV",
+        "note": null,
+        "hash": "a81f093358ad",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 239.239,
+        "bytes": 125930082,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-043/own-dsc-6388-a81f093358ad/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-043/own-dsc-6388-a81f093358ad/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-043/own-dsc-6388-a81f093358ad/poster.jpg",
+        "key": "films/reel-043/own-dsc-6388-a81f093358ad/"
+      },
+      "own-dsc-6439": {
+        "kind": "own",
+        "source": "1955\\1\\DSC_6439.MOV",
+        "note": null,
+        "hash": "eec8af329ea0",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 194.294,
+        "bytes": 124961669,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-043/own-dsc-6439-eec8af329ea0/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-043/own-dsc-6439-eec8af329ea0/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-043/own-dsc-6439-eec8af329ea0/poster.jpg",
+        "key": "films/reel-043/own-dsc-6439-eec8af329ea0/"
+      }
+    },
+    "default": "own-dsc-6388"
+  },
+  "reel-044": {
+    "reel": "1955, 2",
+    "versions": {
+      "own-dsc-6420": {
+        "kind": "own",
+        "source": "1955\\2\\DSC_6420.MOV",
+        "note": null,
+        "hash": "a85753f09633",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 214.815,
+        "bytes": 202266266,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-044/own-dsc-6420-a85753f09633/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-044/own-dsc-6420-a85753f09633/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-044/own-dsc-6420-a85753f09633/poster.jpg",
+        "key": "films/reel-044/own-dsc-6420-a85753f09633/"
+      },
+      "own-dsc-6380": {
+        "kind": "own",
+        "source": "1955\\2\\DSC_6380.MOV",
+        "note": null,
+        "hash": "18fddc3653cd",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 255.155,
+        "bytes": 251236473,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-044/own-dsc-6380-18fddc3653cd/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-044/own-dsc-6380-18fddc3653cd/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-044/own-dsc-6380-18fddc3653cd/poster.jpg",
+        "key": "films/reel-044/own-dsc-6380-18fddc3653cd/"
+      }
+    },
+    "default": "own-dsc-6420"
+  },
+  "reel-045": {
+    "reel": "1955, 3",
+    "versions": {
+      "own-dsc-6845": {
+        "kind": "own",
+        "source": "1955\\3\\DSC_6845.MOV",
+        "note": null,
+        "hash": "e916576a2a50",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 210.11,
+        "bytes": 157724799,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-045/own-dsc-6845-e916576a2a50/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-045/own-dsc-6845-e916576a2a50/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-045/own-dsc-6845-e916576a2a50/poster.jpg",
+        "key": "films/reel-045/own-dsc-6845-e916576a2a50/"
+      },
+      "own-dsc-6770": {
+        "kind": "own",
+        "source": "1955\\3\\DSC_6770.MOV",
+        "note": null,
+        "hash": "8cb9dcfb71a7",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 206.206,
+        "bytes": 138315142,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-045/own-dsc-6770-8cb9dcfb71a7/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-045/own-dsc-6770-8cb9dcfb71a7/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-045/own-dsc-6770-8cb9dcfb71a7/poster.jpg",
+        "key": "films/reel-045/own-dsc-6770-8cb9dcfb71a7/"
+      }
+    },
+    "default": "own-dsc-6845"
+  },
+  "reel-046": {
+    "reel": "1955, 4",
+    "versions": {
+      "own-dsc-6540": {
+        "kind": "own",
+        "source": "1955\\4\\DSC_6540.MOV",
+        "note": null,
+        "hash": "3d9a39130d79",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.805,
+        "bytes": 129158790,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-046/own-dsc-6540-3d9a39130d79/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-046/own-dsc-6540-3d9a39130d79/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-046/own-dsc-6540-3d9a39130d79/poster.jpg",
+        "key": "films/reel-046/own-dsc-6540-3d9a39130d79/"
+      },
+      "own-dsc-6526": {
+        "kind": "own",
+        "source": "1955\\4\\DSC_6526.MOV",
+        "note": null,
+        "hash": "a14b58138dca",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 205.605,
+        "bytes": 129771358,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-046/own-dsc-6526-a14b58138dca/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-046/own-dsc-6526-a14b58138dca/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-046/own-dsc-6526-a14b58138dca/poster.jpg",
+        "key": "films/reel-046/own-dsc-6526-a14b58138dca/"
+      }
+    },
+    "default": "own-dsc-6540"
+  },
+  "reel-047": {
+    "reel": "1956, 1",
+    "versions": {
+      "own-dsc-6527": {
+        "kind": "own",
+        "source": "1956\\1\\DSC_6527.MOV",
+        "note": null,
+        "hash": "e4e91f22f874",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 219.119,
+        "bytes": 146098520,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-047/own-dsc-6527-e4e91f22f874/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-047/own-dsc-6527-e4e91f22f874/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-047/own-dsc-6527-e4e91f22f874/poster.jpg",
+        "key": "films/reel-047/own-dsc-6527-e4e91f22f874/"
+      },
+      "own-dsc-6539": {
+        "kind": "own",
+        "source": "1956\\1\\DSC_6539.MOV",
+        "note": null,
+        "hash": "4d6c9e2a60b0",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 212.012,
+        "bytes": 151671319,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-047/own-dsc-6539-4d6c9e2a60b0/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-047/own-dsc-6539-4d6c9e2a60b0/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-047/own-dsc-6539-4d6c9e2a60b0/poster.jpg",
+        "key": "films/reel-047/own-dsc-6539-4d6c9e2a60b0/"
+      }
+    },
+    "default": "own-dsc-6527"
+  },
+  "reel-048": {
+    "reel": "1956, 3",
+    "versions": {
+      "own-dsc-6560": {
+        "kind": "own",
+        "source": "1956\\3\\DSC_6560.MOV",
+        "note": null,
+        "hash": "86f29ef3f171",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 212.512,
+        "bytes": 179047059,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-048/own-dsc-6560-86f29ef3f171/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-048/own-dsc-6560-86f29ef3f171/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-048/own-dsc-6560-86f29ef3f171/poster.jpg",
+        "key": "films/reel-048/own-dsc-6560-86f29ef3f171/"
+      }
+    },
+    "default": "own-dsc-6560"
+  },
+  "reel-049": {
+    "reel": "1956, 4",
+    "versions": {
+      "own-dsc-6800": {
+        "kind": "own",
+        "source": "1956\\4\\DSC_6800.MOV",
+        "note": null,
+        "hash": "b504c7150dfd",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 207.708,
+        "bytes": 181501113,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-049/own-dsc-6800-b504c7150dfd/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-049/own-dsc-6800-b504c7150dfd/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-049/own-dsc-6800-b504c7150dfd/poster.jpg",
+        "key": "films/reel-049/own-dsc-6800-b504c7150dfd/"
+      }
+    },
+    "default": "own-dsc-6800"
+  },
+  "reel-050": {
+    "reel": "1956, 5",
+    "versions": {
+      "own-dsc-6801": {
+        "kind": "own",
+        "source": "1956\\5\\DSC_6801.MOV",
+        "note": null,
+        "hash": "28f01713ac65",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 201.301,
+        "bytes": 155211620,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-050/own-dsc-6801-28f01713ac65/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-050/own-dsc-6801-28f01713ac65/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-050/own-dsc-6801-28f01713ac65/poster.jpg",
+        "key": "films/reel-050/own-dsc-6801-28f01713ac65/"
+      }
+    },
+    "default": "own-dsc-6801"
+  },
+  "reel-051": {
+    "reel": "1956, 6",
+    "versions": {
+      "own-dsc-6802": {
+        "kind": "own",
+        "source": "1956\\6\\DSC_6802.MOV",
+        "note": null,
+        "hash": "45772bcc0269",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.504,
+        "bytes": 163854215,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-051/own-dsc-6802-45772bcc0269/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-051/own-dsc-6802-45772bcc0269/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-051/own-dsc-6802-45772bcc0269/poster.jpg",
+        "key": "films/reel-051/own-dsc-6802-45772bcc0269/"
+      }
+    },
+    "default": "own-dsc-6802"
+  },
+  "reel-052": {
+    "reel": "1956, 7",
+    "versions": {
+      "own-dsc-6804": {
+        "kind": "own",
+        "source": "1956\\7\\DSC_6804.MOV",
+        "note": null,
+        "hash": "e4e7a81b276b",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 198.398,
+        "bytes": 121018849,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-052/own-dsc-6804-e4e7a81b276b/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-052/own-dsc-6804-e4e7a81b276b/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-052/own-dsc-6804-e4e7a81b276b/poster.jpg",
+        "key": "films/reel-052/own-dsc-6804-e4e7a81b276b/"
+      },
+      "own-dsc-6803": {
+        "kind": "own",
+        "source": "1956\\7\\DSC_6803.MOV",
+        "note": null,
+        "hash": "eb4b37e0c94c",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 3.403,
+        "bytes": 1616943,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-052/own-dsc-6803-eb4b37e0c94c/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-052/own-dsc-6803-eb4b37e0c94c/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-052/own-dsc-6803-eb4b37e0c94c/poster.jpg",
+        "key": "films/reel-052/own-dsc-6803-eb4b37e0c94c/"
+      }
+    },
+    "default": "own-dsc-6804"
+  },
+  "reel-053": {
+    "reel": "1956, 8",
+    "versions": {
+      "own-dsc-6805": {
+        "kind": "own",
+        "source": "1956\\8\\DSC_6805.MOV",
+        "note": null,
+        "hash": "755c20da50fa",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 207.207,
+        "bytes": 122207869,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-053/own-dsc-6805-755c20da50fa/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-053/own-dsc-6805-755c20da50fa/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-053/own-dsc-6805-755c20da50fa/poster.jpg",
+        "key": "films/reel-053/own-dsc-6805-755c20da50fa/"
+      }
+    },
+    "default": "own-dsc-6805"
+  },
+  "reel-054": {
+    "reel": "1956, 9",
+    "versions": {
+      "own-dsc-6806": {
+        "kind": "own",
+        "source": "1956\\9\\DSC_6806.MOV",
+        "note": null,
+        "hash": "4a5c13fa66b9",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 200.6,
+        "bytes": 167222979,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-054/own-dsc-6806-4a5c13fa66b9/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-054/own-dsc-6806-4a5c13fa66b9/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-054/own-dsc-6806-4a5c13fa66b9/poster.jpg",
+        "key": "films/reel-054/own-dsc-6806-4a5c13fa66b9/"
+      }
+    },
+    "default": "own-dsc-6806"
+  },
+  "reel-055": {
+    "reel": "1957, 1",
+    "versions": {
+      "own-dsc-6428": {
+        "kind": "own",
+        "source": "1957\\1\\DSC_6428.MOV",
+        "note": null,
+        "hash": "6a822612bb49",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 212.713,
+        "bytes": 159518992,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6428-6a822612bb49/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6428-6a822612bb49/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6428-6a822612bb49/poster.jpg",
+        "key": "films/reel-055/own-dsc-6428-6a822612bb49/"
+      },
+      "own-dsc-6426": {
+        "kind": "own",
+        "source": "1957\\1\\DSC_6426.MOV",
+        "note": null,
+        "hash": "c982388f49af",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.409,
+        "bytes": 152598176,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6426-c982388f49af/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6426-c982388f49af/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6426-c982388f49af/poster.jpg",
+        "key": "films/reel-055/own-dsc-6426-c982388f49af/"
+      },
+      "own-dsc-6429": {
+        "kind": "own",
+        "source": "1957\\1\\DSC_6429.MOV",
+        "note": null,
+        "hash": "239a7fad8040",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 217.718,
+        "bytes": 170390504,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6429-239a7fad8040/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6429-239a7fad8040/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6429-239a7fad8040/poster.jpg",
+        "key": "films/reel-055/own-dsc-6429-239a7fad8040/"
+      },
+      "own-dsc-6430": {
+        "kind": "own",
+        "source": "1957\\1\\DSC_6430.MOV",
+        "note": null,
+        "hash": "7faf535dc178",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 212.212,
+        "bytes": 162626643,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6430-7faf535dc178/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6430-7faf535dc178/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-055/own-dsc-6430-7faf535dc178/poster.jpg",
+        "key": "films/reel-055/own-dsc-6430-7faf535dc178/"
+      }
+    },
+    "default": "own-dsc-6428"
+  },
+  "reel-056": {
+    "reel": "1957, 2",
+    "versions": {
+      "own-dsc-6447": {
+        "kind": "own",
+        "source": "1957\\2\\DSC_6447.MOV",
+        "note": null,
+        "hash": "f4bcc769192f",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.304,
+        "bytes": 163079382,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-056/own-dsc-6447-f4bcc769192f/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-056/own-dsc-6447-f4bcc769192f/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-056/own-dsc-6447-f4bcc769192f/poster.jpg",
+        "key": "films/reel-056/own-dsc-6447-f4bcc769192f/"
+      },
+      "own-dsc-6446": {
+        "kind": "own",
+        "source": "1957\\2\\DSC_6446.MOV",
+        "note": null,
+        "hash": "edf25f7ed8bf",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 203.503,
+        "bytes": 165931362,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-056/own-dsc-6446-edf25f7ed8bf/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-056/own-dsc-6446-edf25f7ed8bf/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-056/own-dsc-6446-edf25f7ed8bf/poster.jpg",
+        "key": "films/reel-056/own-dsc-6446-edf25f7ed8bf/"
+      }
+    },
+    "default": "own-dsc-6447"
+  },
+  "reel-057": {
+    "reel": "1957, 3",
+    "versions": {
+      "own-dsc-6521": {
+        "kind": "own",
+        "source": "1957\\3\\DSC_6521.MOV",
+        "note": null,
+        "hash": "718143c7b043",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 203.703,
+        "bytes": 158819258,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-057/own-dsc-6521-718143c7b043/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-057/own-dsc-6521-718143c7b043/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-057/own-dsc-6521-718143c7b043/poster.jpg",
+        "key": "films/reel-057/own-dsc-6521-718143c7b043/"
+      }
+    },
+    "default": "own-dsc-6521"
+  },
+  "reel-058": {
+    "reel": "1957, 4",
+    "versions": {
+      "own-dsc-6780": {
+        "kind": "own",
+        "source": "1957\\4\\DSC_6780.MOV",
+        "note": null,
+        "hash": "abd6757b1d6d",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 204.304,
+        "bytes": 139284496,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-058/own-dsc-6780-abd6757b1d6d/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-058/own-dsc-6780-abd6757b1d6d/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-058/own-dsc-6780-abd6757b1d6d/poster.jpg",
+        "key": "films/reel-058/own-dsc-6780-abd6757b1d6d/"
+      }
+    },
+    "default": "own-dsc-6780"
+  },
+  "reel-059": {
+    "reel": "1958, 1",
+    "versions": {
+      "own-full-best": {
+        "kind": "own",
+        "source": "1958\\1\\Full (best).MOV",
+        "note": null,
+        "hash": "c967a230f323",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 217.517,
+        "bytes": 185860659,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-059/own-full-best-c967a230f323/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-059/own-full-best-c967a230f323/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-059/own-full-best-c967a230f323/poster.jpg",
+        "key": "films/reel-059/own-full-best-c967a230f323/"
+      },
+      "own-dsc-6324": {
+        "kind": "own",
+        "source": "1958\\1\\DSC_6324.MOV",
+        "note": null,
+        "hash": "a63bb3c8447e",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 211.411,
+        "bytes": 184105143,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-059/own-dsc-6324-a63bb3c8447e/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-059/own-dsc-6324-a63bb3c8447e/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-059/own-dsc-6324-a63bb3c8447e/poster.jpg",
+        "key": "films/reel-059/own-dsc-6324-a63bb3c8447e/"
+      },
+      "own-dsc-6325": {
+        "kind": "own",
+        "source": "1958\\1\\DSC_6325.MOV",
+        "note": null,
+        "hash": "605bcce56e38",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 280.58,
+        "bytes": 191398394,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-059/own-dsc-6325-605bcce56e38/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-059/own-dsc-6325-605bcce56e38/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-059/own-dsc-6325-605bcce56e38/poster.jpg",
+        "key": "films/reel-059/own-dsc-6325-605bcce56e38/"
+      }
+    },
+    "default": "own-full-best"
+  },
+  "reel-060": {
+    "reel": "1958, 2",
+    "versions": {
+      "own-dsc-6807": {
+        "kind": "own",
+        "source": "1958\\2\\DSC_6807.MOV",
+        "note": null,
+        "hash": "8e818d9a6999",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 200,
+        "bytes": 156902420,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-060/own-dsc-6807-8e818d9a6999/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-060/own-dsc-6807-8e818d9a6999/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-060/own-dsc-6807-8e818d9a6999/poster.jpg",
+        "key": "films/reel-060/own-dsc-6807-8e818d9a6999/"
+      }
+    },
+    "default": "own-dsc-6807"
+  },
+  "reel-061": {
+    "reel": "1958, 3",
+    "versions": {
+      "own-dsc-6808": {
+        "kind": "own",
+        "source": "1958\\3\\DSC_6808.MOV",
+        "note": null,
+        "hash": "79d72c454aca",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 201.702,
+        "bytes": 169855567,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-061/own-dsc-6808-79d72c454aca/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-061/own-dsc-6808-79d72c454aca/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-061/own-dsc-6808-79d72c454aca/poster.jpg",
+        "key": "films/reel-061/own-dsc-6808-79d72c454aca/"
+      }
+    },
+    "default": "own-dsc-6808"
+  },
+  "reel-062": {
+    "reel": "1958, 4",
+    "versions": {
+      "own-dsc-6809": {
+        "kind": "own",
+        "source": "1958\\4\\DSC_6809.MOV",
+        "note": null,
+        "hash": "4f9ea05be2b0",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 206.006,
+        "bytes": 181816086,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-062/own-dsc-6809-4f9ea05be2b0/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-062/own-dsc-6809-4f9ea05be2b0/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-062/own-dsc-6809-4f9ea05be2b0/poster.jpg",
+        "key": "films/reel-062/own-dsc-6809-4f9ea05be2b0/"
+      }
+    },
+    "default": "own-dsc-6809"
+  },
+  "reel-063": {
+    "reel": "1959, 1",
+    "versions": {
+      "own-dsc-6354": {
+        "kind": "own",
+        "source": "1959\\1\\DSC_6354.MOV",
+        "note": null,
+        "hash": "5b7878536eae",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 214.014,
+        "bytes": 212388183,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-063/own-dsc-6354-5b7878536eae/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-063/own-dsc-6354-5b7878536eae/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-063/own-dsc-6354-5b7878536eae/poster.jpg",
+        "key": "films/reel-063/own-dsc-6354-5b7878536eae/"
+      }
+    },
+    "default": "own-dsc-6354"
+  },
+  "reel-064": {
+    "reel": "1959, 2",
+    "versions": {
+      "own-dsc-6536": {
+        "kind": "own",
+        "source": "1959\\2\\DSC_6536.MOV",
+        "note": null,
+        "hash": "ca480af3cfe6",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 212.312,
+        "bytes": 154141415,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-064/own-dsc-6536-ca480af3cfe6/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-064/own-dsc-6536-ca480af3cfe6/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-064/own-dsc-6536-ca480af3cfe6/poster.jpg",
+        "key": "films/reel-064/own-dsc-6536-ca480af3cfe6/"
+      },
+      "own-dsc-6529": {
+        "kind": "own",
+        "source": "1959\\2\\DSC_6529.MOV",
+        "note": null,
+        "hash": "81a43a80279b",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 208.809,
+        "bytes": 175157276,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-064/own-dsc-6529-81a43a80279b/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-064/own-dsc-6529-81a43a80279b/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-064/own-dsc-6529-81a43a80279b/poster.jpg",
+        "key": "films/reel-064/own-dsc-6529-81a43a80279b/"
+      }
+    },
+    "default": "own-dsc-6536"
+  },
+  "reel-065": {
+    "reel": "1959, 4",
+    "versions": {
+      "own-dsc-6810": {
+        "kind": "own",
+        "source": "1959\\4\\DSC_6810.MOV",
+        "note": null,
+        "hash": "8b05c18c1d66",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 210.41,
+        "bytes": 179010451,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-065/own-dsc-6810-8b05c18c1d66/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-065/own-dsc-6810-8b05c18c1d66/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-065/own-dsc-6810-8b05c18c1d66/poster.jpg",
+        "key": "films/reel-065/own-dsc-6810-8b05c18c1d66/"
+      }
+    },
+    "default": "own-dsc-6810"
+  },
+  "reel-066": {
+    "reel": "1960, 1",
+    "versions": {
+      "own-dsc-6811": {
+        "kind": "own",
+        "source": "1960\\1\\DSC_6811.MOV",
+        "note": null,
+        "hash": "10c21e8161a7",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 216.216,
+        "bytes": 175458859,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-066/own-dsc-6811-10c21e8161a7/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-066/own-dsc-6811-10c21e8161a7/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-066/own-dsc-6811-10c21e8161a7/poster.jpg",
+        "key": "films/reel-066/own-dsc-6811-10c21e8161a7/"
+      }
+    },
+    "default": "own-dsc-6811"
+  },
+  "reel-067": {
+    "reel": "1960, 2",
+    "versions": {
+      "own-dsc-6559": {
+        "kind": "own",
+        "source": "1960\\2\\DSC_6559.MOV",
+        "note": null,
+        "hash": "a8405c2b41ba",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 193.694,
+        "bytes": 185641345,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-067/own-dsc-6559-a8405c2b41ba/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-067/own-dsc-6559-a8405c2b41ba/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-067/own-dsc-6559-a8405c2b41ba/poster.jpg",
+        "key": "films/reel-067/own-dsc-6559-a8405c2b41ba/"
+      }
+    },
+    "default": "own-dsc-6559"
+  },
+  "reel-068": {
+    "reel": "1962, 1",
+    "versions": {
+      "own-dsc-6771": {
+        "kind": "own",
+        "source": "1962\\1\\DSC_6771.MOV",
+        "note": null,
+        "hash": "213f9354f45b",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 208.008,
+        "bytes": 153431196,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-068/own-dsc-6771-213f9354f45b/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-068/own-dsc-6771-213f9354f45b/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-068/own-dsc-6771-213f9354f45b/poster.jpg",
+        "key": "films/reel-068/own-dsc-6771-213f9354f45b/"
+      }
+    },
+    "default": "own-dsc-6771"
+  },
+  "reel-069": {
+    "reel": "1963, 1",
+    "versions": {
+      "own-dsc-6441": {
+        "kind": "own",
+        "source": "1963\\1\\DSC_6441.MOV",
+        "note": null,
+        "hash": "9bdc4ae4b375",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 221.521,
+        "bytes": 229987075,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6441-9bdc4ae4b375/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6441-9bdc4ae4b375/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6441-9bdc4ae4b375/poster.jpg",
+        "key": "films/reel-069/own-dsc-6441-9bdc4ae4b375/"
+      },
+      "own-dsc-6442": {
+        "kind": "own",
+        "source": "1963\\1\\DSC_6442.MOV",
+        "note": null,
+        "hash": "af6782422abe",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 219.219,
+        "bytes": 222015658,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6442-af6782422abe/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6442-af6782422abe/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6442-af6782422abe/poster.jpg",
+        "key": "films/reel-069/own-dsc-6442-af6782422abe/"
+      },
+      "own-dsc-6443": {
+        "kind": "own",
+        "source": "1963\\1\\DSC_6443.MOV",
+        "note": null,
+        "hash": "9209a6ed8426",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 140.04,
+        "bytes": 137227505,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6443-9209a6ed8426/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6443-9209a6ed8426/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6443-9209a6ed8426/poster.jpg",
+        "key": "films/reel-069/own-dsc-6443-9209a6ed8426/"
+      },
+      "own-dsc-6445": {
+        "kind": "own",
+        "source": "1963\\1\\DSC_6445.MOV",
+        "note": null,
+        "hash": "ca6263876a2b",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 115.015,
+        "bytes": 100310388,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6445-ca6263876a2b/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6445-ca6263876a2b/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-069/own-dsc-6445-ca6263876a2b/poster.jpg",
+        "key": "films/reel-069/own-dsc-6445-ca6263876a2b/"
+      }
+    },
+    "default": "own-dsc-6441"
+  },
+  "reel-070": {
+    "reel": "1964, 1",
+    "versions": {
+      "own-dsc-6561": {
+        "kind": "own",
+        "source": "1964\\1\\DSC_6561.MOV",
+        "note": null,
+        "hash": "45b3d256559d",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 230.731,
+        "bytes": 207613829,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-070/own-dsc-6561-45b3d256559d/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-070/own-dsc-6561-45b3d256559d/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-070/own-dsc-6561-45b3d256559d/poster.jpg",
+        "key": "films/reel-070/own-dsc-6561-45b3d256559d/"
+      }
+    },
+    "default": "own-dsc-6561"
+  },
+  "reel-071": {
+    "reel": "1964, 2",
+    "versions": {
+      "own-dsc-6812": {
+        "kind": "own",
+        "source": "1964\\2\\DSC_6812.MOV",
+        "note": null,
+        "hash": "fb48f67d78ca",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 211.211,
+        "bytes": 207358064,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-071/own-dsc-6812-fb48f67d78ca/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-071/own-dsc-6812-fb48f67d78ca/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-071/own-dsc-6812-fb48f67d78ca/poster.jpg",
+        "key": "films/reel-071/own-dsc-6812-fb48f67d78ca/"
+      }
+    },
+    "default": "own-dsc-6812"
+  },
+  "reel-072": {
+    "reel": "1964, 3",
+    "versions": {
+      "own-dsc-6813": {
+        "kind": "own",
+        "source": "1964\\3\\DSC_6813.MOV",
+        "note": null,
+        "hash": "00fd993c4a26",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 208.008,
+        "bytes": 136858749,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-072/own-dsc-6813-00fd993c4a26/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-072/own-dsc-6813-00fd993c4a26/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-072/own-dsc-6813-00fd993c4a26/poster.jpg",
+        "key": "films/reel-072/own-dsc-6813-00fd993c4a26/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1964, 3 - 2343086-37.mp4",
+        "note": null,
+        "hash": "67012a3dea43",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 241.412,
+        "bytes": 49056412,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-072/legacybox-67012a3dea43/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-072/legacybox-67012a3dea43/poster.jpg",
+        "key": "films/reel-072/legacybox-67012a3dea43/"
+      }
+    },
+    "default": "own-dsc-6813"
+  },
+  "reel-073": {
+    "reel": "1964, 4",
+    "versions": {
+      "own-dsc-6838": {
+        "kind": "own",
+        "source": "1964\\4\\DSC_6838.MOV",
+        "note": null,
+        "hash": "c7ef31a861c1",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 222.422,
+        "bytes": 198236844,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-073/own-dsc-6838-c7ef31a861c1/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-073/own-dsc-6838-c7ef31a861c1/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-073/own-dsc-6838-c7ef31a861c1/poster.jpg",
+        "key": "films/reel-073/own-dsc-6838-c7ef31a861c1/"
+      },
+      "own-dsc-6829": {
+        "kind": "own",
+        "source": "1964\\4\\DSC_6829.MOV",
+        "note": null,
+        "hash": "d8c0b970c69e",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 226.126,
+        "bytes": 200308025,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-073/own-dsc-6829-d8c0b970c69e/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-073/own-dsc-6829-d8c0b970c69e/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-073/own-dsc-6829-d8c0b970c69e/poster.jpg",
+        "key": "films/reel-073/own-dsc-6829-d8c0b970c69e/"
+      }
+    },
+    "default": "own-dsc-6838"
+  },
+  "reel-074": {
+    "reel": "1964, 5",
+    "versions": {
+      "own-dsc-6831": {
+        "kind": "own",
+        "source": "1964\\5\\DSC_6831.MOV",
+        "note": null,
+        "hash": "40901fbd29ee",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 223.423,
+        "bytes": 220060506,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-074/own-dsc-6831-40901fbd29ee/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-074/own-dsc-6831-40901fbd29ee/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-074/own-dsc-6831-40901fbd29ee/poster.jpg",
+        "key": "films/reel-074/own-dsc-6831-40901fbd29ee/"
+      }
+    },
+    "default": "own-dsc-6831"
+  },
+  "reel-075": {
+    "reel": "1964, 6",
+    "versions": {
+      "own-dsc-6832": {
+        "kind": "own",
+        "source": "1964\\6\\DSC_6832.MOV",
+        "note": null,
+        "hash": "6c27717ec9f1",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 215.015,
+        "bytes": 185277118,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-075/own-dsc-6832-6c27717ec9f1/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-075/own-dsc-6832-6c27717ec9f1/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-075/own-dsc-6832-6c27717ec9f1/poster.jpg",
+        "key": "films/reel-075/own-dsc-6832-6c27717ec9f1/"
+      }
+    },
+    "default": "own-dsc-6832"
+  },
+  "reel-076": {
+    "reel": "1964, 7",
+    "versions": {
+      "own-dsc-6833": {
+        "kind": "own",
+        "source": "1964\\7\\DSC_6833.MOV",
+        "note": null,
+        "hash": "28c1aaef472d",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 232.732,
+        "bytes": 216078172,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-076/own-dsc-6833-28c1aaef472d/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-076/own-dsc-6833-28c1aaef472d/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-076/own-dsc-6833-28c1aaef472d/poster.jpg",
+        "key": "films/reel-076/own-dsc-6833-28c1aaef472d/"
+      }
+    },
+    "default": "own-dsc-6833"
+  },
+  "reel-077": {
+    "reel": "1965, 1",
+    "versions": {
+      "hd-render": {
+        "kind": "hd-render",
+        "source": "HD Renders\\1965, 1 (HD).m2v",
+        "note": null,
+        "hash": "28d277088633",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 229.463,
+        "bytes": 185243571,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-077/hd-render-28d277088633/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-077/hd-render-28d277088633/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-077/hd-render-28d277088633/poster.jpg",
+        "key": "films/reel-077/hd-render-28d277088633/"
+      }
+    },
+    "default": "hd-render"
+  },
+  "reel-078": {
+    "reel": "1966, 1",
+    "versions": {
+      "own-dsc-6814": {
+        "kind": "own",
+        "source": "1966\\1\\DSC_6814.MOV",
+        "note": null,
+        "hash": "6706d3483cc0",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 195.495,
+        "bytes": 169428563,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-078/own-dsc-6814-6706d3483cc0/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-078/own-dsc-6814-6706d3483cc0/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-078/own-dsc-6814-6706d3483cc0/poster.jpg",
+        "key": "films/reel-078/own-dsc-6814-6706d3483cc0/"
+      }
+    },
+    "default": "own-dsc-6814"
+  },
+  "reel-079": {
+    "reel": "1967, 1",
+    "versions": {
+      "own-dsc-6546": {
+        "kind": "own",
+        "source": "1967\\1\\DSC_6546.MOV",
+        "note": null,
+        "hash": "4d5a96c6dfff",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 238.438,
+        "bytes": 191892871,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-079/own-dsc-6546-4d5a96c6dfff/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-079/own-dsc-6546-4d5a96c6dfff/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-079/own-dsc-6546-4d5a96c6dfff/poster.jpg",
+        "key": "films/reel-079/own-dsc-6546-4d5a96c6dfff/"
+      }
+    },
+    "default": "own-dsc-6546"
+  },
+  "reel-080": {
+    "reel": "1967, 2",
+    "versions": {
+      "own-dsc-6819": {
+        "kind": "own",
+        "source": "1967\\2\\DSC_6819.MOV",
+        "note": null,
+        "hash": "f42613716e77",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 212.612,
+        "bytes": 149108485,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-080/own-dsc-6819-f42613716e77/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-080/own-dsc-6819-f42613716e77/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-080/own-dsc-6819-f42613716e77/poster.jpg",
+        "key": "films/reel-080/own-dsc-6819-f42613716e77/"
+      }
+    },
+    "default": "own-dsc-6819"
+  },
+  "reel-081": {
+    "reel": "1969, 1",
+    "versions": {
+      "own-dsc-6815": {
+        "kind": "own",
+        "source": "1969\\1\\DSC_6815.MOV",
+        "note": null,
+        "hash": "69e63765f8cf",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 222.322,
+        "bytes": 181227411,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-081/own-dsc-6815-69e63765f8cf/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-081/own-dsc-6815-69e63765f8cf/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-081/own-dsc-6815-69e63765f8cf/poster.jpg",
+        "key": "films/reel-081/own-dsc-6815-69e63765f8cf/"
+      }
+    },
+    "default": "own-dsc-6815"
+  },
+  "reel-082": {
+    "reel": "1969, 2",
+    "versions": {
+      "own-dsc-6820": {
+        "kind": "own",
+        "source": "1969\\2\\DSC_6820.MOV",
+        "note": null,
+        "hash": "e4a678393127",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 210.51,
+        "bytes": 175269336,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-082/own-dsc-6820-e4a678393127/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-082/own-dsc-6820-e4a678393127/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-082/own-dsc-6820-e4a678393127/poster.jpg",
+        "key": "films/reel-082/own-dsc-6820-e4a678393127/"
+      }
+    },
+    "default": "own-dsc-6820"
+  },
+  "reel-083": {
+    "reel": "1969, 3",
+    "versions": {
+      "own-dsc-6821": {
+        "kind": "own",
+        "source": "1969\\3\\DSC_6821.MOV",
+        "note": null,
+        "hash": "676183728725",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 213.814,
+        "bytes": 141489994,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-083/own-dsc-6821-676183728725/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-083/own-dsc-6821-676183728725/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-083/own-dsc-6821-676183728725/poster.jpg",
+        "key": "films/reel-083/own-dsc-6821-676183728725/"
+      }
+    },
+    "default": "own-dsc-6821"
+  },
+  "reel-084": {
+    "reel": "1970, 1",
+    "versions": {
+      "own-dsc-6823": {
+        "kind": "own",
+        "source": "1970\\1\\DSC_6823.MOV",
+        "note": null,
+        "hash": "64e8830e4ea6",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 215.115,
+        "bytes": 82799370,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-084/own-dsc-6823-64e8830e4ea6/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-084/own-dsc-6823-64e8830e4ea6/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-084/own-dsc-6823-64e8830e4ea6/poster.jpg",
+        "key": "films/reel-084/own-dsc-6823-64e8830e4ea6/"
+      }
+    },
+    "default": "own-dsc-6823"
+  },
+  "reel-085": {
+    "reel": "1970, 2",
+    "versions": {
+      "own-dsc-6450": {
+        "kind": "own",
+        "source": "1970\\2\\DSC_6450.MOV",
+        "note": null,
+        "hash": "762d5ce61006",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.009,
+        "bytes": 202752988,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-085/own-dsc-6450-762d5ce61006/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-085/own-dsc-6450-762d5ce61006/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-085/own-dsc-6450-762d5ce61006/poster.jpg",
+        "key": "films/reel-085/own-dsc-6450-762d5ce61006/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1970, 2 - 2343086-39.mp4",
+        "note": null,
+        "hash": "c30f9cfb2d09",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 247.882,
+        "bytes": 188254089,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-085/legacybox-c30f9cfb2d09/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-085/legacybox-c30f9cfb2d09/poster.jpg",
+        "key": "films/reel-085/legacybox-c30f9cfb2d09/"
+      },
+      "own-dsc-6449": {
+        "kind": "own",
+        "source": "1970\\2\\DSC_6449.MOV",
+        "note": null,
+        "hash": "4a46a22fd5dd",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 203.403,
+        "bytes": 159736872,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-085/own-dsc-6449-4a46a22fd5dd/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-085/own-dsc-6449-4a46a22fd5dd/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-085/own-dsc-6449-4a46a22fd5dd/poster.jpg",
+        "key": "films/reel-085/own-dsc-6449-4a46a22fd5dd/"
+      }
+    },
+    "default": "own-dsc-6450"
+  },
+  "reel-086": {
+    "reel": "1971, 1",
+    "versions": {
+      "own-dsc-6448": {
+        "kind": "own",
+        "source": "1971\\1\\DSC_6448.MOV",
+        "note": null,
+        "hash": "c252e5c6ff65",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 208.708,
+        "bytes": 211604758,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-086/own-dsc-6448-c252e5c6ff65/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-086/own-dsc-6448-c252e5c6ff65/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-086/own-dsc-6448-c252e5c6ff65/poster.jpg",
+        "key": "films/reel-086/own-dsc-6448-c252e5c6ff65/"
+      }
+    },
+    "default": "own-dsc-6448"
+  },
+  "reel-087": {
+    "reel": "1971, 3",
+    "versions": {
+      "own-dsc-6533": {
+        "kind": "own",
+        "source": "1971\\3\\DSC_6533.MOV",
+        "note": null,
+        "hash": "e9eca42d674f",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 208.809,
+        "bytes": 161623052,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6533-e9eca42d674f/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6533-e9eca42d674f/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6533-e9eca42d674f/poster.jpg",
+        "key": "films/reel-087/own-dsc-6533-e9eca42d674f/"
+      },
+      "own-dsc-6530": {
+        "kind": "own",
+        "source": "1971\\3\\DSC_6530.MOV",
+        "note": null,
+        "hash": "01d56827c341",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 215.115,
+        "bytes": 160458199,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6530-01d56827c341/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6530-01d56827c341/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6530-01d56827c341/poster.jpg",
+        "key": "films/reel-087/own-dsc-6530-01d56827c341/"
+      },
+      "own-dsc-6531": {
+        "kind": "own",
+        "source": "1971\\3\\DSC_6531.MOV",
+        "note": null,
+        "hash": "c474a5657b12",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 216.917,
+        "bytes": 136479021,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6531-c474a5657b12/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6531-c474a5657b12/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-087/own-dsc-6531-c474a5657b12/poster.jpg",
+        "key": "films/reel-087/own-dsc-6531-c474a5657b12/"
+      }
+    },
+    "default": "own-dsc-6533"
+  },
+  "reel-088": {
+    "reel": "1971, 4",
+    "versions": {
+      "own-dsc-6538": {
+        "kind": "own",
+        "source": "1971\\4\\DSC_6538.MOV",
+        "note": null,
+        "hash": "528a975a5f3d",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 213.613,
+        "bytes": 183423855,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-088/own-dsc-6538-528a975a5f3d/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-088/own-dsc-6538-528a975a5f3d/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-088/own-dsc-6538-528a975a5f3d/poster.jpg",
+        "key": "films/reel-088/own-dsc-6538-528a975a5f3d/"
+      },
+      "own-dsc-6528": {
+        "kind": "own",
+        "source": "1971\\4\\DSC_6528.MOV",
+        "note": null,
+        "hash": "edf1a0e7e9c8",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 216.016,
+        "bytes": 155015680,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-088/own-dsc-6528-edf1a0e7e9c8/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-088/own-dsc-6528-edf1a0e7e9c8/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-088/own-dsc-6528-edf1a0e7e9c8/poster.jpg",
+        "key": "films/reel-088/own-dsc-6528-edf1a0e7e9c8/"
+      }
+    },
+    "default": "own-dsc-6538"
+  },
+  "reel-089": {
+    "reel": "1971, 5",
+    "versions": {
+      "own-dsc-6558": {
+        "kind": "own",
+        "source": "1971\\5\\DSC_6558.MOV",
+        "note": null,
+        "hash": "7485e3092f54",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 221.822,
+        "bytes": 181676437,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-089/own-dsc-6558-7485e3092f54/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-089/own-dsc-6558-7485e3092f54/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-089/own-dsc-6558-7485e3092f54/poster.jpg",
+        "key": "films/reel-089/own-dsc-6558-7485e3092f54/"
+      }
+    },
+    "default": "own-dsc-6558"
+  },
+  "reel-090": {
+    "reel": "1971, 6",
+    "versions": {
+      "own-dsc-6824": {
+        "kind": "own",
+        "source": "1971\\6\\DSC_6824.MOV",
+        "note": null,
+        "hash": "e1ec300b25e3",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 213.513,
+        "bytes": 142325797,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-090/own-dsc-6824-e1ec300b25e3/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-090/own-dsc-6824-e1ec300b25e3/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-090/own-dsc-6824-e1ec300b25e3/poster.jpg",
+        "key": "films/reel-090/own-dsc-6824-e1ec300b25e3/"
+      }
+    },
+    "default": "own-dsc-6824"
+  },
+  "reel-091": {
+    "reel": "1972, 1",
+    "versions": {
+      "own-dsc-6817": {
+        "kind": "own",
+        "source": "1972\\1\\DSC_6817.MOV",
+        "note": null,
+        "hash": "2050a16b95b2",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 210.811,
+        "bytes": 188633329,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-091/own-dsc-6817-2050a16b95b2/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-091/own-dsc-6817-2050a16b95b2/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-091/own-dsc-6817-2050a16b95b2/poster.jpg",
+        "key": "films/reel-091/own-dsc-6817-2050a16b95b2/"
+      },
+      "own-dsc-6816": {
+        "kind": "own",
+        "source": "1972\\1\\DSC_6816.MOV",
+        "note": null,
+        "hash": "c510cb5e638c",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 214.915,
+        "bytes": 167548326,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-091/own-dsc-6816-c510cb5e638c/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-091/own-dsc-6816-c510cb5e638c/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-091/own-dsc-6816-c510cb5e638c/poster.jpg",
+        "key": "films/reel-091/own-dsc-6816-c510cb5e638c/"
+      }
+    },
+    "default": "own-dsc-6817"
+  },
+  "reel-092": {
+    "reel": "1973, 1",
+    "versions": {
+      "own-dsc-6352": {
+        "kind": "own",
+        "source": "1973\\1\\DSC_6352.MOV",
+        "note": null,
+        "hash": "e457d515fb91",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 280.58,
+        "bytes": 191641560,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6352-e457d515fb91/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6352-e457d515fb91/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6352-e457d515fb91/poster.jpg",
+        "key": "films/reel-092/own-dsc-6352-e457d515fb91/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1973, 1 - 2343086-40.mp4",
+        "note": null,
+        "hash": "6926ef3ff38d",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 102.412,
+        "bytes": 73899192,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/legacybox-6926ef3ff38d/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/legacybox-6926ef3ff38d/poster.jpg",
+        "key": "films/reel-092/legacybox-6926ef3ff38d/"
+      },
+      "own-dsc-6348": {
+        "kind": "own",
+        "source": "1973\\1\\DSC_6348.MOV",
+        "note": null,
+        "hash": "d9edcf7dfb68",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 270.67,
+        "bytes": 186643714,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6348-d9edcf7dfb68/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6348-d9edcf7dfb68/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6348-d9edcf7dfb68/poster.jpg",
+        "key": "films/reel-092/own-dsc-6348-d9edcf7dfb68/"
+      },
+      "own-dsc-6353": {
+        "kind": "own",
+        "source": "1973\\1\\DSC_6353.MOV",
+        "note": null,
+        "hash": "73bb5bbe12c1",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 132.833,
+        "bytes": 108666045,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6353-73bb5bbe12c1/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6353-73bb5bbe12c1/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6353-73bb5bbe12c1/poster.jpg",
+        "key": "films/reel-092/own-dsc-6353-73bb5bbe12c1/"
+      },
+      "own-dsc-6409": {
+        "kind": "own",
+        "source": "1973\\1\\DSC_6409.MOV",
+        "note": null,
+        "hash": "f3779c8792b9",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 103.603,
+        "bytes": 88685277,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6409-f3779c8792b9/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6409-f3779c8792b9/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6409-f3779c8792b9/poster.jpg",
+        "key": "films/reel-092/own-dsc-6409-f3779c8792b9/"
+      },
+      "own-dsc-6412": {
+        "kind": "own",
+        "source": "1973\\1\\DSC_6412.MOV",
+        "note": null,
+        "hash": "db9e341768f1",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 102.202,
+        "bytes": 82157667,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6412-db9e341768f1/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6412-db9e341768f1/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6412-db9e341768f1/poster.jpg",
+        "key": "films/reel-092/own-dsc-6412-db9e341768f1/"
+      },
+      "own-dsc-6415": {
+        "kind": "own",
+        "source": "1973\\1\\DSC_6415.MOV",
+        "note": null,
+        "hash": "6558798504fe",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 141.942,
+        "bytes": 113292874,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6415-6558798504fe/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6415-6558798504fe/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6415-6558798504fe/poster.jpg",
+        "key": "films/reel-092/own-dsc-6415-6558798504fe/"
+      },
+      "own-dsc-6416": {
+        "kind": "own",
+        "source": "1973\\1\\DSC_6416.MOV",
+        "note": null,
+        "hash": "150c6e5f55c2",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 90.19,
+        "bytes": 79063893,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6416-150c6e5f55c2/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6416-150c6e5f55c2/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-092/own-dsc-6416-150c6e5f55c2/poster.jpg",
+        "key": "films/reel-092/own-dsc-6416-150c6e5f55c2/"
+      }
+    },
+    "default": "own-dsc-6352"
+  },
+  "reel-093": {
+    "reel": "1973, 2",
+    "versions": {
+      "own-dsc-6825": {
+        "kind": "own",
+        "source": "1973\\2\\DSC_6825.MOV",
+        "note": null,
+        "hash": "84ea99e8666d",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 213.914,
+        "bytes": 155830451,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-093/own-dsc-6825-84ea99e8666d/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-093/own-dsc-6825-84ea99e8666d/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-093/own-dsc-6825-84ea99e8666d/poster.jpg",
+        "key": "films/reel-093/own-dsc-6825-84ea99e8666d/"
+      },
+      "legacybox": {
+        "kind": "legacybox",
+        "source": "1973, 2 (Part 2) - 2343086-38.mp4",
+        "note": "Legacybox received part 2 only",
+        "hash": "1877fb4936f6",
+        "width": 640,
+        "height": 480,
+        "fps": 17,
+        "duration": 120.647,
+        "bytes": 37019364,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-093/legacybox-1877fb4936f6/480.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-093/legacybox-1877fb4936f6/poster.jpg",
+        "key": "films/reel-093/legacybox-1877fb4936f6/"
+      }
+    },
+    "default": "own-dsc-6825"
+  },
+  "reel-094": {
+    "reel": "1975, 1",
+    "versions": {
+      "own-dsc-6818": {
+        "kind": "own",
+        "source": "1975\\1\\DSC_6818.MOV",
+        "note": null,
+        "hash": "07c0d527a9a0",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 112.012,
+        "bytes": 83760287,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-094/own-dsc-6818-07c0d527a9a0/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-094/own-dsc-6818-07c0d527a9a0/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-094/own-dsc-6818-07c0d527a9a0/poster.jpg",
+        "key": "films/reel-094/own-dsc-6818-07c0d527a9a0/"
+      }
+    },
+    "default": "own-dsc-6818"
+  },
+  "reel-095": {
+    "reel": "1976, 1",
+    "versions": {
+      "own-dsc-6830": {
+        "kind": "own",
+        "source": "1976\\1\\DSC_6830.MOV",
+        "note": null,
+        "hash": "c5e522dd4570",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 225.826,
+        "bytes": 210055042,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-095/own-dsc-6830-c5e522dd4570/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-095/own-dsc-6830-c5e522dd4570/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-095/own-dsc-6830-c5e522dd4570/poster.jpg",
+        "key": "films/reel-095/own-dsc-6830-c5e522dd4570/"
+      }
+    },
+    "default": "own-dsc-6830"
+  },
+  "reel-096": {
+    "reel": "1977, 1",
+    "versions": {
+      "own-dsc-6826": {
+        "kind": "own",
+        "source": "1977\\1\\DSC_6826.MOV",
+        "note": null,
+        "hash": "013d5758ddde",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 221.721,
+        "bytes": 164098377,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-096/own-dsc-6826-013d5758ddde/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-096/own-dsc-6826-013d5758ddde/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-096/own-dsc-6826-013d5758ddde/poster.jpg",
+        "key": "films/reel-096/own-dsc-6826-013d5758ddde/"
+      }
+    },
+    "default": "own-dsc-6826"
+  },
+  "reel-097": {
+    "reel": "1977, 2",
+    "versions": {
+      "own-dsc-6827": {
+        "kind": "own",
+        "source": "1977\\2\\DSC_6827.MOV",
+        "note": null,
+        "hash": "5bf05b92482b",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 237.337,
+        "bytes": 183910484,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-097/own-dsc-6827-5bf05b92482b/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-097/own-dsc-6827-5bf05b92482b/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-097/own-dsc-6827-5bf05b92482b/poster.jpg",
+        "key": "films/reel-097/own-dsc-6827-5bf05b92482b/"
+      }
+    },
+    "default": "own-dsc-6827"
+  },
+  "reel-098": {
+    "reel": "1977, 3",
+    "versions": {
+      "own-dsc-6828": {
+        "kind": "own",
+        "source": "1977\\3\\DSC_6828.MOV",
+        "note": null,
+        "hash": "0c68039ba91a",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 227.928,
+        "bytes": 176524027,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-098/own-dsc-6828-0c68039ba91a/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-098/own-dsc-6828-0c68039ba91a/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-098/own-dsc-6828-0c68039ba91a/poster.jpg",
+        "key": "films/reel-098/own-dsc-6828-0c68039ba91a/"
+      }
+    },
+    "default": "own-dsc-6828"
+  },
+  "reel-099": {
+    "reel": "1977, 4",
+    "versions": {
+      "own-dsc-6835": {
+        "kind": "own",
+        "source": "1977\\4\\DSC_6835.MOV",
+        "note": null,
+        "hash": "67e85f2fc158",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 109.91,
+        "bytes": 76674293,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-099/own-dsc-6835-67e85f2fc158/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-099/own-dsc-6835-67e85f2fc158/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-099/own-dsc-6835-67e85f2fc158/poster.jpg",
+        "key": "films/reel-099/own-dsc-6835-67e85f2fc158/"
+      }
+    },
+    "default": "own-dsc-6835"
+  },
+  "reel-100": {
+    "reel": "1977, 5",
+    "versions": {
+      "own-dsc-6541": {
+        "kind": "own",
+        "source": "1977\\5\\DSC_6541.MOV",
+        "note": null,
+        "hash": "35d72f9eca41",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 188.288,
+        "bytes": 106409962,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-100/own-dsc-6541-35d72f9eca41/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-100/own-dsc-6541-35d72f9eca41/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-100/own-dsc-6541-35d72f9eca41/poster.jpg",
+        "key": "films/reel-100/own-dsc-6541-35d72f9eca41/"
+      }
+    },
+    "default": "own-dsc-6541"
+  },
+  "reel-101": {
+    "reel": "1978, 2",
+    "versions": {
+      "own-dsc-6547": {
+        "kind": "own",
+        "source": "1978\\2\\DSC_6547.MOV",
+        "note": null,
+        "hash": "0d58fa9a9e50",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 223.724,
+        "bytes": 174908778,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-101/own-dsc-6547-0d58fa9a9e50/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-101/own-dsc-6547-0d58fa9a9e50/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-101/own-dsc-6547-0d58fa9a9e50/poster.jpg",
+        "key": "films/reel-101/own-dsc-6547-0d58fa9a9e50/"
+      }
+    },
+    "default": "own-dsc-6547"
+  },
+  "reel-102": {
+    "reel": "1978, 3",
+    "versions": {
+      "own-dsc-6848": {
+        "kind": "own",
+        "source": "1978\\3\\DSC_6848.MOV",
+        "note": null,
+        "hash": "fb3832f765a6",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 227.928,
+        "bytes": 167354862,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-102/own-dsc-6848-fb3832f765a6/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-102/own-dsc-6848-fb3832f765a6/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-102/own-dsc-6848-fb3832f765a6/poster.jpg",
+        "key": "films/reel-102/own-dsc-6848-fb3832f765a6/"
+      },
+      "own-dsc-6836": {
+        "kind": "own",
+        "source": "1978\\3\\DSC_6836.MOV",
+        "note": null,
+        "hash": "d8cd5ef239a6",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 220.52,
+        "bytes": 172903468,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-102/own-dsc-6836-d8cd5ef239a6/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-102/own-dsc-6836-d8cd5ef239a6/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-102/own-dsc-6836-d8cd5ef239a6/poster.jpg",
+        "key": "films/reel-102/own-dsc-6836-d8cd5ef239a6/"
+      }
+    },
+    "default": "own-dsc-6848"
+  },
+  "reel-103": {
+    "reel": "1980, 1",
+    "versions": {
+      "own-dsc-6543": {
+        "kind": "own",
+        "source": "1980\\1\\DSC_6543.MOV",
+        "note": null,
+        "hash": "0da299ec3bf6",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 218.218,
+        "bytes": 182242975,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-103/own-dsc-6543-0da299ec3bf6/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-103/own-dsc-6543-0da299ec3bf6/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-103/own-dsc-6543-0da299ec3bf6/poster.jpg",
+        "key": "films/reel-103/own-dsc-6543-0da299ec3bf6/"
+      },
+      "own-dsc-6849": {
+        "kind": "own",
+        "source": "1980\\1\\DSC_6849.MOV",
+        "note": null,
+        "hash": "034724904d3d",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 209.309,
+        "bytes": 193039707,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-103/own-dsc-6849-034724904d3d/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-103/own-dsc-6849-034724904d3d/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-103/own-dsc-6849-034724904d3d/poster.jpg",
+        "key": "films/reel-103/own-dsc-6849-034724904d3d/"
+      }
+    },
+    "default": "own-dsc-6543"
+  },
+  "reel-104": {
+    "reel": "1986, 1",
+    "versions": {
+      "own-dsc-6382": {
+        "kind": "own",
+        "source": "1986\\1\\DSC_6382.MOV",
+        "note": null,
+        "hash": "828ac1f9d64e",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 229.529,
+        "bytes": 207763681,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-104/own-dsc-6382-828ac1f9d64e/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-104/own-dsc-6382-828ac1f9d64e/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-104/own-dsc-6382-828ac1f9d64e/poster.jpg",
+        "key": "films/reel-104/own-dsc-6382-828ac1f9d64e/"
+      },
+      "own-dsc-6440": {
+        "kind": "own",
+        "source": "1986\\1\\DSC_6440.MOV",
+        "note": null,
+        "hash": "95d4c7d5816a",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 221.521,
+        "bytes": 200317264,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-104/own-dsc-6440-95d4c7d5816a/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-104/own-dsc-6440-95d4c7d5816a/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-104/own-dsc-6440-95d4c7d5816a/poster.jpg",
+        "key": "films/reel-104/own-dsc-6440-95d4c7d5816a/"
+      }
+    },
+    "default": "own-dsc-6382"
+  },
+  "reel-105": {
+    "reel": "1986, 2",
+    "versions": {
+      "own-dsc-6544": {
+        "kind": "own",
+        "source": "1986\\2\\DSC_6544.MOV",
+        "note": null,
+        "hash": "9acd557b8b3e",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 222.522,
+        "bytes": 241705834,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-105/own-dsc-6544-9acd557b8b3e/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-105/own-dsc-6544-9acd557b8b3e/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-105/own-dsc-6544-9acd557b8b3e/poster.jpg",
+        "key": "films/reel-105/own-dsc-6544-9acd557b8b3e/"
+      },
+      "own-dsc-6850": {
+        "kind": "own",
+        "source": "1986\\2\\DSC_6850.MOV",
+        "note": null,
+        "hash": "5d022628a258",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 221.221,
+        "bytes": 235965255,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-105/own-dsc-6850-5d022628a258/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-105/own-dsc-6850-5d022628a258/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-105/own-dsc-6850-5d022628a258/poster.jpg",
+        "key": "films/reel-105/own-dsc-6850-5d022628a258/"
+      }
+    },
+    "default": "own-dsc-6544"
+  },
+  "reel-106": {
+    "reel": "1986, 3",
+    "versions": {
+      "own-dsc-6837": {
+        "kind": "own",
+        "source": "1986\\3\\DSC_6837.MOV",
+        "note": null,
+        "hash": "f686321bbba5",
+        "width": 1280,
+        "height": 960,
+        "fps": 29.97,
+        "duration": 219.519,
+        "bytes": 160432244,
+        "files": {
+          "480": "https://iiif.austinlallison.com/films/reel-106/own-dsc-6837-f686321bbba5/480.mp4",
+          "960": "https://iiif.austinlallison.com/films/reel-106/own-dsc-6837-f686321bbba5/960.mp4"
+        },
+        "poster": "https://iiif.austinlallison.com/films/reel-106/own-dsc-6837-f686321bbba5/poster.jpg",
+        "key": "films/reel-106/own-dsc-6837-f686321bbba5/"
+      }
+    },
+    "default": "own-dsc-6837"
+  }
+}

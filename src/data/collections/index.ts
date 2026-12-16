@@ -140,13 +140,15 @@ import { COLLECTION as THOMAS_FAMILY } from './thomas-family';
 import { COLLECTION as MCKINSTRY_FAMILY } from './mckinstry-family';
 import { COLLECTION as ALLISON_FAMILY } from './allison-family';
 import { COLLECTION as INGLE_FAMILY } from './ingle-family';
+import { COLLECTION as ALLISON_FILMS } from './allison-family-film-archive';
 
 const REGISTERED: Collection[] = [
   SWANN_FAMILY,
   THOMAS_FAMILY,
   MCKINSTRY_FAMILY,
   ALLISON_FAMILY,
-  INGLE_FAMILY
+  INGLE_FAMILY,
+  ALLISON_FILMS,
 ];
 
 /** Every collection as written, private material and all. */
@@ -741,7 +743,7 @@ const resolveItem = (c: Collection, i: Item, how: How): ResolvedItem => {
     return {
       ...i,
       collection: c.slug,
-      kind: i.kind ?? 'photograph',
+      kind: i.kind ?? (i.film ? 'film' : 'photograph'),
       faces,
       private: how.whole,
       depictSource: how.depictSource ?? (i.depicts ?? []).map((_, n) => n),
