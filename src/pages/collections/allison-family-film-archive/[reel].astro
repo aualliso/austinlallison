@@ -12,15 +12,19 @@
 // build stops below and says so.
 //
 // WHAT IS ON IT
-//   THE SCREEN. The film on the collection's dark ground, as large as the
-//   window allows. The browser's own player: play, scrub, volume and full
-//   screen work as people expect on every device, and nothing has to be
-//   kept up here.
+//   THE PLAYER (2026-12). The film on the collection's dark ground, as large
+//   as the window allows, with the site's own controls: a play button, a
+//   scrubber and clock, a speed button, full screen with the reel's title
+//   and the transfer switch in it, and keys (Space, F, the arrows, comma and
+//   full stop). They are drawn over the browser's own video, which is
+//   served with its controls on and keeps them if the script never runs.
+//   On an iPhone full screen is the phone's own; Safari allows no other.
+//   TRUE SPEED. The 2013 transfers run about 15% fast; the speed button can
+//   play them at the pace the film was shot, without changing the files.
 //   THE TRANSFERS. Where a reel was transferred more than once - Austin's
 //   own 2013 transfer, a Legacybox scan - a switch changes between them and
-//   keeps your place: the time carries across in proportion, since the
-//   transfers do not run at the same speed. ?transfer=legacybox in the
-//   address opens on that one.
+//   keeps your place, carrying the time across by the same 15%.
+//   ?transfer=legacybox in the address opens on that one.
 //   THE RUNG. A narrow screen, or one asking to save data, gets the 480
 //   file; anything else the 960. Without JavaScript, the 960.
 //   THE RECORD. Harold Lamar Allison's title as he wrote it, the reel's
@@ -92,6 +96,14 @@ const tech = (t: (typeof film.transfers)[number]) =>
   `${t.width} \u00d7 ${t.height}, ${fps(t.fps)} frames a second, ${formatRuntime(t.duration)}`;
 const summary = (t: (typeof film.transfers)[number]) => `${t.label} \u00b7 ${formatRuntime(t.duration)}`;
 const srcOf = (t: (typeof film.transfers)[number]) => t.src960 ?? t.src480;
+/** 944.4 -> '15:44', as the player's clock shows it before the script runs. */
+const clock = (s: number) => {
+  const t = Math.floor(s);
+  const h = Math.floor(t / 3600);
+  const m = Math.floor((t % 3600) / 60);
+  const r = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+};
 
 const dateText = item.date.display.replace(/^\[|\]$/g, '');
 const rights = RIGHTS[item.rights.status];
@@ -164,46 +176,83 @@ const LINK = 'text-caprock hover:underline';
             <p>This reel is private, and private films cannot be played on the site yet.</p>
           </div>
         ) : (
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            poster={first.poster ?? undefined}
-            width={first.width}
-            height={first.height}
-            src={srcOf(first)!}
-            data-video
-          >
-            <a href={srcOf(first)!}>Download the film</a>
-          </video>
+          <div class="player" data-player data-kind={first.kind} data-fps={first.fps} data-duration={first.duration}>
+            <div class="frame">
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster={first.poster ?? undefined}
+                width={first.width}
+                height={first.height}
+                src={srcOf(first)!}
+                data-video
+              >
+                <a href={srcOf(first)!}>Download the film</a>
+              </video>
+              {/* Shown only in full screen: which reel this is. */}
+              <div class="fs-head" aria-hidden="true">
+                <span class="fs-no">Reel {reelNo} &middot; {dateText}</span>
+                <span class="fs-title">{inscribed ? item.title : `Reel ${reelNo}`}</span>
+              </div>
+              <button type="button" class="big" aria-label="Play" hidden data-big>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" /></svg>
+              </button>
+            </div>
+
+            <div class="bar" hidden data-bar>
+              <input
+                type="range"
+                class="seek"
+                min="0"
+                max={first.duration.toFixed(2)}
+                step="0.1"
+                value="0"
+                aria-label="Position in the film"
+                data-seek
+              />
+              <div class="ctl-row">
+                <button type="button" class="pp" aria-label="Play" data-pp>
+                  <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" /></svg>
+                  <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" fill="currentColor" /><rect x="9.5" y="2.5" width="3" height="11" fill="currentColor" /></svg>
+                </button>
+                <span class="clock" data-clock>0:00 <span class="clock-of">/ {clock(first.duration)}</span></span>
+                <span class="grow"></span>
+                {film.transfers.length > 1 && (
+                  <div class="seg" role="group" aria-label="Transfer">
+                    {film.transfers.map((t) => (
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        aria-pressed={t.isDefault ? 'true' : 'false'}
+                        data-transfer={t.id}
+                        data-kind={t.kind}
+                        data-src960={t.src960 ?? ''}
+                        data-src480={t.src480 ?? ''}
+                        data-poster={t.poster ?? ''}
+                        data-duration={t.duration}
+                        data-fps={t.fps}
+                        data-w={t.width}
+                        data-h={t.height}
+                        data-summary={summary(t)}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <button type="button" class="ctl ctl-speed" aria-label="Speed: as transferred" title="Speed" data-speed>1&times;</button>
+                <button type="button" class="ctl" aria-label="Full screen" title="Full screen (F)" data-fs>
+                  <svg class="i-fs" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" /></svg>
+                  <svg class="i-unfs" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
         )}
       </div>
-
-      {!film.private && film.transfers.length > 1 && (
-        <div class="switch" data-js-only>
-          <span class="switch-k" id="transfer-k">Transfer</span>
-          <div class="seg" role="group" aria-labelledby="transfer-k">
-            {film.transfers.map((t) => (
-              <button
-                type="button"
-                class="seg-btn"
-                aria-pressed={t.isDefault ? 'true' : 'false'}
-                data-transfer={t.id}
-                data-src960={t.src960 ?? ''}
-                data-src480={t.src480 ?? ''}
-                data-poster={t.poster ?? ''}
-                data-duration={t.duration}
-                data-w={t.width}
-                data-h={t.height}
-                data-summary={summary(t)}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
       <p class="now" aria-live="polite" data-now>{summary(first)}</p>
+      {!film.private && <p class="keys" data-js-only aria-hidden="true">Space play &middot; F full screen &middot; &larr; &rarr; five seconds &middot; , . one frame</p>}
     </section>
 
     <div class="record">
@@ -390,26 +439,56 @@ const LINK = 'text-caprock hover:underline';
     text-transform: uppercase;
   }
 
-  /* The film, as large as the window allows with the title above it and
-     the switch below it in view. Width follows height, so nothing is
-     squashed. */
+  /* THE PLAYER (2026-12). The film on its dark ground, as large as the
+     window allows with the title above and the controls below in view.
+     Width follows height, so nothing is squashed.
+
+     The controls are the site's own, drawn over the browser's video. The
+     browser's player is still underneath: the page is SERVED with its
+     controls, and the script takes them away only once its own are wired,
+     so without JavaScript - or if the script fails - the film plays as it
+     always did. On an iPhone, full screen is the phone's own (Safari allows
+     nothing else there); everywhere else it is this player, title and
+     transfer switch included.
+
+     The bar starts [hidden] and the script reveals it. Anything here that
+     sets `display` on an element the hidden attribute controls would beat
+     the browser's [hidden] rule - the bug this project has hit three times -
+     so the rule below puts [hidden] back on top. */
+  .player [hidden] {
+    display: none !important;
+  }
   .screen {
     display: flex;
     justify-content: center;
     margin-top: clamp(1.25rem, 3vw, 1.9rem);
   }
-  .screen video,
+  .player {
+    display: inline-flex;
+    flex-direction: column;
+    max-width: 100%;
+    position: relative;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.45),
+      0 30px 56px -28px rgb(0 0 0 / 0.85);
+  }
+  .frame {
+    position: relative;
+    line-height: 0;
+    background: #000;
+  }
+  .frame video,
   .screen-off {
     display: block;
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: calc(100vh - var(--header-h, 5.5rem) - 8rem);
-    max-height: calc(100svh - var(--header-h, 5.5rem) - 8rem);
+    max-height: calc(100vh - var(--header-h, 5.5rem) - 11rem);
+    max-height: calc(100svh - var(--header-h, 5.5rem) - 11rem);
     background: #000;
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.45),
-      0 30px 56px -28px rgb(0 0 0 / 0.85);
+  }
+  .player.is-custom video {
+    cursor: pointer;
   }
   .screen-off {
     display: flex;
@@ -421,33 +500,201 @@ const LINK = 'text-caprock hover:underline';
     text-align: center;
     color: var(--m-quiet, #b3ab9c);
     font-style: italic;
+    line-height: 1.5;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.45),
+      0 30px 56px -28px rgb(0 0 0 / 0.85);
   }
 
-  .switch {
+  /* The large play button, until the film first plays. */
+  .big {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(3.5rem, 9vw, 4.75rem);
+    height: clamp(3.5rem, 9vw, 4.75rem);
+    margin: 0;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 50%;
+    background: rgb(239 232 218 / 0.92);
+    color: var(--m-ground, #26221d);
+    cursor: pointer;
+    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.8);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .big svg {
+    width: 38%;
+    height: 38%;
+    margin-left: 8%;
+  }
+  .big:hover {
+    background: var(--m-ink, #efe8da);
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  /* THE BAR, under the picture. width 0 + min-width 100%: the bar takes
+     the picture's width and never widens it. */
+  .bar {
+    width: 0;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 0.55rem 0.85rem 0.7rem;
+    background: rgb(0 0 0 / 0.38);
+    color: var(--m-ink, #efe8da);
+    transition: opacity 0.35s ease;
+  }
+  .ctl-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.35rem;
+  }
+  .grow {
+    flex: 1 1 0;
+  }
+  .pp {
+    flex: none;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 0.5rem 0.9rem;
-    margin-top: 1.1rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--m-ink, #efe8da);
+    color: var(--m-ground, #26221d);
+    cursor: pointer;
   }
-  .switch-k {
+  .pp svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .pp .i-pause,
+  .player.is-playing .pp .i-play {
+    display: none;
+  }
+  .player.is-playing .pp .i-pause {
+    display: block;
+  }
+  .clock {
+    font: 0.75rem/1.2 var(--mono);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .clock-of {
     color: var(--m-quiet, #b3ab9c);
-    font: 0.7rem/1.4 var(--mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
+  .ctl {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.6rem;
+    height: 2.6rem;
+    padding: 0 0.6rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--m-ink, #efe8da);
+    font: 500 0.72rem/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ctl svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .ctl:hover {
+    border-color: var(--m-rule, #b8957c);
+  }
+  .ctl .i-unfs,
+  .player.is-fs .ctl .i-fs {
+    display: none;
+  }
+  .player.is-fs .ctl .i-unfs {
+    display: block;
+  }
+
+  /* THE SCRUBBER. One range input, so it is a slider to a keyboard and a
+     screen reader with no extra work. Played and buffered are painted on
+     its track from two custom properties the script sets. */
+  .seek {
+    --p: 0%;
+    --b: 0%;
+    display: block;
+    width: 100%;
+    height: 1.25rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .seek::-webkit-slider-runnable-track {
+    height: 3px;
+    background: linear-gradient(
+      to right,
+      var(--m-ink, #efe8da) var(--p),
+      rgb(255 255 255 / 0.32) var(--p) var(--b),
+      rgb(255 255 255 / 0.14) var(--b)
+    );
+  }
+  .seek::-moz-range-track {
+    height: 3px;
+    background: linear-gradient(
+      to right,
+      var(--m-ink, #efe8da) var(--p),
+      rgb(255 255 255 / 0.32) var(--p) var(--b),
+      rgb(255 255 255 / 0.14) var(--b)
+    );
+  }
+  .seek::-webkit-slider-thumb {
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-top: calc(1.5px - 0.4rem);
+    border: 0;
+    border-radius: 50%;
+    background: var(--m-ink, #efe8da);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .seek::-moz-range-thumb {
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--m-ink, #efe8da);
+  }
+  .seek:focus {
+    outline: none;
+  }
+  .seek:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px var(--m-rule, #b8957c);
+  }
+  .seek:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px var(--m-rule, #b8957c);
+  }
+
+  /* The transfer switch, inside the bar so it is there in full screen too. */
   .seg {
     display: inline-flex;
     flex-wrap: wrap;
   }
   .seg-btn {
-    padding: 0.35rem 0.8rem;
+    height: 2.6rem;
+    padding: 0 0.8rem;
     border: 1px solid rgb(255 255 255 / 0.22);
     background: transparent;
     color: var(--m-ink, #efe8da);
     font: 500 0.7rem/1.2 var(--mono);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     cursor: pointer;
   }
@@ -464,17 +711,115 @@ const LINK = 'text-caprock hover:underline';
     border-color: var(--m-ink, #efe8da);
     color: var(--m-ground, #26221d);
   }
+  .pp:focus-visible,
+  .ctl:focus-visible,
+  .big:focus-visible,
   .seg-btn:focus-visible,
   .topline a:focus-visible {
     outline: 2px solid var(--m-rule, #b8957c);
     outline-offset: 2px;
   }
+  /* A phone: the controls tighten to fit. */
+  @media (max-width: 40rem) {
+    .seg-btn {
+      padding: 0 0.55rem;
+      letter-spacing: 0.06em;
+    }
+    .ctl {
+      min-width: 2.4rem;
+      padding: 0 0.45rem;
+    }
+  }
+
+  /* FULL SCREEN: the picture fills the screen, the reel's title fades in
+     along the top and the bar lies over the foot; both fade out while the
+     film plays and the pointer is still, and come back when it moves. */
+  .fs-head {
+    display: none;
+  }
+  .player.is-fs {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    background: #000;
+    box-shadow: none;
+  }
+  .player.is-fs .frame {
+    position: absolute;
+    inset: 0;
+  }
+  .player.is-fs video {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: contain;
+  }
+  .player.is-fs .fs-head {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.6rem 2.25rem 3.5rem;
+    background: linear-gradient(rgb(10 7 5 / 0.82), rgb(10 7 5 / 0));
+    color: var(--m-ink, #efe8da);
+    line-height: 1.2;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .fs-no {
+    color: var(--m-rule, #b8957c);
+    font: 0.72rem/1.4 var(--mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .fs-title {
+    max-width: 60rem;
+    font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .player.is-fs .bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 3.5rem 2.25rem 1.5rem;
+    background: linear-gradient(rgb(10 7 5 / 0), rgb(10 7 5 / 0.88));
+  }
+  .player.is-fs.is-idle .bar,
+  .player.is-fs.is-idle .fs-head {
+    opacity: 0;
+  }
+  .player.is-fs.is-idle,
+  .player.is-fs.is-idle video {
+    cursor: none;
+  }
+
   .now {
-    margin: 0.7rem 0 0;
+    margin: 0.75rem 0 0;
     text-align: center;
     color: var(--m-quiet, #b3ab9c);
     font: 0.7rem/1.5 var(--mono);
     letter-spacing: 0.08em;
+  }
+  .keys {
+    display: none;
+    margin: 0.3rem 0 0;
+    text-align: center;
+    color: var(--m-quiet, #b3ab9c);
+    font: 0.66rem/1.5 var(--mono);
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+  }
+  /* The keys only mean something with a keyboard and a pointer. */
+  @media (hover: hover) and (pointer: fine) {
+    .keys {
+      display: block;
+    }
   }
 
   .record {
@@ -530,8 +875,8 @@ const LINK = 'text-caprock hover:underline';
     }
     .topline,
     .screen,
-    .switch,
-    .now {
+    .now,
+    .keys {
       display: none;
     }
     .reel-no,
@@ -543,43 +888,258 @@ const LINK = 'text-caprock hover:underline';
 </style>
 
 <script>
-  // THE TRANSFER SWITCH AND THE RUNG.
+  // THE PLAYER.
   //
-  // Which file: the 480 on a narrow screen or when the browser asks to save
-  // data, otherwise the 960 - chosen when the page opens and again on each
-  // switch, never in the middle of playing.
+  // The browser's video does the playing; this draws the site's controls
+  // over it. It is served with the browser's controls on, and they come off
+  // only once these are wired - so a failure anywhere below leaves a film
+  // that still plays.
   //
-  // Switching keeps your place. The transfers do not run at the same speed
-  // (a 2013 transfer and a Legacybox scan of the same reel differ in length),
-  // so the time is carried across in PROPORTION to the two lengths, which
-  // lands on the same moment of the reel to within a second or two. Playing
-  // stays playing; paused stays paused.
+  // WHICH FILE. The 480 on a narrow screen or when the browser asks to save
+  // data, otherwise the 960 - chosen when the page opens and on each switch.
+  //
+  // SPEED. Austin's 2013 transfers run about 15% fast (measured against the
+  // Legacybox scans of the same reels: the median is 1.15). The speed button
+  // offers them "true speed", which plays them at 1/1.15 - the pace the film
+  // was shot - without touching the files. A Legacybox scan already runs at
+  // true speed, so it offers only 1x and half.
+  //
+  // SWITCHING TRANSFERS keeps your place. The two do not run at the same
+  // speed, so the time is carried across by that same 1.15, not by the
+  // ratio of their lengths: a Legacybox copy that holds only part of a reel
+  // would throw a ratio of lengths far out.
+  const FAST = 1.15;
+
+  type Kind = 'own' | 'hd-render' | 'legacybox';
+  const speedOf = (k: string) => (k === 'legacybox' ? 1 : FAST);
+
+  const clock = (s: number) => {
+    if (!Number.isFinite(s) || s < 0) s = 0;
+    const t = Math.floor(s);
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const r = String(t % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+  };
+  const spoken = (s: number) => {
+    const t = Math.floor(Math.max(0, s));
+    const m = Math.floor(t / 60);
+    const r = t % 60;
+    return m ? `${m} minute${m === 1 ? '' : 's'} ${r} second${r === 1 ? '' : 's'}` : `${r} second${r === 1 ? '' : 's'}`;
+  };
+
   function wire() {
     const root = document.querySelector<HTMLElement>('[data-film]');
     if (!root || root.dataset.wired) return;
     root.dataset.wired = '1';
     const ac = new AbortController();
+    const { signal } = ac;
     document.addEventListener('astro:before-swap', () => ac.abort(), { once: true });
 
+    const player = root.querySelector<HTMLElement>('[data-player]');
     const video = root.querySelector<HTMLVideoElement>('[data-video]');
-    if (!video) return;
-    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-transfer]'));
+    if (!player || !video) return;
+    signal.addEventListener('abort', () => video.pause());
+
+    const $ = <T extends Element>(sel: string) => player.querySelector<T>(sel);
+    const bar = $<HTMLElement>('[data-bar]');
+    const big = $<HTMLButtonElement>('[data-big]');
+    const seek = $<HTMLInputElement>('[data-seek]');
+    const pp = $<HTMLButtonElement>('[data-pp]');
+    const clk = $<HTMLElement>('[data-clock]');
+    const speedBtn = $<HTMLButtonElement>('[data-speed]');
+    const fsBtn = $<HTMLButtonElement>('[data-fs]');
+    const buttons = Array.from(player.querySelectorAll<HTMLButtonElement>('[data-transfer]'));
     const now = root.querySelector<HTMLElement>('[data-now]');
 
+    // The transfer now showing: kind, frame rate and length.
+    const state = {
+      kind: (player.dataset.kind ?? 'own') as Kind,
+      fps: Number(player.dataset.fps) || 30,
+      duration: Number(player.dataset.duration) || 0,
+    };
+    let current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') ?? null;
+
+    /* ---- Which file --------------------------------------------- */
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const small = () => window.matchMedia('(max-width: 40rem)').matches || conn?.saveData === true;
     const pick = (b: HTMLButtonElement) =>
       (small() && b.dataset.src480) || b.dataset.src960 || b.dataset.src480 || '';
 
-    let current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') ?? null;
+    /* ---- Speed --------------------------------------------------- */
+    type Mode = 'normal' | 'true' | 'half';
+    let mode: Mode = 'normal';
+    const modes = (): Mode[] => (state.kind === 'legacybox' ? ['normal', 'half'] : ['normal', 'true', 'half']);
+    const rateOf = (m: Mode) => (m === 'true' ? 1 / FAST : m === 'half' ? 0.5 : 1);
+    const applySpeed = () => {
+      if (!modes().includes(mode)) mode = 'normal';
+      const r = rateOf(mode);
+      video.defaultPlaybackRate = r;
+      video.playbackRate = r;
+      if (speedBtn) {
+        speedBtn.textContent = mode === 'true' ? 'True speed' : mode === 'half' ? '\u00bd\u00d7' : '1\u00d7';
+        speedBtn.setAttribute(
+          'aria-label',
+          mode === 'true'
+            ? 'Speed: true speed, the pace the film was shot'
+            : mode === 'half'
+              ? 'Speed: half'
+              : state.kind === 'legacybox'
+                ? 'Speed: normal'
+                : 'Speed: as transferred'
+        );
+        speedBtn.title =
+          state.kind === 'legacybox'
+            ? 'Speed'
+            : 'Speed: this transfer runs about 15% fast; "true speed" plays it at the pace the film was shot';
+      }
+    };
+    speedBtn?.addEventListener(
+      'click',
+      () => {
+        const list = modes();
+        mode = list[(list.indexOf(mode) + 1) % list.length];
+        applySpeed();
+      },
+      { signal }
+    );
 
+    /* ---- Clock and scrubber -------------------------------------- */
+    let dragging = false;
+    const total = () => (Number.isFinite(video.duration) && video.duration > 0 ? video.duration : state.duration);
+    const paint = () => {
+      const d = total();
+      const t = dragging && seek ? Number(seek.value) : video.currentTime;
+      if (clk) clk.innerHTML = `${clock(t)} <span class="clock-of">/ ${clock(d)}</span>`;
+      if (seek) {
+        if (!dragging) seek.value = String(t);
+        seek.max = String(d);
+        seek.setAttribute('aria-valuetext', `${spoken(t)} of ${spoken(d)}`);
+        let b = 0;
+        for (let i = 0; i < video.buffered.length; i++) {
+          if (video.buffered.start(i) <= t + 0.5) b = Math.max(b, video.buffered.end(i));
+        }
+        seek.style.setProperty('--p', `${d ? (t / d) * 100 : 0}%`);
+        seek.style.setProperty('--b', `${d ? (b / d) * 100 : 0}%`);
+      }
+    };
+    let raf = 0;
+    const loop = () => {
+      paint();
+      raf = video.paused ? 0 : requestAnimationFrame(loop);
+    };
+    signal.addEventListener('abort', () => raf && cancelAnimationFrame(raf));
+    if (seek) {
+      seek.addEventListener('pointerdown', () => (dragging = true), { signal });
+      seek.addEventListener(
+        'input',
+        () => {
+          video.currentTime = Number(seek.value);
+          paint();
+        },
+        { signal }
+      );
+      const done = () => {
+        dragging = false;
+        paint();
+      };
+      seek.addEventListener('change', done, { signal });
+      seek.addEventListener('pointerup', done, { signal });
+      seek.addEventListener('pointercancel', done, { signal });
+    }
+
+    /* ---- Play and pause ------------------------------------------ */
+    let started = false;
+    const toggle = () => {
+      if (video.paused || video.ended) video.play().catch(() => {});
+      else video.pause();
+    };
+    const sync = () => {
+      const playing = !video.paused && !video.ended;
+      player.classList.toggle('is-playing', playing);
+      pp?.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      if (playing) started = true;
+      if (big) big.hidden = started;
+      if (playing && !raf) raf = requestAnimationFrame(loop);
+      paint();
+      wake();
+    };
+    for (const ev of ['play', 'pause', 'ended']) video.addEventListener(ev, sync, { signal });
+    for (const ev of ['timeupdate', 'durationchange', 'progress', 'seeked', 'loadedmetadata']) {
+      video.addEventListener(ev, paint, { signal });
+    }
+    video.addEventListener('loadedmetadata', applySpeed, { signal });
+    pp?.addEventListener('click', toggle, { signal });
+    big?.addEventListener('click', toggle, { signal });
+    video.addEventListener('click', toggle, { signal });
+    video.addEventListener('dblclick', () => fullscreen(), { signal });
+
+    /* ---- Full screen --------------------------------------------- */
+    type FsEl = HTMLElement & { webkitRequestFullscreen?: () => void };
+    type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
+    type FsVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    const doc = document as FsDoc;
+    const el = player as FsEl;
+    const canOwn =
+      (typeof el.requestFullscreen === 'function' && document.fullscreenEnabled) ||
+      typeof el.webkitRequestFullscreen === 'function';
+    const isFs = () => (doc.fullscreenElement ?? doc.webkitFullscreenElement) === player;
+    function fullscreen() {
+      if (isFs()) {
+        if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+        else doc.webkitExitFullscreen?.();
+        return;
+      }
+      if (canOwn) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else el.webkitRequestFullscreen?.();
+      } else {
+        // An iPhone: the phone's own full screen, with its own controls.
+        (video as FsVideo).webkitEnterFullscreen?.();
+      }
+    }
+    const onFs = () => {
+      player.classList.toggle('is-fs', isFs());
+      fsBtn?.setAttribute('aria-label', isFs() ? 'Leave full screen' : 'Full screen');
+      wake();
+    };
+    document.addEventListener('fullscreenchange', onFs, { signal });
+    document.addEventListener('webkitfullscreenchange', onFs, { signal });
+    if (fsBtn) {
+      if (!canOwn && !(video as FsVideo).webkitEnterFullscreen) fsBtn.hidden = true;
+      fsBtn.addEventListener('click', fullscreen, { signal });
+    }
+    // Leaving the page in full screen leaves full screen too.
+    signal.addEventListener('abort', () => {
+      if (isFs()) {
+        if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+        else doc.webkitExitFullscreen?.();
+      }
+    });
+
+    // In full screen the title and the bar fade while the film plays and
+    // the pointer is still; any movement, touch or key brings them back.
+    let idle = 0;
+    function wake() {
+      player!.classList.remove('is-idle');
+      window.clearTimeout(idle);
+      if (isFs() && !video!.paused) {
+        idle = window.setTimeout(() => player!.classList.add('is-idle'), 2500);
+      }
+    }
+    for (const ev of ['pointermove', 'pointerdown', 'focusin']) player.addEventListener(ev, wake, { signal });
+    signal.addEventListener('abort', () => window.clearTimeout(idle));
+
+    /* ---- Transfers ----------------------------------------------- */
     const choose = (b: HTMLButtonElement, keepPlace: boolean) => {
       const src = pick(b);
       if (!src) return;
-      const from = current ? Number(current.dataset.duration) : 0;
-      const to = Number(b.dataset.duration);
+      const fromKind = state.kind;
       const t = video.currentTime;
       const playing = !video.paused && !video.ended;
+      state.kind = (b.dataset.kind ?? 'own') as Kind;
+      state.fps = Number(b.dataset.fps) || 30;
+      state.duration = Number(b.dataset.duration) || 0;
       if (b.dataset.w && b.dataset.h) {
         video.width = Number(b.dataset.w);
         video.height = Number(b.dataset.h);
@@ -587,20 +1147,23 @@ const LINK = 'text-caprock hover:underline';
       video.poster = b.dataset.poster ?? '';
       if (video.getAttribute('src') !== src) {
         video.src = src;
-        if (keepPlace && t > 0 && from > 0 && to > 0) {
+        if (keepPlace && t > 0) {
+          const to = (t * speedOf(fromKind)) / speedOf(state.kind);
           video.addEventListener(
             'loadedmetadata',
             () => {
-              video.currentTime = Math.min((t * to) / from, Math.max(0, video.duration - 0.5));
+              video.currentTime = Math.min(to, Math.max(0, video.duration - 0.5));
               if (playing) video.play().catch(() => {});
             },
-            { once: true, signal: ac.signal }
+            { once: true, signal }
           );
         }
       }
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       if (now && b.dataset.summary) now.textContent = b.dataset.summary;
       current = b;
+      applySpeed();
+      paint();
     };
 
     // The rung for the transfer the page opened on, before anything plays.
@@ -614,15 +1177,6 @@ const LINK = 'text-caprock hover:underline';
     const asked = new URLSearchParams(location.search).get('transfer');
     const askedBtn = asked ? buttons.find((b) => b.dataset.transfer === asked) : undefined;
     if (askedBtn) choose(askedBtn, false);
-    
-    // ARRIVING BY A LINK. The site's page transitions build the new page in
-    // a detached document and then move it in, and a <video> made that way
-    // never starts loading - its controls sit dead until something sets its
-    // source again. So if nothing has loaded yet, start it here. (A full
-    // page load never needs this; it costs nothing when it does not.)
-    if (video.readyState === HTMLMediaElement.HAVE_NOTHING && video.networkState !== HTMLMediaElement.NETWORK_LOADING) {
-      video.load();
-    }
 
     buttons.forEach((b) =>
       b.addEventListener(
@@ -635,13 +1189,75 @@ const LINK = 'text-caprock hover:underline';
           else url.searchParams.set('transfer', b.dataset.transfer ?? '');
           history.replaceState(history.state, '', url);
         },
-        { signal: ac.signal }
+        { signal }
       )
     );
 
-    // Leaving the page stops the film; a view transition would otherwise
-    // keep its sound going until the old page is collected.
-    ac.signal.addEventListener('abort', () => video.pause());
+    // ARRIVING BY A LINK. The site's page transitions build the new page in
+    // a detached document and then move it in, and a <video> made that way
+    // never starts loading - its controls sit dead until something sets its
+    // source again. So if nothing has loaded yet, start it here. (A full
+    // page load never needs this; it costs nothing when it does not.)
+    if (video.readyState === HTMLMediaElement.HAVE_NOTHING && video.networkState !== HTMLMediaElement.NETWORK_LOADING) {
+      video.load();
+    }
+
+    /* ---- Keys ---------------------------------------------------- */
+    // Space or K play and pause, F full screen, the arrows five seconds,
+    // comma and full stop one frame (of the video: on a 2013 transfer that
+    // is a thirtieth of a second, not a frame of the film). Not while
+    // typing, and not with a modifier held, so the browser's own keys work.
+    const step = (frames: number) => {
+      video.pause();
+      video.currentTime = Math.min(total(), Math.max(0, video.currentTime + frames / state.fps));
+    };
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target as HTMLElement | null;
+        if (t?.closest('input:not([data-seek]), textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+        const onControl = !!t?.closest('button, a, [data-seek]');
+        switch (e.key) {
+          case ' ':
+          case 'k':
+          case 'K':
+            if (onControl && e.key === ' ') return; // Space presses the focused button
+            e.preventDefault();
+            toggle();
+            break;
+          case 'f':
+          case 'F':
+            e.preventDefault();
+            fullscreen();
+            break;
+          case 'ArrowLeft':
+          case 'ArrowRight':
+            if (t?.closest('[data-seek]')) return; // the slider moves itself
+            e.preventDefault();
+            video.currentTime = Math.min(total(), Math.max(0, video.currentTime + (e.key === 'ArrowLeft' ? -5 : 5)));
+            break;
+          case ',':
+          case '.':
+            e.preventDefault();
+            step(e.key === ',' ? -1 : 1);
+            break;
+          default:
+            return;
+        }
+        wake();
+      },
+      { signal }
+    );
+
+    /* ---- Hand over ----------------------------------------------- */
+    // Everything is wired: the site's controls on, the browser's off.
+    video.controls = false;
+    player.classList.add('is-custom');
+    if (bar) bar.hidden = false;
+    if (big) big.hidden = !video.paused;
+    applySpeed();
+    sync();
   }
 
   document.addEventListener('astro:page-load', wire);
