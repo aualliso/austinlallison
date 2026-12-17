@@ -47,7 +47,7 @@ import {
 import { RIGHTS } from '../../../data/collections/types';
 import { plate } from '../../../data/collections/images';
 import { mountTokens, mountStyle } from '../../../data/collections/mount';
-import { FILM_COLLECTION, requireFilm, formatRuntime } from '../../../data/collections/films';
+import { FILM_COLLECTION, requireFilm, formatRuntime, runtimeOf } from '../../../data/collections/films';
 
 export function getStaticPaths() {
   return ALL_ITEMS.filter((i) => i.collection === FILM_COLLECTION && i.film).map((i) => ({
@@ -90,12 +90,55 @@ const siblings = [...itemsOf(c.slug)].filter((i) => i.film).sort(compareArrangem
 const at = siblings.findIndex((i) => i.slug === item.slug);
 const prev = at > 0 ? siblings[at - 1] : null;
 const next = at >= 0 && at < siblings.length - 1 ? siblings[at + 1] : null;
+// What the card at the end of the film offers.
+const nextTitle = next ? (next.titleSource === 'inscribed' ? next.title : `Reel ${next.film!.reel}`) : '';
+const nextRun = next ? runtimeOf(next) : '';
+
+/* THE FILM'S LIGHT (2026-12). While a reel plays, the light round the
+   screen can follow the picture: warm off a summer yard, cool off snow. To
+   read the picture's colour the browser must be allowed to, which takes two
+   things together:
+     1. a CORS rule on the R2 bucket the films are in (Cloudflare dashboard >
+        R2 > the bucket > Settings > CORS policy) allowing GET from anywhere:
+        [{ "AllowedOrigins": ["*"], "AllowedMethods": ["GET", "HEAD"] }]
+     2. FILM_LIGHT = true below, which asks for the videos with CORS.
+   TURN THIS ON ONLY AFTER STEP 1: a video asked for with CORS from a bucket
+   that does not answer with it will not play at all. Left false, the light
+   round the screen is a fixed warm projector glow - nothing breaks. */
+const FILM_LIGHT = true;
 
 const fps = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(2).replace(/0$/, ''));
 const tech = (t: (typeof film.transfers)[number]) =>
   `${t.width} \u00d7 ${t.height}, ${fps(t.fps)} frames a second, ${formatRuntime(t.duration)}`;
 const summary = (t: (typeof film.transfers)[number]) => `${t.label} \u00b7 ${formatRuntime(t.duration)}`;
 const srcOf = (t: (typeof film.transfers)[number]) => t.src960 ?? t.src480;
+/** What the player's script reads off a transfer's button or menu entry. */
+const transferData = (t: (typeof film.transfers)[number]) => ({
+  'data-kind': t.kind,
+  'data-src960': t.src960 ?? '',
+  'data-src480': t.src480 ?? '',
+  'data-poster': t.poster ?? '',
+  'data-duration': t.duration,
+  'data-fps': t.fps,
+  'data-w': t.width,
+  'data-h': t.height,
+  'data-summary': summary(t),
+});
+/* THE GILT SEAL (2026-12, "A. Engine-turned" from the mockups). The large
+   play button is a disc in the ledger cover's dusty gilt - the same four-stop
+   ramp as the cover signature - with a beaded rim and an engraved rosette
+   like a watchcase, the play mark set in dark leather at the centre. Drawn in
+   plain SVG: gradients, strokes and circles only, no filter, so it costs a
+   phone nothing to paint and stays sharp at any size. The geometry is worked
+   out here once rather than typed: 64 beads round the rim, two rosettes of
+   rotated ellipses (40 and 24). */
+const SEAL_BEADS = Array.from({ length: 64 }, (_, i) => {
+  const a = (2 * Math.PI * i) / 64;
+  return { x: +(60 + 51.5 * Math.cos(a)).toFixed(2), y: +(60 + 51.5 * Math.sin(a)).toFixed(2) };
+});
+const SEAL_ROSETTE = Array.from({ length: 40 }, (_, i) => +((180 * i) / 40).toFixed(2));
+const SEAL_ROSETTE_INNER = Array.from({ length: 24 }, (_, i) => +((180 * i) / 24).toFixed(2));
+
 /** 944.4 -> '15:44', as the player's clock shows it before the script runs. */
 const clock = (s: number) => {
   const t = Math.floor(s);
@@ -130,7 +173,13 @@ const LINK = 'text-caprock hover:underline';
   <div class="film max-w-4xl mx-auto py-6 text-iron font-serif" style={mountStyle(tone)} data-film>
     <FamilyBar />
 
-    <section class="screen-band" aria-labelledby="film-title">
+    <section class="screen-band" aria-labelledby="film-title" data-room>
+      {/* The print room, as on the collection pages: the desk's grain, the
+          sun's light drawn on a canvas behind everything (src/lib/print-room),
+          and a dimmer that lowers the room while a reel plays. */}
+      <div class="grain" aria-hidden="true"></div>
+      <canvas class="room" aria-hidden="true" data-room-canvas></canvas>
+      <div class="dim" aria-hidden="true"></div>
       <div class="topline">
         <nav class="crumb" aria-label="Breadcrumb">
           <a href="/collections">Collections</a>
@@ -177,10 +226,16 @@ const LINK = 'text-caprock hover:underline';
           </div>
         ) : (
           <div class="player" data-player data-kind={first.kind} data-fps={first.fps} data-duration={first.duration}>
-            <div class="frame">
+            {/* The film's light on the desk round the screen, behind the player. */}
+            <div class="glow" aria-hidden="true" data-glow></div>
+            {/* transition:name: arriving from the inventory, the clicked reel's
+                photograph grows into this frame (the collection page names
+                that one photograph on the click). */}
+            <div class="frame" transition:name={`reel-${item.slug}`}>
               <video
                 controls
                 playsinline
+                crossorigin={FILM_LIGHT ? 'anonymous' : undefined}
                 preload="metadata"
                 poster={first.poster ?? undefined}
                 width={first.width}
@@ -196,8 +251,83 @@ const LINK = 'text-caprock hover:underline';
                 <span class="fs-title">{inscribed ? item.title : `Reel ${reelNo}`}</span>
               </div>
               <button type="button" class="big" aria-label="Play" hidden data-big>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" /></svg>
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="seal-ramp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecd9" /><stop offset="0.28" stop-color="#d6c69b" /><stop offset="0.62" stop-color="#ab9c6f" /><stop offset="1" stop-color="#7f7250" /></linearGradient>
+                    <radialGradient id="seal-sheen" cx="0.34" cy="0.26" r="0.62"><stop offset="0" stop-color="#fffaf0" stop-opacity="0.75" /><stop offset="0.45" stop-color="#fffaf0" stop-opacity="0.12" /><stop offset="1" stop-color="#fffaf0" stop-opacity="0" /></radialGradient>
+                    <linearGradient id="seal-rim" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#fffaf0" stop-opacity="0.85" />
+                      <stop offset="0.5" stop-color="#fffaf0" stop-opacity="0" />
+                      <stop offset="0.5" stop-color="#2b2014" stop-opacity="0" />
+                      <stop offset="1" stop-color="#2b2014" stop-opacity="0.55" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="57" fill="url(#seal-ramp)" />
+                  <circle cx="60" cy="60" r="57" fill="none" stroke="url(#seal-rim)" stroke-width="2.2" />
+                  <circle cx="60" cy="60" r="57.6" fill="none" stroke="#2b2014" stroke-opacity="0.45" stroke-width="0.8" />
+                  <g fill="#6f6345">{SEAL_BEADS.map((b) => <circle cx={b.x} cy={b.y} r="1.25" />)}</g>
+                  <g fill="#fffaf0">{SEAL_BEADS.map((b) => <circle cx={b.x - 0.35} cy={b.y - 0.35} r="0.7" />)}</g>
+                  <circle cx="60" cy="60" r="47.5" fill="none" stroke="#2b2014" stroke-opacity="0.5" stroke-width="0.9" />
+                  <circle cx="60" cy="60" r="46.6" fill="none" stroke="#fffaf0" stroke-opacity="0.55" stroke-width="0.6" />
+                  <g fill="none" stroke="#5e5339" stroke-opacity="0.42" stroke-width="0.5">
+                    {SEAL_ROSETTE.map((a) => <ellipse cx="60" cy="60" rx="40" ry="15" transform={`rotate(${a} 60 60)`} />)}
+                  </g>
+                  <g fill="none" stroke="#5e5339" stroke-opacity="0.22" stroke-width="0.4">
+                    {SEAL_ROSETTE_INNER.map((a) => <ellipse cx="60" cy="60" rx="22" ry="8" transform={`rotate(${a} 60 60)`} />)}
+                  </g>
+                  <circle cx="60" cy="60" r="57" fill="url(#seal-sheen)" />
+                  <circle cx="60" cy="60" r="19" fill="#d6c69b" />
+                  <circle cx="60" cy="60" r="19" fill="none" stroke="#2b2014" stroke-opacity="0.45" stroke-width="0.8" />
+                  <circle cx="60" cy="60" r="18.2" fill="none" stroke="#fffaf0" stroke-opacity="0.6" stroke-width="0.6" />
+                  <path d="M54.52 50.5v19l16.45-9.5z" fill="#fffaf0" fill-opacity="0.7" transform="translate(0.9 0.9)" />
+                  <path d="M54.52 50.5v19l16.45-9.5z" fill="#1a120b" fill-opacity="0.55" transform="translate(-0.7 -0.7)" />
+                  <path d="M54.52 50.5v19l16.45-9.5z" fill="#2a1a12" />
+                </svg>
               </button>
+              {/* THE END OF THE REEL: the next one offered, as a projectionist
+                  threads the next reel. Its seal goes to the next page with
+                  ?play=1, which starts it. On the last reel, only the way
+                  back. */}
+              <div class="endcard" hidden data-end>
+                <div class="endcard-in">
+                  {next ? (
+                    <>
+                      <p class="end-k">The next reel</p>
+                      <span class="end-rule" aria-hidden="true"></span>
+                      <p class="end-no">Reel {next.film!.reel}{nextRun ? ` \u00b7 ${nextRun}` : ''}</p>
+                      <p class="end-title">{nextTitle}</p>
+                      <div class="end-actions">
+                        <a href={`${next.href}?play=1`} class="end-seal" aria-label={`Play the next reel, ${nextTitle}`}>
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="end-ramp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecd9" /><stop offset="0.28" stop-color="#d6c69b" /><stop offset="0.62" stop-color="#ab9c6f" /><stop offset="1" stop-color="#7f7250" /></linearGradient>
+                            <radialGradient id="end-sheen" cx="0.34" cy="0.26" r="0.62"><stop offset="0" stop-color="#fffaf0" stop-opacity="0.75" /><stop offset="0.45" stop-color="#fffaf0" stop-opacity="0.12" /><stop offset="1" stop-color="#fffaf0" stop-opacity="0" /></radialGradient>
+                          </defs>
+                          <circle cx="60" cy="60" r="57" fill="url(#end-ramp)" />
+                          <circle cx="60" cy="60" r="57" fill="url(#end-sheen)" />
+                          <circle cx="60" cy="60" r="57" fill="none" stroke="#2b2014" stroke-opacity="0.45" stroke-width="2" />
+                          <circle cx="60" cy="60" r="47" fill="none" stroke="#2b2014" stroke-opacity="0.5" stroke-width="2.4" />
+                          <path d="M48.45 40v40l34.64-20z" fill="#fffaf0" fill-opacity="0.7" transform="translate(2.2 2.2)" />
+                          <path d="M48.45 40v40l34.64-20z" fill="#1a120b" fill-opacity="0.5" transform="translate(-1.6 -1.6)" />
+                          <path d="M48.45 40v40l34.64-20z" fill="#2a1a12" />
+                        </svg>
+                        </a>
+                        <button type="button" class="end-again" data-again>Watch again</button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p class="end-k">The last reel</p>
+                      <span class="end-rule" aria-hidden="true"></span>
+                      <p class="end-title">The end of the archive</p>
+                      <div class="end-actions">
+                        <a href={`/collections/${c.slug}`} class="end-again">All reels</a>
+                        <button type="button" class="end-again" data-again>Watch again</button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
             </div>
 
             <div class="bar" hidden data-bar>
@@ -212,35 +342,66 @@ const LINK = 'text-caprock hover:underline';
                 data-seek
               />
               <div class="ctl-row">
+                {/* The seal again, small: at 42 pixels the engraving and beads
+                    would be mush, so only the gilt, its keyline and the
+                    pressed mark remain. */}
                 <button type="button" class="pp" aria-label="Play" data-pp>
-                  <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" /></svg>
-                  <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" fill="currentColor" /><rect x="9.5" y="2.5" width="3" height="11" fill="currentColor" /></svg>
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="pp-ramp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecd9" /><stop offset="0.28" stop-color="#d6c69b" /><stop offset="0.62" stop-color="#ab9c6f" /><stop offset="1" stop-color="#7f7250" /></linearGradient>
+                      <radialGradient id="pp-sheen" cx="0.34" cy="0.26" r="0.62"><stop offset="0" stop-color="#fffaf0" stop-opacity="0.75" /><stop offset="0.45" stop-color="#fffaf0" stop-opacity="0.12" /><stop offset="1" stop-color="#fffaf0" stop-opacity="0" /></radialGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="57" fill="url(#pp-ramp)" />
+                    <circle cx="60" cy="60" r="57" fill="url(#pp-sheen)" />
+                    <circle cx="60" cy="60" r="57" fill="none" stroke="#2b2014" stroke-opacity="0.45" stroke-width="2" />
+                    <circle cx="60" cy="60" r="47" fill="none" stroke="#2b2014" stroke-opacity="0.5" stroke-width="2.4" />
+                    <g class="i-play">
+                      <path d="M48.45 40v40l34.64-20z" fill="#fffaf0" fill-opacity="0.7" transform="translate(2.2 2.2)" />
+                      <path d="M48.45 40v40l34.64-20z" fill="#1a120b" fill-opacity="0.5" transform="translate(-1.6 -1.6)" />
+                      <path d="M48.45 40v40l34.64-20z" fill="#2a1a12" />
+                    </g>
+                    <g class="i-pause">
+                      <path d="M45 40h10v40h-10zM65 40h10v40h-10z" fill="#fffaf0" fill-opacity="0.7" transform="translate(2.2 2.2)" />
+                      <path d="M45 40h10v40h-10zM65 40h10v40h-10z" fill="#1a120b" fill-opacity="0.5" transform="translate(-1.6 -1.6)" />
+                      <path d="M45 40h10v40h-10zM65 40h10v40h-10z" fill="#2a1a12" />
+                    </g>
+                  </svg>
                 </button>
                 <span class="clock" data-clock>0:00 <span class="clock-of">/ {clock(first.duration)}</span></span>
                 <span class="grow"></span>
-                {film.transfers.length > 1 && (
+                {/* TWO TRANSFERS: a pair of buttons. MORE: one menu, which
+                    stays one control wide however many takes a reel has -
+                    on a phone held sideways a row of six names was most of
+                    the screen. Either way each choice carries its own file
+                    addresses, length and frame rate. */}
+                {film.transfers.length === 2 && (
                   <div class="seg" role="group" aria-label="Transfer">
                     {film.transfers.map((t) => (
                       <button
                         type="button"
                         class="seg-btn"
                         aria-pressed={t.isDefault ? 'true' : 'false'}
+                        title={t.label}
                         data-transfer={t.id}
-                        data-kind={t.kind}
-                        data-src960={t.src960 ?? ''}
-                        data-src480={t.src480 ?? ''}
-                        data-poster={t.poster ?? ''}
-                        data-duration={t.duration}
-                        data-fps={t.fps}
-                        data-w={t.width}
-                        data-h={t.height}
-                        data-summary={summary(t)}
+                        {...transferData(t)}
                       >
-                        {t.label}
+                        {t.short}
                       </button>
                     ))}
                   </div>
                 )}
+                {film.transfers.length > 2 && (
+                  <span class="pick">
+                    <select aria-label="Transfer" data-pick>
+                      {film.transfers.map((t) => (
+                        <option value={t.id} selected={t.isDefault} data-transfer={t.id} {...transferData(t)}>
+                          {t.short}<span class="opt-len"> &middot; {clock(t.duration)}</span>
+                        </option>
+                      ))}
+                    </select>
+                  </span>
+                )}
+                {film.transfers.length > 1 && <span class="rule" aria-hidden="true"></span>}
                 <button type="button" class="ctl ctl-speed" aria-label="Speed: as transferred" title="Speed" data-speed>1&times;</button>
                 <button type="button" class="ctl" aria-label="Full screen" title="Full screen (F)" data-fs>
                   <svg class="i-fs" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" /></svg>
@@ -259,82 +420,104 @@ const LINK = 'text-caprock hover:underline';
       {item.description && <p class="text-lg leading-relaxed mt-8 mb-0">{item.description}</p>}
 
       <h2 class={H2}>The reel</h2>
-      <dl class="m-0 border-t border-haze">
-        <div class={ROW}>
-          <dt class={DT}>Reel</dt>
-          <dd class="m-0 min-w-0 flex-1">{reelNo}</dd>
-        </div>
-        <div class={ROW}>
-          <dt class={DT}>Title</dt>
-          <dd class="m-0 min-w-0 flex-1">
-            {inscribed ? (
-              <>
-                <i>{item.title}</i>
-                <span class="block text-sm opacity-75">
-                  As written by Harold Lamar Allison{item.film!.titleNote ? `, ${item.film!.titleNote}` : ''}.
-                </span>
-              </>
-            ) : (
-              <span class="opacity-75">None written on the reel.</span>
+      {/* The photograph of the reel beside its record: the box with Harold's
+          title on it is the object this film came off. Further photographs
+          of the reel sit under it, small. */}
+      <div class="record-grid">
+        {objects.length > 0 && (
+          <div class="reel-photos">
+            <figure class="reel-photo">
+              <a href={objects[0].img.detail} class="object-link">
+                <img
+                  src={objects[0].img.view}
+                  srcset={objects[0].img.viewSrcset}
+                  sizes="(min-width: 48rem) 18rem, 92vw"
+                  width={objects[0].img.width}
+                  height={objects[0].img.height}
+                  alt={`Photograph of reel ${reelNo}${inscribed ? `, labelled \u201c${item.title}\u201d` : ''}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption class={`${MONO} text-sage mt-2`}>
+                {inscribed ? "The reel, with Harold\u2019s title" : 'The reel'}
+              </figcaption>
+            </figure>
+            {objects.length > 1 && (
+              <div class="more-views">
+                {objects.slice(1).map((o) => (
+                  <a href={o.img.detail} class="object-link" title={o.label}>
+                    <img
+                      src={o.img.index}
+                      srcset={o.img.indexSrcset}
+                      width={o.img.width}
+                      height={o.img.height}
+                      alt={`Photograph of reel ${reelNo}: ${o.label.toLowerCase()}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                ))}
+              </div>
             )}
-          </dd>
-        </div>
-        <div class={ROW}>
-          <dt class={DT}>Date</dt>
-          <dd class="m-0 min-w-0 flex-1">
-            {item.date.display}
-            {item.date.basis.map((b) => <span class="block text-sm opacity-75">{b}</span>)}
-          </dd>
-        </div>
-        <div class={ROW}>
-          <dt class={DT}>Format</dt>
-          <dd class="m-0 min-w-0 flex-1">{item.format ?? '8mm film'}</dd>
-        </div>
-        <div class={ROW}>
-          <dt class={DT}>Transfers</dt>
-          <dd class="m-0 min-w-0 flex-1">
-            <ul class="m-0 p-0 list-none">
-              {film.transfers.map((t) => (
-                <li class="mb-1.5">
-                  {t.label}{t.isDefault && film.transfers.length > 1 && <span class="opacity-70"> (shown first)</span>}
-                  <span class="block text-sm opacity-75">{t.made}. {tech(t)}.</span>
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-        <div class={ROW}>
-          <dt class={DT}>Rights</dt>
-          <dd class="m-0 min-w-0 flex-1">
-            <a href={rights.uri} class={LINK} rel="license">{rights.label}</a>
-            {item.rights.note && <span class="block text-sm opacity-75">{item.rights.note}</span>}
-          </dd>
-        </div>
-      </dl>
-
-      {objects.length > 0 && (
-        <section aria-labelledby="object-h">
-          <h2 id="object-h" class={H2}>The object</h2>
-          <div class="objects">
-            {objects.map((o) => (
-              <figure class="object">
-                <a href={o.img.detail} class="object-link">
-                  <img
-                    src={o.img.index}
-                    srcset={o.img.indexSrcset}
-                    width={o.img.width}
-                    height={o.img.height}
-                    alt={`Photograph of reel ${reelNo}: ${o.label.toLowerCase()}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-                <figcaption class={`${MONO} text-sage mt-2`}>{o.label}</figcaption>
-              </figure>
-            ))}
           </div>
-        </section>
-      )}
+        )}
+        <div class="min-w-0">
+          <dl class="m-0 border-t border-haze">
+            <div class={ROW}>
+              <dt class={DT}>Reel</dt>
+              <dd class="m-0 min-w-0 flex-1">{reelNo}</dd>
+            </div>
+            <div class={ROW}>
+              <dt class={DT}>Title</dt>
+              <dd class="m-0 min-w-0 flex-1">
+                {inscribed ? (
+                  <>
+                    <i>{item.title}</i>
+                    <span class="block text-sm opacity-75">
+                      As written by Harold Lamar Allison{item.film!.titleNote ? `, ${item.film!.titleNote}` : ''}.
+                    </span>
+                  </>
+                ) : (
+                  <span class="opacity-75">None written on the reel.</span>
+                )}
+              </dd>
+            </div>
+            <div class={ROW}>
+              <dt class={DT}>Date</dt>
+              <dd class="m-0 min-w-0 flex-1">
+                {item.date.display}
+                {item.date.basis.map((b) => <span class="block text-sm opacity-75">{b}</span>)}
+              </dd>
+            </div>
+            <div class={ROW}>
+              <dt class={DT}>Format</dt>
+              <dd class="m-0 min-w-0 flex-1">{item.format ?? '8mm film'}</dd>
+            </div>
+            <div class={ROW}>
+              <dt class={DT}>Transfers</dt>
+              <dd class="m-0 min-w-0 flex-1">
+                <ul class="m-0 p-0 list-none">
+                  {film.transfers.map((t) => (
+                    <li class="mb-1.5">
+                      {t.label}{t.isDefault && film.transfers.length > 1 && <span class="opacity-70"> (shown first)</span>}
+                      <span class="block text-sm opacity-75">{t.made}. {tech(t)}.</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div class={ROW}>
+              <dt class={DT}>Rights</dt>
+              <dd class="m-0 min-w-0 flex-1">
+                <a href={rights.uri} class={LINK} rel="license">{rights.label}</a>
+                {item.rights.note && <span class="block text-sm opacity-75">{item.rights.note}</span>}
+              </dd>
+            </div>
+          </dl>
+
+        </div>
+      </div>
 
       <section aria-labelledby="cite-h" data-pagefind-ignore>
         <h2 id="cite-h" class={H2}>Cite this film</h2>
@@ -354,6 +537,8 @@ const LINK = 'text-caprock hover:underline';
 
 <style>
   .film {
+    /* The desk's grain: the same 96px tile as the collection pages. */
+    --grain: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEX///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9gAvMAAAACHRSTlMACRAaAAkQGrOISm4AABF4SURBVHjaBcH3Vxv2gQBwSV/tvYXQFmJICLTYS4DB24Bn4rhxUjuv7Uvvrte+vrs/4l7f3S99vV5fUqeJnTi2640ZBoMZAgEaLG0JCQGS0F5oc58PgNGyY1LssTbOhXdBtXxa8UKHwAnA3RoLebR+xJYll4hEBLYjc4vhv0/0tzLggKrZFgh3kP21rleQZP+aghwfH4VBwCmk7Vj9IAKDjOH3qKmZM35z8f9gJGMZJlSSwuVMfkbyX7BSaQBfi4LAxp7FSzATjEN/ikUIABcKT4i17+ea/sAiaoo3wPC6JI9zpmlraGGDo+6nTw8/Nj/+40n8VZJogJ3HtH78RF9cb3fpviB5xhtUU5BaYB2hvxqbwYv79MzSle/gdUYEpBlSfPP7AMcne+zapNj5gjBN/0kE1TBw4NZaXGBge3XY02txHyCI9cG2xL47PXhU40TBA7Ld9ElJG4qPWjPIAKq0izzy77cftAJSR56Oy9J94NYJmfFtr+5UK/mZbvPZkzS4LNK4cUb+so3n7nvhb1IcHtz0o+3QX836cAg5NVWhVCDvM6QvH1zd474kpcLXxJAHeJHGR0xMQ+FK7jalmMGRYMZWYO4/o7sN2wgrEY+61htVzxPk2dQ5OlFUmCTzBCtC+nF5+3Yt7RWfkEcyy2meFwjsHhr74dBJkXy48DvGz+xwlC0ihA2HXYtZfOaA9/eTwxFj/lmhR5/2nG5VldBAU3fC2O4noNdQra1vaW1yW38fcp7n03CtAQlZ8OJKQPLy2A+9ihIlmwSWOuZLkFShjB2b9FdnMVlWsx6Z8RFRSebLovzjMakaLgkyw9wQAg03Erdz7HfMnZIUoLHFTebwt6JDe/P/Ll/MEerSxlrPMDXQ1Tu3v1uowtoNBWTlq9bJz7bQPLKlawJ8MR04p+cTt7hR41fJU8ccnWAg2DEbLWuZq35lZHBPo/YpXTpshLedD6fj/nOA0JDCYWXTvyJZ2541G8IanWzHwxIqkSBu3PeA6EKS5upo4qMrU6jjGA8rw4L2Z2kBEsF+iS2ZB+d6iWEofl/rYzxlmFStrJB2/Y4f1eXZPsYwXcNsLWZJmwP1uQrTc6CHFyA1tNzAbIdk7Xq82zh8yJneUeuOWO+h1ZBx4ihiLdFgLa/IqorARrn7o6SGha9drdnIQ45o+9SpqL4fUppvVgeVSbz0gLtyW/z0+JoVhkVEBuGTYHj9MJ3KknWcFCrRU2rMschSTd8PNGruSnIyTzKOxpelmEdnGc+vjp9/M8yc6ASuW+yOJmHC6/jEWjvDWa2qPkTlyWn2h4YD/Pl3w7SnyNbOB9CO9YAPq7u0/7rXAL7SWfXVjODo6mBezUZ6ShtRX9iRaeBxt5jHh1rExldYi0JWWIblrhGbSha3HJjIqJGfpS9qabm3yF07w3HOFf2C55+1hPmHwoYgq+hclYZxM9LAKZHsxlmuBYB2dxDeajpZ5zHVggipxRS+v3sg5G99Dl0IwUIzui7PrTlNyO4nXJyuszYlgBukMaFNfQFacFFfrQQxBvnVBxTuiwRECmn11HTIY4eIcMcLzYYQIwMV0YmTLQHnif0CSn1fF4MokdtKY2vQ9tgGVG4xsBBux3Yw1WHrAoznleG2gDlIPHGMuUGH5E/KNPyRj2tymr+mY9nYNzfa0OavWaE5bph7VZiJqR5vyi8/RAXpY3pljWMO7Oz+VrekqGsMbGBvvz3BPWcFfSlGb/Jht2xR5D6mPlWe7OCGnP2byK2lvmjS+yWg979vkn1QzptbBghrCTeufefi8zp/Mdb0hHDFe5Q/rVrBKmKggl++yl5nzY9Mg+F/QpVTTZVCzu01Dmwx6g15Ru+URLx1OMZdOiDKkZ3wTIrsLmOSESB8PxLmgcq1zBrEIv+I4JxQkA6IVHcn/AEaiTSHEo4zzWiPzGvOssq18/KDWralecIdArF4vXIXRxAH7pTO+DPNLGgVVOsbW5e/D6qf+YMhSYTfncESDnduz5KadWfRfnBzqWfj4LPZQ5hACMHauUL4pHy1xclwdLfApBt3fCSk2IwzEjuPPUHxGxiTYQUOOmOxIqBny1nRAsqT1fdUvPTZ+kkWgbByoJolKZeoZQGGakEX+yyaeuTz+6CXfVxINY7HMvKCYV+RbDiYx2/IyQ18d44inuJRdd17HehsUqpHrQ3uzxEveMEhTsPuensu1L7Ru3QSO88LI447l2WxhePQeWfzEvLSsZ32XcDmTI+YW6X52EI3GHCsHCxdjLKhHRMwhIbyV9e1tfhZqOOEyIVk+eUyzDCWz3dmpZctGSvDeSibBNp6F+JWcFE0L5ayTYl23bVl/B1S+qjB67LUvsi27jAn8koTzMWaasXNZL5+QwaIDJtlqlWTSPpWf+nceC0la7cICxjc1j3VhzP+GpYS5TbEFHamHG+8bWwkBkBYoXMnLNR5uQo1Uc/0IAjG81vmmnHCWV+CEaB+zNlNvZ5hGg1ioMLzysd7aKCclXWEUq0Eif2nTkVoOVIngoQ6LMpDcdy7lalR6hIM6+cENvfHNpDR9ZKivwRSb4BtldAcaAT/FI3d+MPmxgnNgSH3hydJFXh1lcrEjPvt5SNxmUizRCuJfdBvFJupLa+Aa/eqrvlRzxHCFa3LktymeKR8ayczR1aER9v5CD92UVYu91aYCZCuYFQAwscIkzLm3z+dp9fiIMZhv8o4qoi+P29F2i6k51Rr4RZa42QL1oYWbQGiPLbflJ/Ld3UYTgSmMwnItPjCw6jlDHmBJ979HCSLVEGmemJQhyLCDRbB5hnAclRd/84nOlL8rax6fhm+r9pxtdBS7JocnQ0wE7m6Dz2Z52ThhDfbn1i5iVlMgXtxlU2gNRSGD8UvNZhi9V8LAL+paFpyea1GkVXjzBrL8Zbc0S+I+401q2t3twGycQFPitRWTVSz2/NWFKSbK0OJFtHMNlaM5M8Ky8VU8ve+jwwuOuFPJb9EVmCpZJyydIraVgzgKjhlBDJDFvsICOTeU+q+gEwjU+4wuv87yBH55xYlPu/fPFBQ1v/6dWxPuj5qSEMACbNw4R8LOUtUSM7XcN+Ji7g5GTuMsaldIrzWRdnrbnwEqq8jE3XX56jLQSx00lBHnKe3teG9TXgdf0sdGIowamMRGzUlwde/Szs5G34tUH4g8RcN7LqdKgmH5G0353uO8jPagGkYqlMFIdtYs+16lwlHYaEL1Ywiet8KE0XT8Msj3k2tG0b0XflIjWO9apoQPvbSPPisb/6Of5/44k99CtzzbyqwjTbIHwZB4syKf5cdubE/wHkfpK1je/izO1C0jVlVqW7/7ndukghmh9UsGC6JZC+vvcBkqCAt8fCrc1Rd1BfUFFabq5lO7oWZFIRIb43/LPfvDyB3ynhfj0UGfY9Iei+/QQMiPVtfImHXyifpBWwcofCFO77H3vP4Eln25me+7dVBSyR/D+JP2LqlyCNXOxvwNu8iZ13ws6zhWWGfMe33Kw8yDWxbJt95XPeac/Y0vn0lM4EAkMD5o3+ea3JrQKqsE5GrdYqpaO4IIW0SJ7ELV1/S2734eaYD7dMx9WoIzX+LiW97i4ct0+14KKMUh91zeVRvR3hbHucvmbEHJBzwlgda9rxsOJnq5m5/IFHgV74vJvt5kH8M7IHPIiq3AUGFcpgup9oa40DsSQbHfS+GCICV1NZxzfIGl9vqnECPSHRryo3RABQ6Op+5Q/YffxTCVPytjQgZceV7KGn0O3wc+e/fkGnGArwMQOEUemMNUusR0PSw/4irx97si6g3NXtrbtzpl9ePT0nE7o+kzOBYCU/uKwzjb1XK9yU1T9QJaLKCzYClVlaQNp02KiYREWQ8Zl3rRyqOSlv1n0zzvyfLDOhBiO6i5FEf02XpmvuNRf4eXE0+c9dE9j6N1xCHrKERD1pGCtvJ9evYzPrd07rXTTokoenHgY2+6gPHvz1nErzg0pvcHycHj7uTeMikNM06rsZNeTIFdqyKFtLzV3nrEC5WF1Nx4A8/FX+DbI9ogO4LQ6MUJQm5ptv1AtJiM9OIwd01VR1m4rx2bLAp7x9084X6hMCQxfTvyJ5iwX9m+55sV4WyDqx+bKXHtu2M3yjZFUsDaJ+X9v7YUmknszd7zOnSRQd/uefhtXGwuq7wB6s8QoHKgErtpK8xmjAzoI670MGSRLC9xzy7jYV2hr9cklIgDU9GYqfgGufp9YRLymH/eRjB4Hc93K+iRKJBfYd7gWlHHWO7V/Faq5uOVD+B8bwum8AEip76JWlu6JHhN6ViUgKrtfDSpvtTajYxyNlNkvd82c4JQf3u0E/N2ZkkkugQAHqXaBkIqlQLawxSxNA6z+NiJAewM+4CY5bWqsYxY1KTOlbIXNKzBrfvm3IpoKHPqN1otzkysm5Csl7c53nGmxaD2DIwtLOJnGUVxynf9/jP/GWEutmUMl85At4kJT/0/lCTSQUvyZE9WxOCvba1ouqdp172wZJ27Bvv6Ha/rksyyMnZhlSPLQEQod7w0teWWgJFMJFYNrbxckMPcM1NXfUrtpSozSMKVW/fzZnA5lqoc1r77REGOlzK8CqmoRh+uZpCi1aWGs0wrSE5FvtQ3xz1JEXkJ/0tqb+Oveucu/kUydd6FcAtDLESsFx+O8xbRefRZa6qNky2GANfeTHOrNPF1ZyMW3tQ/s4dP2rY3oD/EUB9A5te9cLhSX8tbGavbZ3yKmKIfW7O1SMp9kq/xRdw1GmqHnN8AxBhQLtHbgD9oN6QYnTgu3Hbop2xHy9O36HLXWv3eT81WwN1Rc0OKnfl6LnqxAu0IelHPzsIWvUGXv8bDTiK7/GVaWvojIv8/NcsxunuZr7ZXDffWh2lM1ve9RVKyw2VI+mbGsByq1smOc5Vp5iw+7HTx2sxrvVnFyuv+tPinUQgGe+VMctF0onnLBbPr59k7ANVswNlUw2twNVT+Eiczf8hWfDtns8j8LIN4ZVMtSfsXs2un33c87oifeySmkqggbSv9KF4B7Am0yhtS2L4VK5luTIJ4da6LOXCDNQxV29O5Psa5vLxslaB44VA2Jnq4lhQLGLNtkFZ8z4XVj0kJD6xSFSD//xiza0Xk12eIn5m62sxCbVglj49AZw6HDmVPS2YYMeDp3DmXoodE9AfwXv/gr4S2728zaLhU5c7mow2dviwawtyTgk0Jlfft1+gMlhpBrGmMCtTAgmheL4yIbcRyjH0wBLilBotWA7PURqk34CzCQxICrOLYsSkHU7FH8ZlG/ah+RX6Wz0J0W7dqpcuhGo/tI6rXSkqa+etLX91XAMD3fRdssTZ1v5xf3i+/4cr9fTtTk+239K1HSVwVoLKlhYYzMHeVJRXywz6CpyTgkPeiLRx5V4MeuN/Lr88t+Gv9NSa+xTrRvEmjH7DibBBzQriJi/qwcdhXEHk9AVI5pJ7e9Q5Y/PUl8t3QwntUV9YaJ9kRqXh+gCMlK+ktpgGsQU1wpDXbqnh6Sj4RRIygGNZe3ZyNC8RidJTyzZUIk6X1oLU0M897iNONoG2tjSsoI858p/gtCGweVoiIhfv/XCprsjCwphdOfPtqcy/TEKWGDlAWeUDNINdQgcIcbgs+oJqDZkBVRVkEWvmRHuyDXWxFEtxdmjyKi+3RmMIq9f68OIPQXsvv2Hh6Ob0bos80WoG7HDW2VZl38852kq4dxd8ybPPcVjbkHElD1mJ+XaoKAp9nPDicxM3o7TS9LITAOupqaosxBXo5tcYduMKdnb5X18by7QZhEYSwv8yLfi4G8daBl6WOQfNG7Q+JANw/XZbI3pbvXh5J9Jx8LER2/NsoLPIpZQUOFTrE8qCGhxfbLBQo8oj9SbrGXQTKNUyAorRylxG8jr+XBqd8QS5II0wMgsOQzVlIVvH0ixJiVSkaIqMgUqVMyfAX57uf4fbWkvf8Hs7V30VKbllum2vYEDVNGRBaISV3ctsel3SXah0vP5D92Hq/wHbdbqDnzDOIAAAAABJRU5ErkJggg==');
     --c-caprock: var(--color-caprock, #9c5b3f);
     --c-sage: var(--color-sage, #7a8471);
     --c-haze: var(--color-haze, #dad3c4);
@@ -367,6 +552,7 @@ const LINK = 'text-caprock hover:underline';
      negative top margin cancels the page's py-6 so the ground meets the
      header. No filter, blend, mask or 3D. */
   .screen-band {
+    position: relative;
     --fw: min(76rem, 100vw - 2.5rem);
     width: var(--fw);
     margin: -1.5rem calc((100% - var(--fw)) / 2) 0;
@@ -374,6 +560,57 @@ const LINK = 'text-caprock hover:underline';
     border-image: conic-gradient(var(--m-ground, #26221d) 0 0) fill 0 / / 0 100vmax;
     color: var(--m-ink, #efe8da);
   }
+  /* THE PRINT ROOM. Grain and light as on the collection pages: the grain
+     a tiled image, let go before the band's own edges; the light a canvas
+     drawn by src/lib/print-room.ts, faded in once drawn. Then the DIMMER: a
+     dark wash carried to the window edges by the same border-image outset
+     as the band's ground, raised while a reel plays and lowered when it
+     stops - the house lights going down. Everything else in the band sits
+     above all three. */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--m-ground, #26221d), transparent 9%, transparent 91%, var(--m-ground, #26221d)),
+      var(--grain);
+  }
+  .room {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .room.is-lit {
+    opacity: 1;
+  }
+  .dim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-image: conic-gradient(rgb(8 6 4 / 0.74) 0 0) fill 0 / / 0 100vmax;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+  .screen-band.is-dark .dim {
+    opacity: 1;
+  }
+  .screen-band > :not(.room):not(.grain):not(.dim) {
+    position: relative;
+  }
+  .topline,
+  .head {
+    transition: opacity 1.8s ease;
+  }
+  .screen-band.is-dark .topline,
+  .screen-band.is-dark .head {
+    opacity: 0.35;
+  }
+
   .topline {
     display: flex;
     flex-wrap: wrap;
@@ -468,14 +705,21 @@ const LINK = 'text-caprock hover:underline';
     flex-direction: column;
     max-width: 100%;
     position: relative;
+    isolation: isolate;
     box-shadow:
       0 1px 2px rgb(0 0 0 / 0.45),
       0 30px 56px -28px rgb(0 0 0 / 0.85);
   }
+  /* THE MAT (2026-12): a thin gilt line round the picture, as round a
+     print, with a narrow dark border inside it. OPTIONAL - to take it off,
+     delete the padding, the background and the box-shadow here and the
+     picture sits straight on the bar, as before. Full screen drops it. */
   .frame {
     position: relative;
     line-height: 0;
-    background: #000;
+    padding: 7px;
+    background: #120c08;
+    box-shadow: inset 0 0 0 1px rgb(214 198 155 / 0.55);
   }
   .frame video,
   .screen-off {
@@ -489,6 +733,149 @@ const LINK = 'text-caprock hover:underline';
   }
   .player.is-custom video {
     cursor: pointer;
+  }
+  /* THE FILM'S LIGHT. A soft pool behind the player in the colour the
+     script gives it (`color`, which a gradient's currentColor follows, so a
+     change of colour eases rather than jumps). Shown only while the room is
+     dark. Without FILM_LIGHT it keeps this warm projector tone. */
+  .glow {
+    position: absolute;
+    inset: -16% -12%;
+    z-index: -1;
+    pointer-events: none;
+    color: rgb(205 150 90);
+    background: radial-gradient(closest-side, currentColor, transparent);
+    opacity: 0;
+    transition:
+      opacity 1.8s ease,
+      color 1.2s linear;
+  }
+  .screen-band.is-dark .glow {
+    opacity: 0.42;
+  }
+  .player.is-fs .glow {
+    display: none;
+  }
+
+  /* THE END OF THE REEL. Over the last frame, inside the frame so it is
+     there in full screen too. */
+  .endcard {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(14 9 6 / 0.6);
+    line-height: normal;
+  }
+  .endcard-in {
+    width: min(26rem, 86%);
+    box-sizing: border-box;
+    padding: 1.6rem 1.8rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(#34231a, #231710);
+    box-shadow:
+      inset 0 0 0 1px rgb(214 198 155 / 0.6),
+      0 30px 50px -20px rgb(0 0 0 / 0.8);
+    color: var(--m-ink, #efe8da);
+  }
+  .end-k {
+    margin: 0;
+    color: #cdbc90;
+    font: 0.68rem/1.4 var(--mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .end-rule {
+    display: block;
+    height: 1px;
+    margin: 0.8rem 2.5rem 1rem;
+    background: linear-gradient(to right, transparent, rgb(214 198 155 / 0.6), transparent);
+  }
+  .end-no {
+    margin: 0;
+    color: #b3ab9c;
+    font: 0.68rem/1.4 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .end-title {
+    display: -webkit-box;
+    margin: 0.4rem 0 0;
+    overflow: hidden;
+    font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .end-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.2rem;
+  }
+  .end-seal {
+    display: block;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    box-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.8);
+    transition: transform 0.2s ease;
+  }
+  .end-seal:hover {
+    transform: translateY(-2px);
+  }
+  .end-seal svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .end-again {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #e2dac9;
+    font: 500 0.68rem/1.2 var(--mono);
+    letter-spacing: 0.12em;
+    text-decoration: underline;
+    text-decoration-color: rgb(214 198 155 / 0.6);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .end-again:hover {
+    color: #d6c69b;
+  }
+  .end-seal:focus-visible,
+  .end-again:focus-visible {
+    outline: 2px solid rgb(214 198 155 / 0.7);
+    outline-offset: 3px;
+  }
+  @media (max-width: 40rem) {
+    .endcard-in {
+      padding: 1rem 1.1rem;
+    }
+    .end-rule {
+      margin: 0.5rem 1.5rem 0.6rem;
+    }
+    .end-title {
+      -webkit-line-clamp: 2;
+    }
+    .end-actions {
+      margin-top: 0.7rem;
+    }
+    .end-seal {
+      width: 2.8rem;
+      height: 2.8rem;
+    }
   }
   .screen-off {
     display: flex;
@@ -506,42 +893,72 @@ const LINK = 'text-caprock hover:underline';
       0 30px 56px -28px rgb(0 0 0 / 0.85);
   }
 
-  /* The large play button, until the film first plays. */
+  /* THE GILT SEAL, until the film first plays. Its picture is the svg in
+     the markup; the button only places it, lifts it when pointed at and
+     presses it in when clicked. The shadow is a box-shadow on the round
+     button, not a drop-shadow filter: a filter on something over a video is
+     repainted far more often than it looks, and a circle needs no filter.
+     The svg is a block filling the button, so no line box or inherited
+     button rule can move it off centre. */
   .big {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: clamp(3.5rem, 9vw, 4.75rem);
-    height: clamp(3.5rem, 9vw, 4.75rem);
+    display: block;
+    box-sizing: border-box;
+    width: clamp(5.25rem, 12vw, 7.5rem);
+    height: clamp(5.25rem, 12vw, 7.5rem);
+    aspect-ratio: 1;
     margin: 0;
     padding: 0;
+    line-height: 0;
     transform: translate(-50%, -50%);
     border: 0;
     border-radius: 50%;
-    background: rgb(239 232 218 / 0.92);
-    color: var(--m-ground, #26221d);
+    background: transparent;
     cursor: pointer;
-    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.8);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 0.4),
+      0 16px 30px -10px rgb(0 0 0 / 0.75);
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1),
+      box-shadow 0.28s ease;
   }
   .big svg {
-    width: 38%;
-    height: 38%;
-    margin-left: 8%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
   }
   .big:hover {
-    background: var(--m-ink, #efe8da);
-    transform: translate(-50%, -50%) scale(1.05);
+    transform: translate(-50%, calc(-50% - 3px)) scale(1.04);
+    box-shadow:
+      0 3px 6px rgb(0 0 0 / 0.35),
+      0 24px 38px -12px rgb(0 0 0 / 0.7);
+  }
+  .big:active {
+    transform: translate(-50%, calc(-50% + 1px)) scale(0.96);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.5),
+      0 8px 16px -8px rgb(0 0 0 / 0.8);
+    transition-duration: 0.08s;
   }
 
-  /* THE BAR, under the picture. width 0 + min-width 100%: the bar takes
-     the picture's width and never widens it. */
+  /* THE BAR, under the picture: the ledger cover's dark leather, with one
+     gilt ruled line along its top (the first inset shadow) and a dark line
+     under that to seat it. The seal is the one rich object in the player;
+     everything else here is quiet cream that turns gilt when pointed at.
+     width 0 + min-width 100%: the bar takes the picture's width and never
+     widens it. */
   .bar {
     width: 0;
     min-width: 100%;
     box-sizing: border-box;
-    padding: 0.55rem 0.85rem 0.7rem;
-    background: rgb(0 0 0 / 0.38);
+    padding: 0.7rem 1rem 0.6rem;
+    background: linear-gradient(#34231a, #231710);
+    box-shadow:
+      inset 0 1px 0 rgb(214 198 155 / 0.6),
+      inset 0 2px 0 rgb(0 0 0 / 0.35);
     color: var(--m-ink, #efe8da);
     transition: opacity 0.35s ease;
   }
@@ -565,20 +982,37 @@ const LINK = 'text-caprock hover:underline';
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--m-ink, #efe8da);
-    color: var(--m-ground, #26221d);
+    background: transparent;
     cursor: pointer;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
+    transition: transform 0.2s ease;
+  }
+  .pp:hover {
+    transform: translateY(-1px);
+  }
+  .pp:active {
+    transform: translateY(1px) scale(0.96);
+    transition-duration: 0.08s;
   }
   .pp svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .ctl svg {
+    display: block;
+    flex: none;
     width: 1rem;
     height: 1rem;
+    margin: 0;
   }
   .pp .i-pause,
   .player.is-playing .pp .i-play {
     display: none;
   }
   .player.is-playing .pp .i-pause {
-    display: block;
+    display: inline;
   }
   .clock {
     font: 0.75rem/1.2 var(--mono);
@@ -596,23 +1030,27 @@ const LINK = 'text-caprock hover:underline';
     justify-content: center;
     min-width: 2.6rem;
     height: 2.6rem;
-    padding: 0 0.6rem;
-    border: 1px solid rgb(255 255 255 / 0.22);
-    border-radius: 2px;
+    padding: 0 0.5rem;
+    border: 0;
     background: transparent;
-    color: var(--m-ink, #efe8da);
-    font: 500 0.72rem/1 var(--mono);
-    letter-spacing: 0.08em;
+    color: #e2dac9;
+    font: 500 0.75rem/1 var(--mono);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
-  }
-  .ctl svg {
-    width: 1rem;
-    height: 1rem;
+    transition: color 0.2s ease;
   }
   .ctl:hover {
-    border-color: var(--m-rule, #b8957c);
+    color: #d6c69b;
+  }
+  /* A hairline of gilt between the transfer choice and the other controls. */
+  .rule {
+    flex: none;
+    width: 1px;
+    height: 1.1rem;
+    margin: 0 0.15rem;
+    background: rgb(214 198 155 / 0.3);
   }
   .ctl .i-unfs,
   .player.is-fs .ctl .i-fs {
@@ -638,97 +1076,218 @@ const LINK = 'text-caprock hover:underline';
     appearance: none;
   }
   .seek::-webkit-slider-runnable-track {
-    height: 3px;
+    height: 2px;
     background: linear-gradient(
       to right,
-      var(--m-ink, #efe8da) var(--p),
-      rgb(255 255 255 / 0.32) var(--p) var(--b),
-      rgb(255 255 255 / 0.14) var(--b)
+      #cfbf92 var(--p),
+      rgb(239 232 218 / 0.26) var(--p) var(--b),
+      rgb(239 232 218 / 0.12) var(--b)
     );
   }
   .seek::-moz-range-track {
-    height: 3px;
+    height: 2px;
     background: linear-gradient(
       to right,
-      var(--m-ink, #efe8da) var(--p),
-      rgb(255 255 255 / 0.32) var(--p) var(--b),
-      rgb(255 255 255 / 0.14) var(--b)
+      #cfbf92 var(--p),
+      rgb(239 232 218 / 0.26) var(--p) var(--b),
+      rgb(239 232 218 / 0.12) var(--b)
     );
   }
+  /* The handle is a gilt bead, like the beads round the seal's rim. */
   .seek::-webkit-slider-thumb {
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-top: calc(1.5px - 0.4rem);
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: calc(1px - 0.375rem);
     border: 0;
     border-radius: 50%;
-    background: var(--m-ink, #efe8da);
+    background: radial-gradient(circle at 35% 30%, #fbf5e6, #d6c69b 45%, #8d7f59);
+    box-shadow:
+      0 0 0 1px rgb(43 32 20 / 0.6),
+      0 1px 3px rgb(0 0 0 / 0.6);
     -webkit-appearance: none;
     appearance: none;
   }
   .seek::-moz-range-thumb {
-    width: 0.8rem;
-    height: 0.8rem;
+    width: 0.75rem;
+    height: 0.75rem;
     border: 0;
     border-radius: 50%;
-    background: var(--m-ink, #efe8da);
+    background: radial-gradient(circle at 35% 30%, #fbf5e6, #d6c69b 45%, #8d7f59);
+    box-shadow:
+      0 0 0 1px rgb(43 32 20 / 0.6),
+      0 1px 3px rgb(0 0 0 / 0.6);
   }
   .seek:focus {
     outline: none;
   }
   .seek:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 3px var(--m-rule, #b8957c);
+    box-shadow: 0 0 0 3px rgb(214 198 155 / 0.7);
   }
   .seek:focus-visible::-moz-range-thumb {
-    box-shadow: 0 0 0 3px var(--m-rule, #b8957c);
+    box-shadow: 0 0 0 3px rgb(214 198 155 / 0.7);
   }
 
-  /* The transfer switch, inside the bar so it is there in full screen too. */
+  /* The transfer switch, inside the bar so it is there in full screen
+     too. Not boxes: words, the chosen one in gilt with a gilt rule under it,
+     as the Register's catchwords are underlined. The underline is a bottom
+     border on a button 2.6rem tall, so the tap target stays full size. */
   .seg {
     display: inline-flex;
     flex-wrap: wrap;
+    gap: 0 1rem;
   }
   .seg-btn {
     height: 2.6rem;
-    padding: 0 0.8rem;
-    border: 1px solid rgb(255 255 255 / 0.22);
+    padding: 0.15rem 0 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
     background: transparent;
-    color: var(--m-ink, #efe8da);
+    color: #b3ab9c;
     font: 500 0.7rem/1.2 var(--mono);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
-  }
-  .seg-btn + .seg-btn {
-    margin-left: -1px;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
   .seg-btn:hover {
-    position: relative;
-    border-color: var(--m-rule, #b8957c);
+    color: var(--m-ink, #efe8da);
   }
   .seg-btn[aria-pressed='true'] {
-    position: relative;
-    background: var(--m-ink, #efe8da);
-    border-color: var(--m-ink, #efe8da);
-    color: var(--m-ground, #26221d);
+    color: #d6c69b;
+    border-bottom-color: #d6c69b;
   }
   .pp:focus-visible,
   .ctl:focus-visible,
   .big:focus-visible,
   .seg-btn:focus-visible,
   .topline a:focus-visible {
-    outline: 2px solid var(--m-rule, #b8957c);
+    outline: 2px solid rgb(214 198 155 / 0.7);
     outline-offset: 2px;
   }
-  /* A phone: the controls tighten to fit. */
+  /* A PHONE: the transfer choice takes a line of its own, centred under the
+     rest, so the row never wraps into an unpredictable jumble. (order moves
+     it after the speed and full-screen buttons; the hairline goes.) */
   @media (max-width: 40rem) {
-    .seg-btn {
-      padding: 0 0.55rem;
-      letter-spacing: 0.06em;
+    .seg,
+    .pick {
+      order: 10;
+      flex: 1 0 100%;
+      justify-content: center;
+    }
+    .pick {
+      display: flex;
+    }
+    .rule {
+      display: none;
     }
     .ctl {
       min-width: 2.4rem;
-      padding: 0 0.45rem;
+      padding: 0 0.4rem;
     }
+  }
+
+  /* THE TRANSFER MENU, for a reel with more than two: a select, so a phone
+     opens its own picker and a keyboard and screen reader get a real menu,
+     drawn to match the buttons beside it. The caret is a border corner on
+     the wrapper, not an image. */
+  .pick {
+    position: relative;
+    flex: none;
+    display: inline-block;
+  }
+  .pick select {
+    height: 2.6rem;
+    max-width: 14rem;
+    padding: 0.15rem 1.5rem 0 0;
+    border: 0;
+    border-bottom: 1px solid #d6c69b;
+    border-radius: 0;
+    background: transparent;
+    color: #d6c69b;
+    font: 500 0.7rem/1.2 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .pick select:hover {
+    color: var(--m-ink, #efe8da);
+  }
+  .pick select:focus-visible {
+    outline: 2px solid rgb(214 198 155 / 0.7);
+    outline-offset: 2px;
+  }
+  .pick option {
+    background: var(--m-ground, #26221d);
+    color: var(--m-ink, #efe8da);
+  }
+  /* THE GILT MENU, where the browser lets a menu's list be styled (Chrome
+     and Edge from 2025, others as they follow). Everywhere else this block
+     is skipped and the menu is the plain one above. Each entry carries its
+     length; in a plain menu that reads "Take 2 - 15:31". */
+  @supports (appearance: base-select) {
+    .pick select,
+    .pick ::picker(select) {
+      appearance: base-select;
+    }
+    .pick select::picker-icon {
+      display: none;
+    }
+    .pick ::picker(select) {
+      min-width: 15rem;
+      padding: 0.45rem 0;
+      border: 0;
+      background: linear-gradient(#34231a, #231710);
+      box-shadow:
+        inset 0 0 0 1px rgb(214 198 155 / 0.5),
+        0 24px 40px -16px rgb(0 0 0 / 0.85);
+      color: #e2dac9;
+    }
+    .pick option {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      background: transparent;
+      color: #e2dac9;
+      font: 500 0.72rem/1.2 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .pick option:checked {
+      color: #d6c69b;
+      background: rgb(214 198 155 / 0.1);
+    }
+    .pick option:hover,
+    .pick option:focus-visible {
+      background: rgb(214 198 155 / 0.14);
+      outline: none;
+    }
+    .pick option::checkmark {
+      color: #d6c69b;
+    }
+    .pick .opt-len {
+      margin-left: auto;
+      color: #b3ab9c;
+      letter-spacing: 0.04em;
+    }
+  }
+  .pick::after {
+    content: '';
+    position: absolute;
+    right: 0.3rem;
+    top: 50%;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-top: -0.3rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    color: #d6c69b;
+    transform: rotate(45deg);
+    pointer-events: none;
   }
 
   /* FULL SCREEN: the picture fills the screen, the reel's title fades in
@@ -747,6 +1306,9 @@ const LINK = 'text-caprock hover:underline';
   .player.is-fs .frame {
     position: absolute;
     inset: 0;
+    padding: 0;
+    background: #000;
+    box-shadow: none;
   }
   .player.is-fs video {
     width: 100%;
@@ -770,7 +1332,7 @@ const LINK = 'text-caprock hover:underline';
     transition: opacity 0.35s ease;
   }
   .fs-no {
-    color: var(--m-rule, #b8957c);
+    color: #cdbc90;
     font: 0.72rem/1.4 var(--mono);
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -788,7 +1350,72 @@ const LINK = 'text-caprock hover:underline';
     bottom: 0;
     width: auto;
     padding: 3.5rem 2.25rem 1.5rem;
-    background: linear-gradient(rgb(10 7 5 / 0), rgb(10 7 5 / 0.88));
+    background: linear-gradient(rgb(35 23 16 / 0), rgb(35 23 16 / 0.92) 38%);
+    box-shadow: none;
+  }
+  /* The gilt rule, in full screen, sits above the scrubber and fades out at
+     both ends, since the band itself has no top edge to rule. */
+  .player.is-fs .bar::before {
+    content: '';
+    display: block;
+    height: 1px;
+    margin: 0 0 0.7rem;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(214 198 155 / 0.6) 12%,
+      rgb(214 198 155 / 0.6) 88%,
+      transparent
+    );
+  }
+  /* In full screen the controls are ONE row under the scrubber: nothing
+     wraps into a second or third line over the picture. The edges keep
+     clear of a phone's notch and rounded corners (safe-area insets). */
+  .player.is-fs .ctl-row {
+    flex-wrap: nowrap;
+  }
+  .player.is-fs .bar,
+  .player.is-fs .fs-head {
+    padding-left: max(2.25rem, calc(env(safe-area-inset-left) + 1rem));
+    padding-right: max(2.25rem, calc(env(safe-area-inset-right) + 1rem));
+  }
+  .player.is-fs .bar {
+    padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+  }
+  /* A SHORT SCREEN - a phone held sideways - gets a slimmer frame: one line
+     of title, smaller buttons, less gradient. */
+  @media (max-height: 32rem) {
+    .player.is-fs .fs-head {
+      gap: 0.15rem;
+      padding-top: 0.8rem;
+      padding-bottom: 2rem;
+    }
+    .player.is-fs .fs-title {
+      overflow: hidden;
+      font-size: 1.15rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .player.is-fs .fs-no {
+      font-size: 0.62rem;
+    }
+    .player.is-fs .bar {
+      padding-top: 2rem;
+      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+    }
+    .player.is-fs .ctl-row {
+      gap: 0.6rem;
+      margin-top: 0.15rem;
+    }
+    .player.is-fs .pp {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+    .player.is-fs .ctl,
+    .player.is-fs .seg-btn,
+    .player.is-fs .pick select {
+      height: 2.2rem;
+    }
   }
   .player.is-fs.is-idle .bar,
   .player.is-fs.is-idle .fs-head {
@@ -804,7 +1431,8 @@ const LINK = 'text-caprock hover:underline';
     text-align: center;
     color: var(--m-quiet, #b3ab9c);
     font: 0.7rem/1.5 var(--mono);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
   .keys {
     display: none;
@@ -822,36 +1450,47 @@ const LINK = 'text-caprock hover:underline';
     }
   }
 
-  .record {
-    max-width: 46rem;
+  .record-grid {
+    display: grid;
+    gap: 2rem;
   }
-  .objects {
+  @media (min-width: 48rem) {
+    .record-grid {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+  .reel-photo {
+    margin: 0;
+  }
+  .reel-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow:
+      0 1px 1px rgb(26 25 25 / 0.18),
+      0 18px 26px -16px rgb(26 25 25 / 0.55);
+    transition: transform 0.25s ease;
+  }
+  .reel-photo .object-link:hover img {
+    transform: translateY(-3px);
+  }
+  .more-views {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 1.5rem;
+    gap: 0.75rem;
+    margin-top: 1rem;
   }
-  .object {
-    margin: 0;
+  .more-views img {
+    display: block;
+    width: auto;
+    height: 4.5rem;
+    box-shadow: 0 8px 14px -10px rgb(26 25 25 / 0.6);
   }
   .object-link {
     display: block;
     line-height: 0;
-  }
-  /* max-height, not height, so a wide photograph is never squashed. */
-  .object img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 14rem;
-    box-shadow:
-      0 1px 1px rgb(26 25 25 / 0.18),
-      0 12px 18px -12px rgb(26 25 25 / 0.55);
-    transition: transform 0.25s ease;
-  }
-  .object-link:hover img {
-    transform: translateY(-3px);
   }
   .object-link:focus-visible {
     outline: 2px solid var(--c-caprock);
@@ -859,14 +1498,38 @@ const LINK = 'text-caprock hover:underline';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .object img {
+    .dim,
+    .glow,
+    .topline,
+    .head,
+    .reel-photo img,
+    .end-seal {
       transition: none;
+    }
+    .big,
+    .pp {
+      transition: none;
+    }
+    .big:hover,
+    .big:active {
+      transform: translate(-50%, -50%);
+    }
+    .pp:hover,
+    .pp:active {
+      transform: none;
     }
     .object-link:hover img {
       transform: none;
     }
   }
   @media print {
+    .grain,
+    .room,
+    .dim,
+    .glow,
+    .endcard {
+      display: none !important;
+    }
     .screen-band {
       width: auto;
       margin: 0 0 1rem;
@@ -888,6 +1551,7 @@ const LINK = 'text-caprock hover:underline';
 </style>
 
 <script>
+  import { lightAt, drawRoom } from '../../../lib/print-room';
   // THE PLAYER.
   //
   // The browser's video does the playing; this draws the site's controls
@@ -909,6 +1573,90 @@ const LINK = 'text-caprock hover:underline';
   // ratio of their lengths: a Legacybox copy that holds only part of a reel
   // would throw a ratio of lengths far out.
   const FAST = 1.15;
+
+  // THE PRINT ROOM, as the collection pages draw it: the light for now, and
+  // again on resize, when the player or the fonts settle, and every five
+  // minutes. The "print" whose shadow the light casts is the whole player.
+  // Any failure leaves the band its flat ground; nothing depends on it.
+  function wireRoom(root: HTMLElement, band: HTMLElement, player: HTMLElement, signal: AbortSignal) {
+    const canvas = band.querySelector<HTMLCanvasElement>('[data-room-canvas]');
+    if (!canvas) return;
+    const work = document.createElement('canvas');
+    let queued = 0;
+    const paint = () => {
+      queued = 0;
+      if (signal.aborted) return;
+      const tint = getComputedStyle(root).getPropertyValue('--m-tint');
+      try {
+        const shadow = drawRoom(canvas, player as unknown as HTMLImageElement, tint, lightAt(Date.now()), work);
+        if (shadow) player.style.boxShadow = shadow;
+        canvas.classList.add('is-lit');
+      } catch {
+        // The flat ground it always was.
+      }
+    };
+    const soon = () => {
+      if (!queued) queued = requestAnimationFrame(paint);
+    };
+    const ro = new ResizeObserver(soon);
+    ro.observe(band);
+    ro.observe(player);
+    document.fonts?.ready.then(soon);
+    const timer = window.setInterval(soon, 5 * 60 * 1000);
+    signal.addEventListener('abort', () => {
+      ro.disconnect();
+      window.clearInterval(timer);
+      if (queued) cancelAnimationFrame(queued);
+    });
+    soon();
+  }
+
+  // THE FILM'S LIGHT. Once a second while the film plays, the picture is
+  // shrunk to 16 x 12 pixels and averaged, and the glow round the screen
+  // takes that colour - darkened a little and pulled toward warm, so it
+  // reads as light on a desk rather than a coloured box. Only when the page
+  // asked for the video with CORS (FILM_LIGHT); if the browser refuses to
+  // read the picture all the same, it stops trying and keeps the warm glow.
+  function wireGlow(video: HTMLVideoElement, glow: HTMLElement, signal: AbortSignal) {
+    if (video.crossOrigin !== 'anonymous') return;
+    const c = document.createElement('canvas');
+    c.width = 16;
+    c.height = 12;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    let timer = 0;
+    const sample = () => {
+      if (video.paused || video.readyState < 2) return;
+      try {
+        ctx.drawImage(video, 0, 0, 16, 12);
+        const d = ctx.getImageData(0, 0, 16, 12).data;
+        let r = 0, g = 0, b = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          r += d[i];
+          g += d[i + 1];
+          b += d[i + 2];
+        }
+        const n = d.length / 4;
+        const warm = (v: number, k: number) => Math.round(Math.min(255, (v / n) * 0.85 + k));
+        glow.style.color = `rgb(${warm(r, 22)} ${warm(g, 12)} ${warm(b, 0)})`;
+      } catch {
+        window.clearInterval(timer);
+        timer = -1;
+      }
+    };
+    const start = () => {
+      if (timer === 0) timer = window.setInterval(sample, 1000);
+      sample();
+    };
+    const stop = () => {
+      if (timer > 0) window.clearInterval(timer);
+      if (timer !== -1) timer = 0;
+    };
+    video.addEventListener('play', start, { signal });
+    video.addEventListener('pause', stop, { signal });
+    video.addEventListener('ended', stop, { signal });
+    signal.addEventListener('abort', stop);
+  }
 
   type Kind = 'own' | 'hd-render' | 'legacybox';
   const speedOf = (k: string) => (k === 'legacybox' ? 1 : FAST);
@@ -941,6 +1689,12 @@ const LINK = 'text-caprock hover:underline';
     if (!player || !video) return;
     signal.addEventListener('abort', () => video.pause());
 
+    const band = root.querySelector<HTMLElement>('[data-room]');
+    if (band) wireRoom(root, band, player, signal);
+    const glow = player.querySelector<HTMLElement>('[data-glow]');
+    if (glow) wireGlow(video, glow, signal);
+    const endcard = player.querySelector<HTMLElement>('[data-end]');
+
     const $ = <T extends Element>(sel: string) => player.querySelector<T>(sel);
     const bar = $<HTMLElement>('[data-bar]');
     const big = $<HTMLButtonElement>('[data-big]');
@@ -949,7 +1703,10 @@ const LINK = 'text-caprock hover:underline';
     const clk = $<HTMLElement>('[data-clock]');
     const speedBtn = $<HTMLButtonElement>('[data-speed]');
     const fsBtn = $<HTMLButtonElement>('[data-fs]');
-    const buttons = Array.from(player.querySelectorAll<HTMLButtonElement>('[data-transfer]'));
+    // The transfers: buttons when there are two, the entries of a menu when
+    // there are more. Either way each carries its data on data- attributes.
+    const choices = Array.from(player.querySelectorAll<HTMLElement>('[data-transfer]'));
+    const menu = $<HTMLSelectElement>('[data-pick]');
     const now = root.querySelector<HTMLElement>('[data-now]');
 
     // The transfer now showing: kind, frame rate and length.
@@ -958,12 +1715,13 @@ const LINK = 'text-caprock hover:underline';
       fps: Number(player.dataset.fps) || 30,
       duration: Number(player.dataset.duration) || 0,
     };
-    let current = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') ?? null;
+    let current =
+      choices.find((b) => b.getAttribute('aria-pressed') === 'true' || (b as HTMLOptionElement).selected) ?? null;
 
     /* ---- Which file --------------------------------------------- */
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const small = () => window.matchMedia('(max-width: 40rem)').matches || conn?.saveData === true;
-    const pick = (b: HTMLButtonElement) =>
+    const pick = (b: HTMLElement) =>
       (small() && b.dataset.src480) || b.dataset.src960 || b.dataset.src480 || '';
 
     /* ---- Speed --------------------------------------------------- */
@@ -1057,6 +1815,10 @@ const LINK = 'text-caprock hover:underline';
     const sync = () => {
       const playing = !video.paused && !video.ended;
       player.classList.toggle('is-playing', playing);
+      // The house lights: down while the film runs, up when it stops.
+      band?.classList.toggle('is-dark', playing);
+      // The card at the end, and only at the end.
+      if (endcard) endcard.hidden = !video.ended;
       pp?.setAttribute('aria-label', playing ? 'Pause' : 'Play');
       if (playing) started = true;
       if (big) big.hidden = started;
@@ -1072,6 +1834,16 @@ const LINK = 'text-caprock hover:underline';
     pp?.addEventListener('click', toggle, { signal });
     big?.addEventListener('click', toggle, { signal });
     video.addEventListener('click', toggle, { signal });
+    player.querySelectorAll<HTMLButtonElement>('[data-again]').forEach((b) =>
+      b.addEventListener(
+        'click',
+        () => {
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        },
+        { signal }
+      )
+    );
     video.addEventListener('dblclick', () => fullscreen(), { signal });
 
     /* ---- Full screen --------------------------------------------- */
@@ -1131,7 +1903,7 @@ const LINK = 'text-caprock hover:underline';
     signal.addEventListener('abort', () => window.clearTimeout(idle));
 
     /* ---- Transfers ----------------------------------------------- */
-    const choose = (b: HTMLButtonElement, keepPlace: boolean) => {
+    const choose = (b: HTMLElement, keepPlace: boolean) => {
       const src = pick(b);
       if (!src) return;
       const fromKind = state.kind;
@@ -1159,7 +1931,10 @@ const LINK = 'text-caprock hover:underline';
           );
         }
       }
-      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      choices.forEach((x) => {
+        if (x instanceof HTMLButtonElement) x.setAttribute('aria-pressed', String(x === b));
+      });
+      if (menu && b instanceof HTMLOptionElement) menu.value = b.value;
       if (now && b.dataset.summary) now.textContent = b.dataset.summary;
       current = b;
       applySpeed();
@@ -1175,23 +1950,21 @@ const LINK = 'text-caprock hover:underline';
 
     // ?transfer=<id> opens on that transfer.
     const asked = new URLSearchParams(location.search).get('transfer');
-    const askedBtn = asked ? buttons.find((b) => b.dataset.transfer === asked) : undefined;
+    const askedBtn = asked ? choices.find((b) => b.dataset.transfer === asked) : undefined;
     if (askedBtn) choose(askedBtn, false);
 
-    buttons.forEach((b) =>
-      b.addEventListener(
-        'click',
-        () => {
-          if (b === current) return;
-          choose(b, true);
-          const url = new URL(location.href);
-          if (b === buttons[0]) url.searchParams.delete('transfer');
-          else url.searchParams.set('transfer', b.dataset.transfer ?? '');
-          history.replaceState(history.state, '', url);
-        },
-        { signal }
-      )
-    );
+    const switchTo = (b: HTMLElement | undefined) => {
+      if (!b || b === current) return;
+      choose(b, true);
+      const url = new URL(location.href);
+      if (b === choices[0]) url.searchParams.delete('transfer');
+      else url.searchParams.set('transfer', b.dataset.transfer ?? '');
+      history.replaceState(history.state, '', url);
+    };
+    choices.forEach((b) => {
+      if (b instanceof HTMLButtonElement) b.addEventListener('click', () => switchTo(b), { signal });
+    });
+    menu?.addEventListener('change', () => switchTo(menu.selectedOptions[0]), { signal });
 
     // ARRIVING BY A LINK. The site's page transitions build the new page in
     // a detached document and then move it in, and a <video> made that way
@@ -1217,6 +1990,7 @@ const LINK = 'text-caprock hover:underline';
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
         const t = e.target as HTMLElement | null;
         if (t?.closest('input:not([data-seek]), textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+        // (The transfer menu is a select, so it keeps its own keys too.)
         const onControl = !!t?.closest('button, a, [data-seek]');
         switch (e.key) {
           case ' ':
@@ -1258,6 +2032,19 @@ const LINK = 'text-caprock hover:underline';
     if (big) big.hidden = !video.paused;
     applySpeed();
     sync();
+
+    // ?play=1 - arriving from the card at the end of the previous reel:
+    // start this one. The films are silent, so muting costs nothing and is
+    // what lets every browser start a video without a fresh click.
+    const params = new URLSearchParams(location.search);
+    if (params.get('play') === '1') {
+      params.delete('play');
+      const url = new URL(location.href);
+      url.search = params.toString();
+      history.replaceState(history.state, '', url);
+      video.muted = true;
+      video.play().catch(() => {});
+    }
   }
 
   document.addEventListener('astro:page-load', wire);

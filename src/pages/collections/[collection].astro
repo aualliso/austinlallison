@@ -1753,6 +1753,7 @@ const PRIVATE_MARK =
     wireView(root, ac.signal);
     wirePeople(root, ac.signal);
     wireRoom(root, ac.signal);
+    wireReels(root, ac.signal);
     const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-order]'));
     const status = root.querySelector<HTMLElement>('[data-order-status]');
     buttons.forEach((b) =>
@@ -1771,6 +1772,26 @@ const PRIVATE_MARK =
         },
         { signal: ac.signal }
       )
+    );
+  }
+
+  // FILMS (2026-12): the clicked reel's photograph carries into the player,
+  // whose frame is named reel-<slug> on the film page. The name is given
+  // only on the click, to the one photograph clicked: named in the markup,
+  // a page of a hundred reels would hand a hundred photographs to every
+  // page transition.
+  function wireReels(root: HTMLElement, signal: AbortSignal) {
+    if (root.dataset.unit !== 'reel') return;
+    root.addEventListener(
+      'click',
+      (e) => {
+        const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a.entry-link');
+        const img = link?.closest('.entry')?.querySelector<HTMLElement>('.entry-thumb');
+        if (!link || !img) return;
+        const slug = new URL(link.href).pathname.split('/').filter(Boolean).pop();
+        if (slug) img.style.viewTransitionName = `reel-${slug}`;
+      },
+      { signal }
     );
   }
 

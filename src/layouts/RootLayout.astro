@@ -29,6 +29,12 @@ interface Props {
      Use it sparingly. Text set edge to edge on a phone is unreadable,
      which is exactly what the default is protecting. */
   bleed?: boolean;
+  /* Flush top. Drops only main's top padding (py-12 becomes pb-12) so
+     the page's first element meets the header. For pages that open on
+     a dark band - every page under /collections - where the 48px of
+     padding otherwise shows as a strip of page colour between the
+     header and the band. Gutters, max-width and bottom padding stay. */
+  flushTop?: boolean;
   hideNav?: boolean;
   hideFoot?: boolean;
 }
@@ -39,6 +45,7 @@ const {
   image,
   prose,
   bleed = false,
+  flushTop = false,
   hideNav = false,
   hideFoot = false,
 } = Astro.props;
@@ -78,7 +85,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 {!hideNav && <Header />}
 
 <!-- The main page content container -->
-	<main class:list={['flex-grow w-full', !bleed && 'max-w-7xl mx-auto px-6 py-12']}>
+	<main class:list={['flex-grow w-full', !bleed && 'max-w-7xl mx-auto px-6', !bleed && (flushTop ? 'pb-12' : 'py-12')]}>
 
   		<div class:list={[prose && !bleed && 'prose prose-neutral', 'max-w-none font-sans']}>
     	<slot />

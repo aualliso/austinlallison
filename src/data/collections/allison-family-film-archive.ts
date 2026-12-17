@@ -52,9 +52,9 @@ const filed = (year: number): DateEstimate => ({
 export const COLLECTION: Collection = {
   slug: 'allison-family-film-archive',
   title: 'Allison Family Film Archive',
-  custody: 'TODO: how the reels came to you.',
+  custody: 'These reels came to me when my grandmother, Jean Allison, moved from Muleshoe to Lubbock in 2011. They remain in my possession.',
   scope:
-    'Home movies on 8mm film, one reel at a time. Some were shot by Harold Lamar Allison, whose titles are written on many of the reels; who shot the rest is not recorded. Transferred in 2013, and some reels again by Legacybox.',
+    'The digitized 8mm film collection of Harold and Jean Allison. Most were shot by Harold and Jean, whose titles are hand-written on many of the reels; who shot the rest is not recorded. Transferred in 2013, and some reels again by Legacybox in 2023.',
   arrangement: 'By year, and by reel number within each year.',
   lines: ['Allison'],
   places: [],

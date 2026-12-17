@@ -46,8 +46,10 @@ const BY_REEL = new Map(Object.values(ENTRIES).map((e) => [e.reel, e]));
 export type Transfer = {
   id: string;
   kind: Kind;
-  /** What the switch says: '2013 transfer', 'Legacybox'. */
+  /** Its full name, for the record: '2013 transfer, take 2', 'Legacybox'. */
   label: string;
+  /** Its short name, for the player's switch: 'Take 2', 'Legacybox'. */
+  short: string;
   /** Who made it and how, in a few words. */
   made: string;
   width: number;
@@ -84,22 +86,37 @@ function build(entry: Entry): Film {
         `transfers (${ids.join(', ')}) in film-media.json. Run: npm run films`
     );
   }
-  const own = ids.filter((id) => entry.versions[id].kind === 'own');
   const sorted = ids.sort(
     (a, b) =>
       Number(b === entry.default) - Number(a === entry.default) ||
       ORDER[entry.versions[a].kind] - ORDER[entry.versions[b].kind] ||
       a.localeCompare(b)
   );
+  // Takes are numbered in the order they are shown, so the default - shown
+  // first - is take 1, and the switch reads 1, 2, 3 from left to right.
+  const own = sorted.filter((id) => entry.versions[id].kind === 'own');
   const transfers = sorted.map((id): Transfer => {
     const v = entry.versions[id];
-    const take = own.length > 1 && v.kind === 'own' ? `, take ${own.indexOf(id) + 1}` : '';
+    const n = own.indexOf(id) + 1;
     const label =
-      v.kind === 'own' ? `2013 transfer${take}` : v.kind === 'hd-render' ? '2013 HD render' : 'Legacybox';
+      v.kind === 'own'
+        ? `2013 transfer${own.length > 1 ? `, take ${n}` : ''}`
+        : v.kind === 'hd-render'
+          ? '2013 HD render'
+          : 'Legacybox';
+    const short =
+      v.kind === 'own'
+        ? own.length > 1
+          ? `Take ${n}`
+          : '2013 transfer'
+        : v.kind === 'hd-render'
+          ? 'HD render'
+          : 'Legacybox';
     return {
       id,
       kind: v.kind,
       label,
+      short,
       made: MADE[v.kind],
       width: v.width,
       height: v.height,
