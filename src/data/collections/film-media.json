@@ -33,7 +33,8 @@
           "480": "https://iiif.austinlallison.com/films/reel-001/legacybox-ce0ad64b8772/480.mp4"
         },
         "poster": "https://iiif.austinlallison.com/films/reel-001/legacybox-ce0ad64b8772/poster.jpg",
-        "key": "films/reel-001/legacybox-ce0ad64b8772/"
+        "key": "films/reel-001/legacybox-ce0ad64b8772/",
+        "posterName": "poster.jpg"
       },
       "own-dsc-6855": {
         "kind": "own",
@@ -49,8 +50,9 @@
           "480": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6855-f078366281ee/480.mp4",
           "960": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6855-f078366281ee/960.mp4"
         },
-        "poster": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6855-f078366281ee/poster.jpg",
-        "key": "films/reel-001/own-dsc-6855-f078366281ee/"
+        "poster": "https://iiif.austinlallison.com/films/reel-001/own-dsc-6855-f078366281ee/poster-550.jpg",
+        "key": "films/reel-001/own-dsc-6855-f078366281ee/",
+        "posterName": "poster-550.jpg"
       },
       "own-dsc-6329": {
         "kind": "own",

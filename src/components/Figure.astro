@@ -6,7 +6,16 @@
 // through astro:assets (intrinsic width/height, srcset, modern formats). If
 // not, it falls back to /images/<set.dir>/ with lazy/async decoding. So this
 // works whether or not an article's images have been moved into src/assets.
+//
+// THE FALLBACK HOLDS ITS SPACE. Its width and height are read from the file
+// in public/ when the site is built, so the browser reserves each figure's
+// box before the picture arrives. Without them a lazy figure is zero pixels
+// tall until it loads, and the page grows under the reader as it does: the
+// first jump to an endnote landed short, because figures scrolled past on
+// the way loaded and pushed the endnote down mid-scroll.
 import { Image } from 'astro:assets';
+import sharp from 'sharp';
+import path from 'node:path';
 import type { FigureSet } from '../lib/citation';
 import { figure, figureNumber } from '../lib/citation';
 
@@ -44,6 +53,33 @@ const seg = set.dir ? `${set.dir}/` : '';
 const resolve = (file: string) =>
   assets[`/src/assets/publications/${seg}${file}`]?.default;
 
+/**
+ * The real pixel size of a file under public/images/, for the fallback
+ * <img>. A camera that stores the picture on its side records that in EXIF
+ * (orientation 5 to 8), and the browser turns it upright, so the two sides
+ * are swapped to match. A file that cannot be read gets no size, exactly as
+ * before, and says so in the build log rather than failing the build.
+ */
+const publicSize = async (file: string) => {
+  const p = path.join(process.cwd(), 'public', 'images', seg, file);
+  try {
+    const m = await sharp(p).metadata();
+    if (!m.width || !m.height) return undefined;
+    const turned = (m.orientation ?? 1) >= 5;
+    return turned ? { width: m.height, height: m.width } : { width: m.width, height: m.height };
+  } catch {
+    console.warn(`[Figure] could not read the size of ${p}; it will load without a reserved box`);
+    return undefined;
+  }
+};
+
+const plates = await Promise.all(
+  f.plates.map(async (plate) => {
+    const asset = resolve(plate.file);
+    return { plate, asset, size: asset ? undefined : await publicSize(plate.file) };
+  })
+);
+
 const sizeClass = {
   xs: 'max-w-xs',
   sm: 'max-w-sm',
@@ -77,8 +113,7 @@ const widths = multi ? [320, 480, 720] : [480, 800, 1200];
 >
   <div class:list={[multi && 'grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4']}>
     {
-      f.plates.map((plate) => {
-        const asset = resolve(plate.file);
+      plates.map(({ plate, asset, size }) => {
         return (
           <div>
             {asset ? (
@@ -95,9 +130,11 @@ const widths = multi ? [320, 480, 720] : [480, 800, 1200];
               <img
                 src={`/images/${seg}${plate.file}`}
                 alt={plate.alt ?? ''}
+                width={size?.width}
+                height={size?.height}
                 loading={lead ? 'eager' : 'lazy'}
                 decoding="async"
-                class="w-full border border-haze rounded-sm shadow-sm"
+                class="w-full h-auto border border-haze rounded-sm shadow-sm"
               />
             )}
             {plate.label && (

@@ -163,7 +163,7 @@ export function requireFilm(item: ResolvedItem): Film {
 
 /** 944.4 -> '15 min 44 s'; 3725 -> '1 hr 2 min'. */
 export function formatRuntime(seconds: number): string {
-  const s = Math.round(seconds);
+  const s = Math.floor(seconds);
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const r = s % 60;

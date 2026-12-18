@@ -128,6 +128,12 @@
   }
 }
 
+@font-face {
+  font-family: 'Austin Allison Hand';
+  src: url('/fonts/AustinAllisonHand-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
 /* Global Markdown Typography Handlers */
 article blockquote, .prose blockquote {
   border-left: 3px solid #B85A38 !important; /* Solid Caprock Rust Line */

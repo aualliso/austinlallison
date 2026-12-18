@@ -19,12 +19,11 @@
  * of the viewport width, centred, at its true aspect ratio. It then
  * navigates to /photography/<slug>?from=<plate index>.
  *
- * The light table must OPEN in that same state — that plate, centred,
- * at that width — and then ease out to its normal view. If it opens at
- * its default scale instead, the two halves do not line up and the
- * whole effect reads as a page load with a flourish. The receiving
- * block is small and I have written it out in chat; it belongs in
- * [slug].astro, which I have not seen.
+ * The light table must OPEN in that same state — that plate, centred
+ * on the full viewport, at that width — and then ease out to its normal
+ * view. If it opens at its default scale instead, the two halves do not
+ * line up and the whole effect reads as a page load with a flourish.
+ * The receiving side is in [slug].astro.
  *
  * EXIT_WIDTH_VW is the contract. It lives in one place here and must
  * be repeated in one place there. If you change it, change both.
@@ -52,18 +51,22 @@
  *
  * The zoom is only truthful if the cover is a real plate with real
  * board coordinates, so `deskFor` looks the cover up among the
- * gallery's plates by filename. Escarpments passes: its cover is
- * escarpment20.jpg. Water DOES NOT — water/water-cover.jpg is a
- * cover-only file that is not on the desk — so it falls back to plain
- * navigation with no animation, silently and correctly. Point that
- * series' `cover` at the Tule Creek plate and it joins in.
+ * gallery's plates by filename. A series whose cover is a cover-only
+ * file, not one of the plates on its desk, falls back to plain
+ * navigation with no animation, silently and correctly. Point its
+ * `cover` at a plate and it joins in.
  *
  * ── SNAP, SVH, PINCH, BACK ────────────────────────────────────────
  *
- * Snap is PROXIMITY: mandatory fights the footer and makes a short
- * trackpad flick feel overruled. Panes are svh because on mobile vh is
- * the tallest the viewport ever gets, so the bottom of every pane
- * would hide behind browser chrome.
+ * Snap is mostly OFF now. Where the panes hold (a pointer, from a
+ * tablet up) a pinned pane is already at rest; on a touchscreen the
+ * toolbar re-snaps the page under the thumb; during the opening it
+ * would swallow the fly-through. What is left is PROXIMITY snap on a
+ * narrow window with a mouse — never mandatory, which fights the footer
+ * and makes a short trackpad flick feel overruled. See the global
+ * sheet. Panes are svh because on mobile vh is the tallest the
+ * viewport ever gets, so the bottom of every pane would hide behind
+ * browser chrome.
  *
  * The old data-astro-reload is gone, replaced by a CONDITIONAL hard
  * load. The reason it existed: a View Transition carries the visual
@@ -103,9 +106,6 @@ const coverAlt = (s: (typeof series)[number]) =>
     ? s.coverAlt
     : `${s.title} — ${s.coverLabel}`;
 
-/* Where this cover sits on its desk. Null when the cover is not a
-   plate, which disables the zoom for that series rather than faking a
-   position it does not have. */
 /* The prints under the top one. Up to STRIP_MAX plates from the same
    desk, skipping the cover — the point is to show there is more here,
    so repeating the photograph already filling the screen would waste a
@@ -235,10 +235,6 @@ const colophon: [string, string][] = [
    the header already carries. */
 const OPENING_LINE = DESCRIPTION.replace(/,? by Austin Allison\.?$/, '.');
 
-/* What the opening's top line counts: the series in the album and the
-   plates published across them, from the same totals as the colophon. */
-const SERIES_WORD = NUMBER_WORDS[series.length] ?? String(series.length);
-const OPENING_TALLY = `${SERIES_WORD[0].toUpperCase()}${SERIES_WORD.slice(1)} series \u00B7 ${backTotal} plates`;
 
 function stripFor(s: (typeof series)[number]) {
   const g = galleries.find((x) => x.slug === s.slug);
@@ -253,6 +249,9 @@ function stripFor(s: (typeof series)[number]) {
     }));
 }
 
+/* Where this cover sits on its desk. Null when the cover is not a
+   plate, which disables the zoom for that series rather than faking a
+   position it does not have. */
 function deskFor(s: (typeof series)[number]) {
   const g = galleries.find((x) => x.slug === s.slug);
   if (!g) return null;
@@ -385,8 +384,8 @@ if (belowHorizon.length) {
           .opening-paper   an SVG sheet of paper with the title masked
                            out of it, so the photo shows only in the
                            letters; the scroll scales the mask
-          .opening-top / .opening-foot   the small type, which fades as
-                           soon as you start to scroll
+          .opening-foot    the contents, which fade as soon as you
+                           start to scroll
 
         The section is taller than the screen by the length of the fly-
         through, and the stage is sticky inside it. Its last screen
@@ -420,13 +419,19 @@ if (belowHorizon.length) {
           ))}
           {/* Today's light, laid over whichever cover is in the letters:
               the sky over Lubbock at this minute. The letters are windows,
-              and this is what it looks like outside them. Three plain
-              layers with blend modes, no filters (the thing that has been
-              slow in Firefox here). It fades as you fly through the M, so
-              the frame that hands over to Series I is the photograph as
-              the pane shows it, under its own sun. */}
+              and this is what it looks like outside them. Plain layers with
+              blend modes, no filters (the thing that has been slow in
+              Firefox here). It fades as you fly through the M, so the frame
+              that hands over to Series I is the photograph as the pane
+              shows it, under its own sun.
+
+              HELD LIGHT, because of the rule in THE DESK IS LIT BY THE
+              PLATE'S OWN SUN: light on a photograph is editing the picture.
+              The opening is the one exception, and it stays a suggestion of
+              the hour - a warm edge at sunrise and sunset, a little shade
+              at night - never enough to change the photograph. No colour is
+              ever taken out. See sky() in the script for the ceilings. */}
           <div class="opening-light">
-            <span class="opening-grey"></span>
             <span class="opening-flat"></span>
             <span class="opening-dim"></span>
             <span class="opening-sun"></span>
@@ -455,12 +460,13 @@ if (belowHorizon.length) {
             </radialGradient>
             <mask id="opening-window" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">
               <rect x="-100000" y="-100000" width="200000" height="200000" fill="#fff" />
-              {/* The stroke thickens every stroke of the letters by the same
-                  amount, hairlines included, so the photograph shows
-                  through the whole word and not just the round letters,
-                  while the letters stay the site's own Cormorant. The
-                  script sets its width from the type size (THICKEN). */}
-              <g class="opening-word font-serif" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round">
+              {/* A stroke can thicken every stroke of the letters by the
+                  same amount, hairlines included, while the letters stay
+                  the site's own Cormorant. The script sets its width from
+                  the type size (THICKEN); this default is the same share
+                  of the 250px fallback size, so the page reads the same
+                  with or without JavaScript. */}
+              <g class="opening-word font-serif" fill="#000" stroke="#000" stroke-width="0.25" stroke-linejoin="round">
                 <text x="80" y="420" font-size="250">Visual</text>
                 <text x="80" y="650" font-size="250" textLength="1280" lengthAdjust="spacingAndGlyphs">Monographs</text>
                 <text x="80" y="880" font-size="250"></text>
@@ -486,12 +492,6 @@ if (belowHorizon.length) {
 
         <h1 id="album-title" class="sr-only">Visual Monographs</h1>
         <p class="sr-only">{OPENING_LINE}</p>
-
-        <div class="opening-top">
-          <p class="opening-eyebrow">Photography</p>
-          <p class="opening-eyebrow opening-hour" aria-live="off"></p>
-          <p class="opening-eyebrow opening-tally">{OPENING_TALLY}</p>
-        </div>
 
         <div class="opening-foot">
           <p class="opening-cue">
@@ -656,9 +656,9 @@ if (belowHorizon.length) {
               counts — it says how many are left and what they are,
               rather than restating that pages scroll.
 
-              The last pane points down to the back matter, which the
-              footer carries on this page (Footer.astro): the indexes, the
-              colophon, and the way back to the contents. */}
+              The last pane points down to the back matter, the album's
+              own last section (below): the indexes, the colophon, and the
+              way back to the contents. */}
           <a class="catchword" href={next ? `#${next.slug}` : '#back-matter'}>
             {next ? <>{next.number}. {next.title} &rarr;</> : <>Back matter &darr;</>}
           </a>
@@ -668,20 +668,6 @@ if (belowHorizon.length) {
       );
     })}
 
-    {/* Shown at EVERY width now. It was lg-and-up, which meant that on
-        a phone — where one pane fills the screen and nothing peeks over
-        the fold — nothing indicated the album held more than one
-        series. That is the fact a scroll hint should carry, and this is
-        the element that carries it.
-
-        Exposed to assistive tech rather than aria-hidden: these are
-        tappable controls, and hiding a control a sighted touch user can
-        press is worse than mildly duplicating the headings. Numerals
-        appear from lg, where there is room for them.
-
-        The rail-tick and rail-no CLASSES MATTER — the current-pane
-        styling below hangs off them, and without them the observer sets
-        data-current on an element nothing is listening to. */}
     {/* The same room for everything outside the pane that is leaving:
         the strip of viewport under the header, once the header has
         faded. Fixed, below the leaving pane (which lifts to z-45) and
@@ -747,6 +733,19 @@ if (belowHorizon.length) {
 
     <div class="room-veil" aria-hidden="true"></div>
 
+    {/* THE RAIL. From a tablet up, numerals and all; hidden on a phone,
+        where it sat over the prints and the catchword at the foot of
+        every pane already says what comes next (see the rail styles).
+        Hidden too over the opening and the back matter, which are paper,
+        not photographs.
+
+        Exposed to assistive tech rather than aria-hidden: these are
+        controls, and hiding a control a sighted user can press is worse
+        than mildly duplicating the headings.
+
+        The rail-tick and rail-no CLASSES MATTER — the current-pane
+        styling hangs off them, and without them the observer sets
+        data-current on an element nothing is listening to. */}
     <nav class="rail flex flex-col gap-2" aria-label="Series">
       {series.map((s) => (
         <a
@@ -943,9 +942,10 @@ if (belowHorizon.length) {
        --l-glow-a   the stronger glow on the side the sun is on
        --l-x        that side: the left in the morning, the right in
                     the evening, as you face south from the Caprock
-       --l-dim      night: the picture taken down toward blue-black
+       --l-dim      night: the picture a little toward blue-black
        --l-flat     cloud: the picture a shade darker and flatter
-       --l-grey     colour taken out, for night and a little for cloud */
+     All held low on purpose (see sky() in the script): the photographs
+     stay themselves at every hour, and the light is only a hint of it. */
   .opening-light {
     position: absolute;
     inset: 0;
@@ -955,11 +955,6 @@ if (belowHorizon.length) {
   .opening-light span {
     position: absolute;
     inset: 0;
-  }
-
-  .opening-grey {
-    background: rgb(128 128 128 / var(--l-grey, 0));
-    mix-blend-mode: saturation;
   }
 
   .opening-dim {
@@ -978,10 +973,6 @@ if (belowHorizon.length) {
       radial-gradient(70% 80% at var(--l-x, 80%) 60%, rgb(var(--l-warm, 232 168 92) / var(--l-glow-a, 0)), transparent 72%),
       linear-gradient(rgb(var(--l-warm, 232 168 92) / var(--l-warm-a, 0)), rgb(var(--l-warm, 232 168 92) / var(--l-warm-a, 0)));
     mix-blend-mode: soft-light;
-  }
-
-  .opening-hour:empty {
-    display: none;
   }
 
   .opening-paper {
@@ -1005,7 +996,6 @@ if (belowHorizon.length) {
     font-weight: 700;
   }
 
-  .opening-top,
   .opening-foot {
     position: absolute;
     left: 0;
@@ -1015,17 +1005,8 @@ if (belowHorizon.length) {
     opacity: var(--chrome, 1);
   }
 
-  .opening-stage[data-flying] .opening-top,
   .opening-stage[data-flying] .opening-foot {
     visibility: hidden;
-  }
-
-  .opening-top {
-    top: 0;
-    padding-top: 1.25rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
   }
 
   .opening-foot {
@@ -1033,14 +1014,6 @@ if (belowHorizon.length) {
     padding-bottom: 1.25rem;
   }
 
-  /* a phone has room for two of the three: the light wins over the count */
-  @media (max-width: 767px) {
-    .opening-top:has(.opening-hour:not(:empty)) .opening-tally {
-      display: none;
-    }
-  }
-
-  .opening-eyebrow,
   .opening-cue {
     margin: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -1117,15 +1090,10 @@ if (belowHorizon.length) {
       --opening-pad: 2.5rem;
     }
 
-    .opening-top {
-      padding-top: 1.75rem;
-    }
-
     .opening-foot {
       padding-bottom: 2rem;
     }
 
-    .opening-eyebrow,
     .opening-cue {
       font-size: 11px;
     }
@@ -1478,13 +1446,6 @@ if (belowHorizon.length) {
   }
 
 
-  /* Departure state. The slip and the nav wash leave first so the
-     photograph is alone as it contracts. */
-  /* ── the prints underneath ──────────────────────────────────
-     They sit below the bottom edge with only their top margin
-     showing, the way a stack of prints shows under the one you are
-     looking at. Approaching the pane lifts them. The resting peek is
-     larger on touch, where there is no hover to discover them with. */
   /* ── the bottom of the pane ─────────────────────────────────
      The slip and the prints share one row rather than being
      positioned independently. Two earlier attempts hung the strip off
@@ -1802,6 +1763,8 @@ if (belowHorizon.length) {
     animation: slip-ink 420ms ease-out 480ms backwards;
   }
 
+  /* Departure state. The slip, the prints, the label and the catchword
+     leave first, so the photograph is alone as it contracts. */
   .pane.is-leaving .foot,
   .pane.is-leaving .plateline,
   .pane.is-leaving .catchword {
@@ -2484,11 +2447,6 @@ if (belowHorizon.length) {
 </style>
 
 <style is:global>
-  /* A custom property only INTERPOLATES if it is registered, and the
-     gutter is nothing but an interpolation of this number. Unregistered
-     it would jump 0 to 1 with no travel. Global because @property is
-     document-scoped whatever block it is written in, and hiding it in a
-     scoped sheet only makes that surprising later. */
   /* The header fades with the rest of the album on the way into a desk,
      so the room can fill the viewport. Global because the header is
      another component; the class sits on <html>, which the light
@@ -2499,10 +2457,33 @@ if (belowHorizon.length) {
     transition: opacity 420ms ease;
   }
 
+  /* A custom property only INTERPOLATES if it is registered, and the
+     gutter is nothing but an interpolation of this number. Unregistered
+     it would jump 0 to 1 with no travel. Global because @property is
+     document-scoped whatever block it is written in, and hiding it in a
+     scoped sheet only makes that surprising later. */
   @property --gutter-t {
     syntax: '<number>';
     inherits: true;
     initial-value: 0;
+  }
+
+  /* ── THE PAPER UNDER THE FOOTER ─────────────────────────────
+     The Caprock's sky starts transparent at its top and deepens to the
+     header's sky over the land, so whatever is behind it shows through
+     at first: on every other page the plain white page, here the album's
+     paper. The page itself is given that paper — the same colour and
+     fibre as the back matter — so the back matter does not stop at an
+     edge; it fades straight up into the sky over the escarpment.
+     :has() keeps it to the album; where it is not supported the page
+     keeps its own white, and the seam is only a slight change of tone. */
+  html:has(.album) {
+    background-color: #f3f0e9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+  }
+
+  html:has(.album) body {
+    background: transparent;
   }
 
   /* Astro ships this only on routes rendering this component. Change
@@ -2522,24 +2503,6 @@ if (belowHorizon.length) {
      place removes the window entirely. Re-enabling it at scroll
      position 0 moves nothing, because by then pane one's snap area
      starts at 0 too. */
-  /* ── THE PAPER UNDER THE FOOTER ─────────────────────────────
-     The Caprock's sky starts transparent at its top and deepens to the
-     header's sky over the land, so whatever is behind it shows through
-     at first: on every other page the plain white page, here the album's
-     paper. The page itself is given that paper — the same colour and
-     fibre as the back matter — so the back matter does not stop at an
-     edge; it fades straight up into the sky over the escarpment.
-     :has() keeps it to the album; where it is not supported the page
-     keeps its own white, and the seam is only a slight change of tone. */
-  html:has(.album) {
-    background-color: #f3f0e9;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
-  }
-
-  html:has(.album) body {
-    background: transparent;
-  }
-
   html {
     scroll-snap-type: none;
     scroll-behavior: smooth;
@@ -2777,11 +2740,6 @@ if (belowHorizon.length) {
     }
   }
 
-  /* The header is sticky and its height varies with breakpoint and
-     content, so the pane height that depends on it has to be measured
-     rather than assumed. Runs before restore(), so a returning reader
-     is scrolled against the correct pane height rather than one that
-     changes under them a frame later. */
   function hasSavedReturn() {
     try {
       return !!sessionStorage.getItem(KEY);
@@ -2807,6 +2765,11 @@ if (belowHorizon.length) {
     root.setAttribute('data-album-ready', '');
   }
 
+  /* The header is sticky and its height varies with breakpoint and
+     content, so the pane height that depends on it has to be measured
+     rather than assumed. Runs before restore(), so a returning reader
+     is scrolled against the correct pane height rather than one that
+     changes under them a frame later. */
   function trackHeaderHeight() {
     const sticky = document.getElementById('horizon-sticky');
     const root = document.documentElement;
@@ -2868,12 +2831,6 @@ if (belowHorizon.length) {
     document.head.appendChild(link);
   }
 
-  /* Marks the pane filling most of the screen. threshold 0.5 with one
-     pane per viewport means exactly one qualifies at a time, and
-     mid-scroll the last to cross wins — which is the one you are
-     moving toward. The same crossing is the cue to warm that pane's
-     desk, which is why the two share an observer rather than running
-     a second one over the same elements. */
   /* The rail is position: fixed and sits outside every pane, so it
      cannot inherit the current cover's sampled ink the way the
      catchword does. Copying three custom properties across on the
@@ -2892,6 +2849,12 @@ if (belowHorizon.length) {
     }
   }
 
+  /* Marks the pane filling most of the screen. threshold 0.5 with one
+     pane per viewport means exactly one qualifies at a time, and
+     mid-scroll the last to cross wins — which is the one you are
+     moving toward. The same crossing is the cue to warm that pane's
+     desk, which is why the two share an observer rather than running
+     a second one over the same elements. */
   function trackRail(album: HTMLElement) {
     const marks = album.querySelectorAll<HTMLElement>('.rail-mark');
     if (!marks.length || !('IntersectionObserver' in window)) return;
@@ -2980,8 +2943,12 @@ if (belowHorizon.length) {
      a hairline. A two-pass chamfer distance over the glyph drawn on a
      small canvas; under a millisecond for one letter. */
   /* How much the stroke around the letters thickens them, as a share
-     of the type size: 0.03 adds 3% of the size to every stroke, about
-     7px at 230px. 0 is the bare typeface. */
+     of the type size. At 0.001 it is about a quarter of a pixel - the bare
+     typeface, near enough - which is what the page ships with now. 0.03
+     adds 3% of the size to every stroke (about 7px at 230px), so the
+     photograph shows through the hairlines as well as the round letters.
+     The no-JavaScript mask's stroke-width in the markup is set to match
+     this at its 250px default size; change the two together. */
   const THICKEN = 0.001;
 
   function thickest(ch: string, font: string, line: number) {
@@ -3041,9 +3008,8 @@ if (belowHorizon.length) {
     const svg = stage?.querySelector<SVGSVGElement>('.opening-paper');
     const word = svg?.querySelector<SVGGElement>('.opening-word');
     const photos = stage?.querySelector<HTMLElement>('.opening-photos');
-    const top = stage?.querySelector<HTMLElement>('.opening-top');
     const foot = stage?.querySelector<HTMLElement>('.opening-foot');
-    if (!opening || !stage || !svg || !word || !photos || !top || !foot) return;
+    if (!opening || !stage || !svg || !word || !photos || !foot) return;
 
     const lines = [...word.querySelectorAll<SVGTextElement>('text')];
     const imgs = [...photos.querySelectorAll<HTMLImageElement>('.opening-photo')];
@@ -3081,7 +3047,6 @@ if (belowHorizon.length) {
       if (!from || !to || (from[0] === to[0] && from[1] === to[1])) return null;
       return { from, to };
     })();
-    const hourEl = top.querySelector<HTMLElement>('.opening-hour');
 
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hover = matchMedia('(hover: hover)').matches;
@@ -3129,9 +3094,12 @@ if (belowHorizon.length) {
         t.setAttribute('y', '0');
       });
 
-      const pad = parseFloat(getComputedStyle(top!).paddingLeft) || 20;
+      const fs = getComputedStyle(foot!);
+      const pad = parseFloat(fs.paddingLeft) || 20;
       const box = stage!.getBoundingClientRect();
-      const roomTop = top!.getBoundingClientRect().bottom - box.top + 8;
+      // nothing above the title now: it keeps the same margin from the top
+      // of the stage that the contents keep from the bottom
+      const roomTop = parseFloat(fs.paddingBottom) || 20;
       const roomBottom = foot!.getBoundingClientRect().top - box.top - 12;
       const roomW = W - pad * 2;
       const roomH = Math.max(80, roomBottom - roomTop);
@@ -3308,7 +3276,34 @@ if (belowHorizon.length) {
       );
     }
 
-    window.addEventListener('scroll', ask, { signal, passive: true });
+    /* SCROLL, ONLY WHILE THE OPENING IS ON SCREEN. The fly-through needs a
+       scroll listener - it is scroll-coupled by definition - but it does
+       not need one for the rest of the page, and this site's rule is no
+       scroll handlers where they are not doing work (see THE GUTTER). So
+       an observer attaches it as the opening comes near the screen and
+       takes it off once it has gone, running one last frame on the way
+       out so the hand-over to Series I always completes, however fast the
+       reader went past. */
+    let scrollAc: AbortController | null = null;
+    const listen = (on: boolean) => {
+      if (on && !scrollAc) {
+        scrollAc = new AbortController();
+        window.addEventListener('scroll', ask, { signal: scrollAc.signal, passive: true });
+        ask();
+      } else if (!on && scrollAc) {
+        scrollAc.abort();
+        scrollAc = null;
+        frame();
+      }
+    };
+    signal.addEventListener('abort', () => scrollAc?.abort());
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver((entries) => listen(entries[entries.length - 1].isIntersecting), { rootMargin: '200px 0px' });
+      near.observe(opening);
+      signal.addEventListener('abort', () => near.disconnect());
+    } else {
+      listen(true);
+    }
     window.addEventListener('resize', () => requestAnimationFrame(layout), { signal });
     phone.addEventListener('change', () => requestAnimationFrame(layout), { signal });
 
@@ -3331,11 +3326,6 @@ if (belowHorizon.length) {
        curves, with the cloud the header has already read for this visit
        (none read means a clear sky, the header's rule too). Once now and
        then every minute; the light moves slowly. */
-    const clock = new Intl.DateTimeFormat('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      timeZone: 'America/Chicago',
-    });
     function sky() {
       const now = new Date();
       const sun = solarPosition(now);
@@ -3346,29 +3336,18 @@ if (belowHorizon.length) {
       const cloud = cachedCloud();
       const morning = sun.azimuthDeg < 180;
 
+      /* The ceilings are the point. These used to reach 0.66 of dimming
+         and 0.75 of colour removed after dark, so an evening visitor met
+         the photographs grey and dark. Now the strongest any of it gets
+         is a light hint of the hour; at noon on a clear day it is nothing
+         at all, and no colour is ever taken out of a photograph. */
       const set = (k: string, v: string) => photos!.style.setProperty(k, v);
       set('--l-warm', `${warm[0]} ${warm[1]} ${warm[2]}`);
-      set('--l-warm-a', (0.38 * graze * (1 - 0.7 * cloud) * (1 - 0.6 * night)).toFixed(3));
-      set('--l-glow-a', (0.6 * graze * (1 - cloud) * (1 - night)).toFixed(3));
+      set('--l-warm-a', (0.2 * graze * (1 - 0.7 * cloud) * (1 - 0.6 * night)).toFixed(3));
+      set('--l-glow-a', (0.32 * graze * (1 - cloud) * (1 - night)).toFixed(3));
       set('--l-x', morning ? '16%' : '84%');
-      set('--l-dim', (0.66 * night).toFixed(3));
-      set('--l-flat', (0.22 * cloud * (1 - night)).toFixed(3));
-      set('--l-grey', Math.min(0.75, 0.45 * night + 0.18 * cloud * (1 - night)).toFixed(3));
-
-      if (hourEl) {
-        const time = clock.format(now).toLowerCase().replace(/\s+/g, '\u00A0');
-        const what =
-          alt < -6
-            ? 'after dark'
-            : alt < 0
-              ? morning ? 'dawn' : 'dusk'
-              : cloud > 0.7
-                ? 'overcast'
-                : alt < 12
-                  ? morning ? 'morning sun' : 'evening sun'
-                  : 'daylight';
-        hourEl.textContent = `Lubbock light \u00B7 ${time} \u00B7 ${what}`;
-      }
+      set('--l-dim', (0.2 * night).toFixed(3));
+      set('--l-flat', (0.1 * cloud * (1 - night)).toFixed(3));
     }
     sky();
     const skyTimer = window.setInterval(sky, 60_000);

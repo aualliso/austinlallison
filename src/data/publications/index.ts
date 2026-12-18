@@ -19,8 +19,16 @@
 // with no SHOW block still appears: its form is derived from its section and
 // its first figure is used, so a new article is never invisible.
 //
-// Consumed by src/pages/publications.astro. cv.astro and the home-page
-// Publications leaf can move onto it next.
+// REVISED 2026-12-18: cv.astro now reads its publication lists from here
+// too, so a title, volume or section is written once for both pages.
+// - SECTIONS 'articles' is the three refereed articles only. Two pieces whose
+//   data files still say status 'record' are placed by hand (EXTRAS `section`):
+//   Maps and Newspapers under notes, Unusual Annotations under magazines.
+// - dateValue() and sourceParts() are exported for the CV. sourceLine() is
+//   built from sourceParts(), so a card and a CV line cannot disagree.
+//
+// Consumed by src/pages/publications.astro and src/pages/cv.astro. The
+// home-page Publications leaf can move onto it next.
 
 import type { Citation, FigureSet } from '../../lib/citation';
 
@@ -267,6 +275,9 @@ const EXTRAS: Record<string, Extra> = {
 
   /* ---- From the archive ------------------------------------------- */
   maps_and_newspapers: {
+    // A short piece, not one of the three refereed articles, though its data
+    // file is status 'record'. Placed by hand until that status is settled.
+    section: 'notes',
     thumb: '/images/maps_and_newspapers/der_texas.jpg',
     alt: 'Front page of Der Texas Demokrat',
     show: {
@@ -289,6 +300,9 @@ const EXTRAS: Record<string, Extra> = {
     },
   },
   unusual_annotations: {
+    // A professional-newsletter piece (The Southwestern Archivist): with the
+    // trade publications, where the CV has always listed it.
+    section: 'magazines',
     thumb: '/images/unusual_annotations/unusual_annotations2.png',
     alt: "Detail of the annotations on Stephen F. Austin's 1835 map of Texas",
     show: {
@@ -328,7 +342,9 @@ const EXTRAS: Record<string, Extra> = {
 export type SectionId = 'articles' | 'notes' | 'magazines' | 'columns' | 'chapters';
 
 export const SECTIONS: { id: SectionId; title: string }[] = [
-  { id: 'articles', title: 'Peer-Reviewed and Journal Articles' },
+  // The three refereed articles, and nothing else: an evaluator reads this
+  // heading as a count of refereed work.
+  { id: 'articles', title: 'Peer-Reviewed Articles' },
   { id: 'notes', title: 'Notes and Shorter Contributions' },
   { id: 'magazines', title: 'Magazines and Trade Publications' },
   // These are columns BY him. The old heading, "Press & Newspaper Coverage",
@@ -544,18 +560,23 @@ export const byForm = (form: Form): Entry[] =>
  * what a magazine looks like.
  * ------------------------------------------------------------------ */
 
-export const sourceLine = (c: Citation): string => {
-  const where = c.status === 'chapter' ? c.bookTitle : c.journal;
-  if (!where) return String(c.year);
+/**
+ * Where a piece appeared, in two parts: the container (a journal, magazine,
+ * newspaper or book title - set in italics by the CV) and everything after
+ * it. `where` is empty when the citation names no container.
+ */
+export const sourceParts = (c: Citation): { where: string; rest: string } => {
+  const where = (c.status === 'chapter' ? c.bookTitle : c.journal) ?? '';
+  if (!where) return { where: '', rest: String(c.year) };
 
   if (c.status === 'chapter') {
-    return [where, c.publisher, String(c.year)].filter(Boolean).join(', ');
+    return { where, rest: [c.publisher, String(c.year)].filter(Boolean).map((s) => `, ${s}`).join('') };
   }
 
   // Magazine shape: no volume, no page range, so the issue designation is
   // the whole locator.
   if (!c.volume && c.firstPage == null) {
-    return `${where}, ${c.dateLabel ?? c.monthYear ?? c.year}`;
+    return { where, rest: `, ${c.dateLabel ?? c.monthYear ?? c.year}` };
   }
 
   const vol = c.volume ? ` ${c.volume}` : '';
@@ -565,5 +586,35 @@ export const sourceLine = (c: Citation): string => {
     c.firstPage != null && c.lastPage != null
       ? `: ${c.firstPage}\u2013${c.lastPage}`
       : '';
-  return `${where}${vol}${iss}${when}${pp}`;
+  return { where, rest: `${vol}${iss}${when}${pp}` };
 };
+
+export const sourceLine = (c: Citation): string => {
+  const { where, rest } = sourceParts(c);
+  return where ? where + rest : rest;
+};
+
+/* ------------------------------------------------------------------ *
+ * 7. A sortable date, finer than the year.
+ *
+ * year * 12 + month, read from monthYear / dateLabel ("January 2026",
+ * "Summer 2025", "November 29, 2024"); a day adds a fraction. A piece with
+ * only a year sorts as mid-year. The same rule /publications uses for its
+ * most-recent-first order.
+ * ------------------------------------------------------------------ */
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const SEASONS: Record<string, number> = { winter: 1, spring: 4, summer: 7, fall: 10, autumn: 10 };
+
+export const dateValue = (c: Citation): number => {
+  const label = `${c.monthYear ?? ''} ${c.dateLabel ?? ''}`.toLowerCase();
+  let m = 6;
+  MONTHS.forEach((name, i) => { if (label.includes(name)) m = i + 1; });
+  for (const [name, mm] of Object.entries(SEASONS)) if (label.includes(name)) m = mm;
+  const d = label.match(/\b([0-3]?\d),/);
+  return c.year * 12 + m + (d ? Number(d[1]) / 40 : 0);
+};
+
+/** Entries in one section, most recent first. */
+export const bySectionByDate = (id: SectionId): Entry[] =>
+  bySection(id).sort((a, b) => dateValue(b.citation) - dateValue(a.citation));

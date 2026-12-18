@@ -13,9 +13,32 @@
 //  - Newspaper digitization prose converted to a table with computed totals.
 //  - text-md (not a Tailwind class -- it was doing nothing) -> text-base.
 //
-// STILL NEEDS YOU: search this file for "TODO" -- four places where I will not
-// guess: the two NEH requested amounts, GROWTH_BASIS, CREDENTIALS, MEMBERSHIPS.
+// CHANGES, 2026-12-18
+//  - Publications now come from src/data/publications/index.ts, the same list
+//    /publications reads. Titles, volumes and sections are written once, in
+//    each article's data file. Yellow House Canyon, missing here before, is
+//    listed; a new article file appears on both pages with no second edit.
+//  - Sections follow the index: Peer-Reviewed Articles (the three refereed
+//    pieces only), Notes and Shorter Contributions, Book Chapters, Magazines
+//    and Trade Publications, Newspaper Columns.
+//  - SHOW_DECLINED now governs unfunded grant proposals as well as declined
+//    manuscripts, in both views: one rule for work that did not go through.
+//  - The Growth column prints only once GROWTH_BASIS says what it measures.
+//  - The unexplained "Cited" tag no longer prints.
+//  - Faint grey text raised to /60 so it stays readable.
+//
+// STILL NEEDS YOU: search this file for "TODO" -- places where I will not
+// guess: the two NEH requested amounts, GROWTH_BASIS, the "Cited" tag,
+// CREDENTIALS, MEMBERSHIPS.
 import RootLayout from '../layouts/RootLayout.astro';
+import type { Citation } from '../lib/citation';
+import {
+  SECTIONS,
+  bySectionByDate,
+  sourceParts,
+  type Entry,
+  type SectionId,
+} from '../data/publications/index';
 import {
   NEWSPAPERS,
   groupTotal,
@@ -23,7 +46,7 @@ import {
   titleCount,
 } from '../data/newspapers';
 
-const UPDATED = 'September 2026'; // hand-set: means "content reviewed", not "site rebuilt"
+const UPDATED = 'December 2026'; // hand-set: means "content reviewed", not "site rebuilt"
 
 const CONTACT = {
   email: 'hello@austinlallison.com',
@@ -31,8 +54,9 @@ const CONTACT = {
   orcidUrl: 'https://orcid.org/0000-0001-6787-9636',
 };
 
-// Declined submissions normally stay in the internal dossier rather than the
-// public CV. The record is kept below either way -- flip this to true to print it.
+// Work that did not go through -- declined manuscripts and unfunded grant
+// proposals -- normally stays in the internal dossier rather than the public
+// CV. The record is kept below either way: flip this to true to print both.
 const SHOW_DECLINED = false;
 
 const LINK =
@@ -40,114 +64,63 @@ const LINK =
 
 /* ------------------------------------------------------------------ *
  * PUBLICATIONS
- * Sorted by `sort` (descending). Punctuation is produced by the two
- * formatters below, so every entry is Chicago-consistent by construction.
- * When src/lib/citation.ts grows an index over the publication data
- * modules, these arrays get replaced by one import and nothing else.
+ * Read from src/data/publications/index.ts -- the list /publications uses.
+ * Each piece's title, container, volume, issue, date and pages come from
+ * its own data file, so fix a citation THERE and both pages change.
+ * Order within each section: most recent first.
  * ------------------------------------------------------------------ */
-type Work = {
-  sort: string;
-  title: string;
-  href?: string;
-  container: string;
-  volume?: string;
-  issue?: string;
-  date?: string;
-  pages?: string;
-  status?: 'published' | 'review' | 'declined';
-  note?: string;
-};
-
-// Author. "Title." Container vol, no. N (Date): pp.
-function journalTail(w: Work) {
-  let s = '';
-  if (w.volume) s += ' ' + w.volume;
-  if (w.issue) s += ', no. ' + w.issue;
-  if (w.date) s += ' (' + w.date + ')';
-  s += w.pages ? ': ' + w.pages + '.' : '.';
-  return s;
-}
-
-// Author. "Title." Container, Issue, Season Year, pp.
-function featureTail(w: Work) {
-  let s = '';
-  if (w.volume) {
-    s += ' ' + w.volume;
-    if (w.issue) s += ', no. ' + w.issue;
-    if (w.date) s += ' (' + w.date + ')';
-    if (w.pages) s += ': ' + w.pages;
-  } else {
-    if (w.date) s += ', ' + w.date;
-    if (w.pages) s += ', ' + w.pages;
-  }
-  return s + '.';
-}
 
 // Titles are stored without terminal punctuation; the period goes inside the
 // closing quotation mark, once, for every entry.
 const stripDot = (t: string) => t.replace(/[.]+$/, '');
-const byDateDesc = (a: Work, b: Work) => b.sort.localeCompare(a.sort);
 
-const ARTICLES: Work[] = [
-  {
-    sort: '2026-01',
-    title: 'Surveying the Capitol Land Reservation in Texas',
-    href: '/publications/capitol_land_shq',
-    container: 'Southwestern Historical Quarterly',
-    volume: '129',
-    issue: '3',
-    date: 'January 2026',
-    pages: '335\u2013364',
-  },
-  {
-    sort: '2025-01',
-    title:
-      "\u2018Opportunity Knocking\u2019: The Vaughan Land Company and Early Bailey County Development",
-    href: '/publications/opportunity_knocking',
-    container: 'Panhandle-Plains Historical Review',
-    volume: '96',
-    date: '2025',
-    pages: '40\u201365',
-  },
-  {
-    sort: '2019-01',
-    title:
-      "A Spring Sprung It: Tracing and Understanding the True Genesis of North America's Longest River",
-    href: '/publications/spring_sprung_it',
-    container: 'Journal of the West',
-    volume: '58',
-    issue: '3',
-    date: '2019',
-    pages: '6\u201321',
-  },
-  {
-    sort: '2018-01',
-    title: 'Maps and Newspapers in the Southwest Collection',
-    href: '/publications/maps_and_newspapers',
-    container: 'Archivation Exploration',
-    volume: '3',
-    issue: '2',
-    date: '2018',
-  },
-  {
-    sort: '2014-01',
-    title: 'Notes, Documents, and Sundries: Newspapers, Oil, and Railroad Land',
-    href: '/publications/newspapers_oil_and_railroad_land',
-    container: 'West Texas Historical Review',
-    volume: 'XC',
-    date: '2014',
-    pages: '129\u2013135',
-  },
-  {
-    sort: '2012-01',
-    title: 'Notes, Documents and Sundries: JA Cattle Company',
-    href: '/publications/ja_cattle_company',
-    container: 'West Texas Historical Association Year Book',
-    volume: 'LXXXVIII',
-    date: '2012',
-    pages: '173\u2013175',
-  },
-].sort(byDateDesc);
+/** The order the sections print in on the CV. */
+const CV_SECTIONS: SectionId[] = ['articles', 'notes', 'chapters', 'magazines', 'columns'];
+const sectionTitle = (id: SectionId) => SECTIONS.find((s) => s.id === id)!.title;
+const PUB_GROUPS = CV_SECTIONS.map((id) => ({ id, title: sectionTitle(id), items: bySectionByDate(id) }))
+  .filter((g) => g.items.length > 0);
+
+/** Editors, however the data file stores them: one string, or a list. */
+const names = (v: unknown): string =>
+  Array.isArray(v)
+    ? v.length > 2
+      ? v.slice(0, -1).join(', ') + ', and ' + v[v.length - 1]
+      : v.join(' and ')
+    : typeof v === 'string'
+      ? v
+      : '';
+const pageRange = (c: Citation) =>
+  c.firstPage != null ? (c.lastPage != null && c.lastPage !== c.firstPage ? `${c.firstPage}\u2013${c.lastPage}` : String(c.firstPage)) : '';
+
+/** After the book's title: ", edited by X, 55-56. Place: Publisher, 2021." */
+const chapterTail = (c: Citation) => {
+  const eds = names(c.editors);
+  const pp = pageRange(c);
+  const imprint = [c.place, c.publisher].filter(Boolean).join(': ');
+  return `${eds ? `, edited by ${eds}` : ''}${pp ? `, ${pp}` : ''}. ${imprint ? `${imprint}, ` : ''}${c.year}.`;
+};
+
+/** Section heading -> the short word the year view uses for it. */
+const KIND_OF_SECTION: Record<SectionId, string> = {
+  articles: 'Article',
+  notes: 'Note',
+  chapters: 'Chapter',
+  magazines: 'Feature',
+  columns: 'Column',
+};
+
+/* ------------------------------------------------------------------ *
+ * MANUSCRIPTS -- not yet published, so not in the publications index.
+ * ------------------------------------------------------------------ */
+type Work = {
+  sort: string;
+  title: string;
+  container: string;
+  status?: 'review' | 'declined';
+  note?: string;
+};
+
+const byDateDesc = (a: Work, b: Work) => b.sort.localeCompare(a.sort);
 
 const IN_PROGRESS_ALL: Work[] = [
   {
@@ -170,67 +143,6 @@ const IN_PROGRESS = IN_PROGRESS_ALL.filter(
   (w) => SHOW_DECLINED || w.status !== 'declined'
 ).sort(byDateDesc);
 
-const FEATURES: Work[] = [
-  {
-    sort: '2025-06',
-    title:
-      'Lipscomb County Courthouse: A Prairie Landmark with Enduring Presence',
-    href: '/publications/lipscomb_county_courthouse',
-    container: 'Authentic Texas',
-    date: 'Issue 33, Summer 2025',
-  },
-  {
-    sort: '2024-11-29',
-    title: 'Albert Pike and His Journey to Ransom Canyon',
-    href: '/publications/albert_pike',
-    container: 'Lubbock Avalanche-Journal',
-    date: 'November 29, 2024',
-  },
-  {
-    // "Winter 2024" keyed to February so it keeps its place above the January
-    // Avalanche-Journal column, as on your original page.
-    sort: '2024-02',
-    title:
-      'The Remnants of the Southwest Conference: The Story of a Landmark Archival Collection',
-    href: '/publications/southwest_conference',
-    container: 'Authentic Texas',
-    date: 'Issue 27, Winter 2024',
-  },
-  {
-    sort: '2024-01-28',
-    title: 'The Sharps rifle, buffalo hunting, and the South Plains',
-    href: '/publications/sharps_rifle',
-    container: 'Lubbock Avalanche-Journal',
-    date: 'January 28, 2024',
-  },
-  {
-    sort: '2023-03',
-    title: 'Tumbleweed Smith and the Sounds of Texas',
-    href: '/publications/tumbleweed_smith',
-    container: 'Authentic Texas',
-    date: 'Issue 25, Spring 2023',
-  },
-  {
-    sort: '2021-09',
-    title:
-      'Comfortably Lodged: Transforming historic county jails into silos for historical and cultural heritage',
-    href: '/publications/comfortably_lodged',
-    container: 'Authentic Texas',
-    date: 'Issue 22, Fall 2021',
-    pages: '40\u201342',
-  },
-  {
-    sort: '2019-01',
-    title:
-      "Unusual Annotations in Stephen F. Austin's 1835 Map of Texas Tell Early Texas History",
-    href: '/publications/unusual_annotations',
-    container: 'The Southwestern Archivist',
-    volume: '42',
-    issue: '1',
-    date: '2019',
-    pages: '19',
-  },
-].sort(byDateDesc);
 
 /* ------------------------------------------------------------------ *
  * PRESENTATIONS -- grouped by year at render time.
@@ -375,11 +287,11 @@ const TALKS: Talk[] = [
     place: 'San Angelo, Texas',
   },
   {
-    // TODO: "CITED" was the flag on your original entry and I could not work out
-    // what it denotes. Rename or delete the tag.
+    // TODO: your original entry carried the flag "CITED", and neither of us
+    // knows what it denotes, so it no longer prints. If it means something,
+    // put it back as tag: 'Cited' (or a clearer word).
     sort: '2017-04-01',
     date: 'April 2017',
-    tag: 'Cited',
     title:
       'From Wagon Trails to Flight Paths: Drone Technology in Surveying Historic Sites along the Yellow House Draw',
     venue: 'West Texas Historical Association',
@@ -452,6 +364,8 @@ const TEACHING = [
  * table; leave it empty and no caption is rendered.
  * e.g. 'Percentages are growth of the DSpace map collection as a whole.'
  * ------------------------------------------------------------------ */
+// Until this is filled in, the Growth column does not print at all: a
+// percentage with no stated basis reads as an error beside the counts.
 const GROWTH_BASIS = '';
 
 const MAPS = [
@@ -589,6 +503,10 @@ const GRANTS: Grant[] = [
   },
 ];
 
+// Unfunded proposals follow the same rule as declined manuscripts: printed
+// only when SHOW_DECLINED is true. The total counts awarded grants either way.
+const GRANTS_SHOWN = GRANTS.filter((g) => SHOW_DECLINED || g.awarded);
+
 const grantsAwarded = GRANTS.filter((g) => g.awarded).reduce(
   (t, g) => t + (g.amount ?? 0),
   0
@@ -637,16 +555,6 @@ const MEDIA = [
   },
 ];
 
-const CHAPTER = {
-  year: '2021',
-  title: 'Tahoka Lake',
-  href: '/publications/tahoka_lake',
-  book: 'Caprock Chronicles: More Tales of the Llano Estacado',
-  editors: 'John T. (Jack) Becker and David J. Murrah',
-  pages: '55\u201356',
-  imprint: 'Charleston, South Carolina: The History Press, 2021',
-};
-
 const mapsTotal = MAPS.reduce((t, m) => t + m.count, 0);
 
 /* ------------------------------------------------------------------ *
@@ -669,7 +577,9 @@ const KIND_ORDER = [
   'Award',
   'Article',
   'Chapter',
+  'Note',
   'Feature',
+  'Column',
   'Manuscript',
   'Presentation',
   'Outreach',
@@ -695,7 +605,7 @@ const EVENTS: CvEvent[] = [
     text: x.degree,
     detail: x.school,
   })),
-  ...GRANTS.map((g) => ({
+  ...GRANTS_SHOWN.map((g) => ({
     year: g.year,
     kind: 'Grant',
     text: g.amount
@@ -704,27 +614,15 @@ const EVENTS: CvEvent[] = [
     detail: g.awarded ? 'Awarded' : 'Not awarded',
   })),
   ...AWARDS.map((a) => ({ year: a.year, kind: 'Award', text: a.title })),
-  ...ARTICLES.map((w) => ({
-    year: yearOf(w.sort),
-    kind: 'Article',
-    text: stripDot(w.title),
-    href: w.href,
-    detail: w.container,
-  })),
-  {
-    year: CHAPTER.year,
-    kind: 'Chapter',
-    text: CHAPTER.title,
-    href: CHAPTER.href,
-    detail: CHAPTER.book,
-  },
-  ...FEATURES.map((w) => ({
-    year: yearOf(w.sort),
-    kind: 'Feature',
-    text: stripDot(w.title),
-    href: w.href,
-    detail: w.container,
-  })),
+  ...PUB_GROUPS.flatMap((g) =>
+    g.items.map((e: Entry) => ({
+      year: String(e.citation.year),
+      kind: KIND_OF_SECTION[g.id],
+      text: stripDot(e.citation.title),
+      href: e.citation.canonicalPath,
+      detail: sourceParts(e.citation).where || undefined,
+    }))
+  ),
   ...IN_PROGRESS.map((w) => ({
     year: yearOf(w.sort),
     kind: 'Manuscript',
@@ -805,10 +703,10 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
         <p>Lubbock, Texas</p>
         <p><a href={`mailto:${CONTACT.email}`} class={LINK}>{CONTACT.email}</a></p>
         <p>
-          <span class="text-iron/50">ORCID</span>
+          <span class="text-iron/60">ORCID</span>
           {' '}<a href={CONTACT.orcidUrl} rel="me noopener" class={LINK}>{CONTACT.orcid}</a>
         </p>
-        <p class="text-iron/50">Updated {UPDATED}</p>
+        <p class="text-iron/60">Updated {UPDATED}</p>
       </div>
     </div>
 
@@ -894,14 +792,14 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
               </tr>
             </thead>
             <tbody class="divide-y divide-haze/60 text-sm">
-              {GRANTS.map((g) => (
+              {GRANTS_SHOWN.map((g) => (
                 <tr>
-                  <td class={`py-2 pr-4 font-serif align-top ${g.awarded ? '' : 'text-iron/40'}`}>{g.year}</td>
-                  <td class={`py-2 px-4 ${g.awarded ? '' : 'text-iron/50'}`}>
+                  <td class={`py-2 pr-4 font-serif align-top ${g.awarded ? '' : 'text-iron/60'}`}>{g.year}</td>
+                  <td class={`py-2 px-4 ${g.awarded ? '' : 'text-iron/60'}`}>
                     <span class={g.awarded ? 'font-semibold' : ''}>{g.funder}</span>{g.role ? ' | ' + g.role : ''}
                     {g.body && <p class="text-sm text-iron/70 mt-1">{g.body}</p>}
                   </td>
-                  <td class={`py-2 px-4 text-right font-serif ${g.awarded ? 'font-semibold text-caprock' : 'text-iron/40'}`}>
+                  <td class={`py-2 px-4 text-right font-serif ${g.awarded ? 'font-semibold text-caprock' : 'text-iron/60'}`}>
                     {g.amount ? '$' + num(g.amount) : <Fragment>&mdash;</Fragment>}
                     {g.amountNote ? ' (' + g.amountNote + ')' : ''}
                   </td>
@@ -909,7 +807,7 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
                     {g.awarded ? (
                       <span class="px-2 py-0.5 bg-sage/10 text-sage rounded-sm font-medium">Awarded</span>
                     ) : (
-                      <span class="text-sm text-iron/40">Not awarded</span>
+                      <span class="text-sm text-iron/60">Not awarded</span>
                     )}
                   </td>
                 </tr>
@@ -931,61 +829,53 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
         <h2 class={H2} id="publications">Intellectual Contributions</h2>
 
         <div class="space-y-6 text-base">
-          <div>
-            <h3 class={`${H3} mb-3`}>Journal Articles</h3>
-            <ul class="space-y-3 list-none pl-0">
-              {ARTICLES.map((w) => (
-                <li class="cv-entry pl-4 border-l-2 border-caprock">
-                  Allison, Austin.{' '}
-                  {w.href ? (
-                    <a href={w.href} class={LINK}>&ldquo;{stripDot(w.title)}.&rdquo;</a>
-                  ) : (
-                    <span>&ldquo;{stripDot(w.title)}.&rdquo;</span>
-                  )}{' '}
-                  <cite class="italic">{w.container}</cite>{journalTail(w)}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {PUB_GROUPS.map((g) => {
+            // The refereed articles and the book chapter carry the caprock rule.
+            const major = g.id === 'articles' || g.id === 'chapters';
+            return (
+              <Fragment>
+                <div>
+                  <h3 class={g.id === 'articles' ? `${H3} mb-3` : `${H3} border-b border-sage mb-4`}>{g.title}</h3>
+                  <ul class={`${major ? 'space-y-3' : 'space-y-2'} list-none pl-0`}>
+                    {g.items.map((e) => {
+                      const c = e.citation;
+                      const src = sourceParts(c);
+                      return (
+                        <li class={`cv-entry pl-4 border-l-2 ${major ? 'border-caprock' : 'border-haze text-iron/90'}`}>
+                          Allison, Austin.{' '}
+                          <a href={c.canonicalPath} class={LINK}>&ldquo;{stripDot(c.title)}.&rdquo;</a>{' '}
+                          {c.status === 'chapter' ? (
+                            <Fragment>In <cite class="italic">{src.where}</cite>{chapterTail(c)}</Fragment>
+                          ) : src.where ? (
+                            <Fragment><cite class="italic">{src.where}</cite>{src.rest}.</Fragment>
+                          ) : (
+                            <Fragment>{src.rest}.</Fragment>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
 
-          {IN_PROGRESS.length > 0 && (
-            <div>
-              <h3 class={`${H3} mb-3`}>Manuscripts in Review</h3>
-              <ul class="space-y-3 list-none pl-0">
-                {IN_PROGRESS.map((w) => (
-                  <li class="cv-entry pl-4 border-l-2 border-haze">
-                    Allison, Austin. &ldquo;{stripDot(w.title)}.&rdquo;{' '}
-                    <cite class="italic">{w.container}</cite>.
-                    <span class="block text-sm text-iron/60 mt-0.5">{w.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+                {/* Manuscripts in review follow the refereed articles. */}
+                {g.id === 'articles' && IN_PROGRESS.length > 0 && (
+                  <div>
+                    <h3 class={`${H3} mb-3`}>Manuscripts in Review</h3>
+                    <ul class="space-y-3 list-none pl-0">
+                      {IN_PROGRESS.map((w) => (
+                        <li class="cv-entry pl-4 border-l-2 border-haze">
+                          Allison, Austin. &ldquo;{stripDot(w.title)}.&rdquo;{' '}
+                          <cite class="italic">{w.container}</cite>.
+                          <span class="block text-sm text-iron/60 mt-0.5">{w.note}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </Fragment>
+            );
+          })}
 
-          <div>
-            <h3 class={`${H3} border-b border-sage mb-4`}>Book, Chapter in Scholarly Book</h3>
-            <p class="cv-entry pl-4 border-l-2 border-caprock">
-              Allison, Austin. <a href={CHAPTER.href} class={LINK}>&ldquo;{CHAPTER.title}.&rdquo;</a> In <cite class="italic">{CHAPTER.book}</cite>, edited by {CHAPTER.editors}, {CHAPTER.pages}. {CHAPTER.imprint}.
-            </p>
-          </div>
-
-          <div>
-            <h3 class={`${H3} border-b border-sage mb-4`}>Magazines / Trade Publications</h3>
-            <ul class="space-y-2 list-none pl-0">
-              {FEATURES.map((w) => (
-                <li class="cv-entry pl-4 border-l-2 border-haze text-iron/90">
-                  Allison, Austin.{' '}
-                  {w.href ? (
-                    <a href={w.href} class={LINK}>&ldquo;{stripDot(w.title)}.&rdquo;</a>
-                  ) : (
-                    <span>&ldquo;{stripDot(w.title)}.&rdquo;</span>
-                  )}{' '}
-                  <cite class="italic">{w.container}</cite>{featureTail(w)}
-                </li>
-              ))}
-            </ul>
-          </div>
 
           <div>
             <h3 class={`${H3} border-b border-sage mb-4`}>Edited and Compiled Works</h3>
@@ -1008,7 +898,7 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
               <div class="space-y-2.5">
                 {talksByYear[year].map((t) => (
                   <div class="cv-entry">
-                    <span class={`text-sm font-serif font-semibold block ${t.tag ? 'text-caprock' : 'text-iron/50'}`}>
+                    <span class={`text-sm font-serif font-semibold block ${t.tag ? 'text-caprock' : 'text-iron/60'}`}>
                       {t.date}{t.tag ? <span class="uppercase tracking-wider"> &bull; {t.tag}</span> : null}
                     </span>
                     <p class="text-iron/90">
@@ -1029,7 +919,7 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
             <div class="space-y-2.5 text-sm">
               {OUTREACH.map((t) => (
                 <div class="cv-entry">
-                  <span class="text-sm font-serif text-iron/50 font-semibold block">{t.date}</span>
+                  <span class="text-sm font-serif text-iron/60 font-semibold block">{t.date}</span>
                   <p class="text-iron/90">
                     Allison, Austin.{' '}
                     {t.title ? <span>&ldquo;{stripDot(t.title)}.&rdquo;</span> : <span>{t.lead},</span>}{' '}
@@ -1068,10 +958,10 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
             <table class="w-full text-left font-serif text-sm">
               <caption class="sr-only">Maps digitized by year</caption>
               <thead>
-                <tr class="text-iron/50 border-b border-haze/40">
+                <tr class="text-iron/60 border-b border-haze/40">
                   <th scope="col" class="py-1 pr-3 font-normal">Year</th>
                   <th scope="col" class="py-1 px-3 font-normal text-right">Maps digitized</th>
-                  <th scope="col" class="py-1 pl-3 font-normal text-right">Growth</th>
+                  {GROWTH_BASIS && <th scope="col" class="py-1 pl-3 font-normal text-right">Growth</th>}
                 </tr>
               </thead>
               <tbody class="divide-y divide-haze/30">
@@ -1079,7 +969,7 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
                   <tr>
                     <th scope="row" class="py-1 pr-3 font-semibold text-iron text-left">{m.year}</th>
                     <td class="py-1 px-3 text-right text-iron/90">{num(m.count)}</td>
-                    <td class="py-1 pl-3 text-right text-iron/70">{m.growth}</td>
+                    {GROWTH_BASIS && <td class="py-1 pl-3 text-right text-iron/70">{m.growth}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -1087,7 +977,7 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
                 <tr class="border-t border-iron">
                   <th scope="row" class="py-1 pr-3 text-left font-semibold text-iron uppercase tracking-wider text-sm">Total</th>
                   <td class="py-1 px-3 text-right font-semibold text-caprock">{num(mapsTotal)}</td>
-                  <td class="py-1 pl-3"></td>
+                  {GROWTH_BASIS && <td class="py-1 pl-3"></td>}
                 </tr>
               </tfoot>
             </table>
@@ -1210,7 +1100,7 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
         <div class="space-y-3 text-sm">
           {MEDIA.map((m) => (
             <div class="cv-entry">
-              <span class="text-sm font-serif text-iron/50 block">{m.date}</span>
+              <span class="text-sm font-serif text-iron/60 block">{m.date}</span>
               <span class="font-semibold">{m.title}</span>
               <p class="text-sm text-iron/80 mt-0.5">{m.body}</p>
             </div>
@@ -1249,7 +1139,7 @@ const H3 = 'text-lg font-bold uppercase tracking-wider text-sage pb-1';
         {eventYears.map((year) => (
           <li class="cv-rail-year grid grid-cols-[4.25rem_minmax(0,1fr)] md:grid-cols-[5.5rem_minmax(0,1fr)] gap-4" data-year={year}>
             <div class="cv-rail-gutter border-r border-haze">
-              <span class="cv-rail-label font-serif text-sm text-iron/50 block sticky top-20 pr-5 text-right whitespace-nowrap transition-colors">{year}</span>
+              <span class="cv-rail-label font-serif text-sm text-iron/60 block sticky top-20 pr-5 text-right whitespace-nowrap transition-colors">{year}</span>
             </div>
             <ul class="cv-rail-events list-none pl-0 py-2 space-y-2.5">
               {eventsByYear[year].map((e) => (

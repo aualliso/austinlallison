@@ -19,18 +19,31 @@
 //    it is drawn in a fine line and named; "View the land" draws the larger
 //    ones faintly and names them where the names fit.
 //
+//    THE ENTRANCE. The first time the page is opened in a browser session,
+//    the land comes up on its own and the cards are laid on it after. Later
+//    visits in the same session (sessionStorage 'pc-entered') get the cards
+//    at once, over the land fading in.
+//
 // 1. THE TABLE. Every publication as a card, dealt at random across one
 //    screen - the room left under the site header - and sized by rank: the
 //    three peer-reviewed articles largest, Authentic Texas next, Caprock
-//    Chronicles next, notes and documents smallest. The page is titled by a
-//    small placard pinned to the corner of the table rather than a headline.
-//    Cards overlap, but only ever over another card's picture, never its
-//    text (src/lib/scatter.ts enforces that). Every visit deals a new layout;
-//    "Deal again" deals another.
+//    Chronicles next, notes and documents smallest. The page's title is
+//    lettered on the land like the title of a map. Cards overlap, but only
+//    ever over another card's picture, never its text (src/lib/scatter.ts
+//    enforces that). Every visit deals a new layout; resizing the window
+//    deals again. On a desktop with a mouse, cards can be picked up and
+//    moved. The cards are in the document most recent first, so Tab follows
+//    the viewer's order whatever the deal.
+//
+//    THE INDEX. Under the table, always shown: every piece by title, grouped
+//    by rank (or, with JavaScript, most recent first). Each title opens its
+//    plate, like a card. "Index of all N" under the title jumps to it.
 //
 // 2. THE VIEWER. Choosing a card lifts it off the table and grows it into a
 //    large plate floating on a coloured ground: a spread of the piece's
 //    images, its opening line, where and when it appeared, how to cite it.
+//    The full citation gives way on short screens, but "Copy citation" in
+//    the facts never does.
 //    Newer / Older (or the arrow keys) step through the pieces, most recent
 //    first; Close, Esc or a click on the ground settles the plate back into
 //    its card. The address names the open piece, so it can be shared, and a
@@ -61,6 +74,11 @@ const TIER_LABEL: Record<Tier, string> = {
   3: 'Caprock Chronicles',
   4: 'Notes and documents',
 };
+/** What the viewer's counter calls a piece: its rank, except that a book
+    chapter is named as one rather than by the rank it shares. */
+/** The colour a rank's heading takes in the index. */
+const TIER_FORM: Record<Tier, Form> = { 1: 'feature', 2: 'magazine', 3: 'newspaper', 4: 'archive' };
+const kindOf = (e: Entry): string => (e.form === 'book' ? 'Book chapter' : TIER_LABEL[TIER_OF[e.form]]);
 /** Relative card AREA per tier, and card height as a multiple of width. */
 const WEIGHT: Record<Tier, number> = { 1: 1, 2: 0.6, 3: 0.4, 4: 0.3 };
 const ASPECT: Record<Tier, number> = { 1: 1.15, 2: 1.2, 3: 1.25, 4: 1.35 };
@@ -118,10 +136,25 @@ const fills = (img: ResolvedImage) => img.fit !== 'whole' && ['plate', 'print', 
 
 /* ---------------- the table ---------------- */
 
-// Cards in no particular order. The browser deals them at random on every
-// visit, with their real measured sizes; this build-time deal, at a nominal
-// table size and a fixed seed, is only the layout seen without JavaScript.
-const tableCards = [...PUBLICATIONS];
+/* ---------------- most recent first ---------------- */
+
+const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(a.citation));
+
+// The cards sit in the document most recent first, so keyboard and screen
+// reader order match the viewer's, wherever the deal puts them. The browser
+// deals them at random on every visit, with their real measured sizes; this
+// build-time deal, at a nominal table size and a fixed seed, is only the
+// layout seen without JavaScript.
+const tableCards = sequence;
+
+/* ---------------- the index: each rank, most recent first ---------------- */
+
+const groups = ([1, 2, 3, 4] as Tier[])
+  .map((t) => ({ tier: t, label: TIER_LABEL[t], items: sequence.filter((e) => TIER_OF[e.form] === t) }))
+  .filter((g) => g.items.length > 0);
+const leadGroup = groups.find((g) => g.tier === 1);
+const restGroups = groups.filter((g) => g.tier !== 1);
+const ixMeta = (e: Entry) => [venue(e.citation), when(e.citation)].filter(Boolean).join(' \u00b7 ');
 
 const NOMINAL_W = 1376;
 const NOMINAL_H = 640;
@@ -139,9 +172,6 @@ const ssrSpecs: CardSpec[] = [
 const ssr = scatter(ssrSpecs, NOMINAL_W, NOMINAL_H, 1886, { density: 0.95, margin: 14, maxTilt: 2.4, maxCover: 0.4, candidates: 48, edgePull: 2 }).placed;
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 
-/* ---------------- the plates, most recent first ---------------- */
-
-const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(a.citation));
 ---
 
 <RootLayout
@@ -159,13 +189,20 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
       <div class="pc-felt" data-nominal-w={NOMINAL_W}>
 
         {/* The page's title, lettered on the land like the title of a map.
-             The small control under it clears the cards off the land. */}
+             Under it: one control clears the cards off the land, the other
+             goes down to the index. */}
         <div class="pc-label" style={`z-index: ${ssr[0].z}`}>
           <h1 class="pc-label-h1" id="pc-h1">Publications</h1>
-          <button type="button" class="pc-view" data-pc-view aria-pressed="false" hidden>
-            <svg viewBox="0 0 20 12" width="18" height="11" aria-hidden="true"><path d="M1 6 C4 1.6 16 1.6 19 6 C16 10.4 4 10.4 1 6 Z" /><circle cx="10" cy="6" r="2.4" /></svg>
-            <span data-pc-view-text>View the land</span>
-          </button>
+          <div class="pc-label-tools">
+            <button type="button" class="pc-view" data-pc-view aria-pressed="false" hidden>
+              <svg viewBox="0 0 20 12" width="18" height="11" aria-hidden="true"><path d="M1 6 C4 1.6 16 1.6 19 6 C16 10.4 4 10.4 1 6 Z" /><circle cx="10" cy="6" r="2.4" /></svg>
+              <span data-pc-view-text>View the land</span>
+            </button>
+            <a class="pc-view pc-to-index" href="#pc-index">
+              <svg viewBox="0 0 14 12" width="14" height="12" aria-hidden="true"><path d="M1 2h12M1 6h12M1 10h8" /></svg>
+              <span>Index of all {PUBLICATIONS.length}</span>
+            </a>
+          </div>
         </div>
 
         {tableCards.map((e, k) => {
@@ -203,6 +240,66 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
       </div>
     </section>
 
+    {/* ======================== THE INDEX ========================
+         Every piece by title, always shown, with or without JavaScript.
+         Each title links to its plate; with JavaScript it opens the plate in
+         the viewer, as a card does. Grouped by rank (each rank most recent
+         first); with JavaScript, a switch lists them all by date instead. */}
+    <section class="pc-index" id="pc-index" aria-labelledby="pc-ix-h">
+      <div class="pc-ix-in">
+        <div class="pc-ix-head">
+          <div>
+            <p class="pc-ix-k">Index &middot; {PUBLICATIONS.length} pieces</p>
+            <h2 class="pc-ix-h" id="pc-ix-h">Everything on the table, in order</h2>
+          </div>
+          <div class="pc-ix-order" role="group" aria-label="Order the index" data-pc-order-switch hidden>
+            <button type="button" data-pc-order="kind" aria-pressed="true">By kind</button>
+            <button type="button" data-pc-order="date" aria-pressed="false">Most recent first</button>
+          </div>
+        </div>
+
+        <div data-pc-list="kind">
+          {leadGroup && (
+            <div class="pc-ix-group pc-ix-group--lead" style={`--ground: ${GROUND.feature}`}>
+              <h3 class="pc-ix-gh"><span class="pc-swatch" aria-hidden="true" />{leadGroup.label}</h3>
+              <ul class="pc-ix-list">
+                {leadGroup.items.map((e) => (
+                  <li><a class="pc-ix" href={`#pub-${e.slug}`} data-slug={e.slug}>
+                    <span class="pc-ix-t">{titleParts(e.citation).main}</span>
+                    <span class="pc-ix-m">{ixMeta(e)}</span>
+                  </a></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div class="pc-ix-cols">
+            {restGroups.map((g) => (
+              <div class="pc-ix-group" style={`--ground: ${GROUND[TIER_FORM[g.tier]]}`}>
+                <h3 class="pc-ix-gh"><span class="pc-swatch" aria-hidden="true" />{g.label}</h3>
+                <ul class="pc-ix-list">
+                  {g.items.map((e) => (
+                    <li><a class="pc-ix" href={`#pub-${e.slug}`} data-slug={e.slug}>
+                      <span class="pc-ix-t">{titleParts(e.citation).main}</span>
+                      <span class="pc-ix-m">{ixMeta(e)}</span>
+                    </a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <ol class="pc-ix-list pc-ix-bydate" data-pc-list="date" hidden>
+          {sequence.map((e) => (
+            <li style={`--ground: ${GROUND[e.form]}`}><a class="pc-ix" href={`#pub-${e.slug}`} data-slug={e.slug}>
+              <span class="pc-ix-t"><span class="pc-swatch" aria-hidden="true" />{titleParts(e.citation).main}</span>
+              <span class="pc-ix-m">{ixMeta(e)}</span>
+            </a></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
     {/* ======================== THE PLATES ========================
          One plate per piece, most recent first. With JavaScript they wait
          here unseen, and the viewer below shows them one at a time. Without
@@ -227,7 +324,7 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
             class="pc-slot"
             id={`pub-${e.slug}`}
             data-slug={e.slug}
-            data-kind={TIER_LABEL[TIER_OF[e.form]]}
+            data-kind={kindOf(e)}
             style={`--ground: ${GROUND[e.form]}`}
           >
             <article class="pc-plate" aria-labelledby={`pc-t-${e.slug}`}>
@@ -253,6 +350,21 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
                 {e.lead && <p class="pc-lead">{e.lead}</p>}
                 <dl class="pc-facts">
                   {rows.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+                  {/* Never hidden by the container queries below, so the
+                       piece can always be cited. Shown only with JavaScript. */}
+                  {cite && (
+                    <>
+                      <dt data-pc-copyrow hidden>Cite</dt>
+                      <dd data-pc-copyrow hidden class="pc-copyrow">
+                        <button type="button" class="pc-copy" data-pc-copy={cite}>
+                          <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><rect x="4.5" y="4.5" width="8" height="8" rx="1.5" /><path d="M9.5 2.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5" /></svg>
+                          <span data-pc-copy-text>Copy citation</span>
+                        </button>
+                        <span class="pc-copy-style">Chicago</span>
+                        <span class="pc-sr" role="status" data-pc-copy-status></span>
+                      </dd>
+                    </>
+                  )}
                 </dl>
                 <p class="pc-links">
                   <a class="pc-read" href={e.citation.canonicalPath}>Read the {e.citation.status === 'chapter' ? 'chapter' : 'article'} &rarr;</a>
@@ -299,6 +411,9 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
 
   const narrow = window.matchMedia('(max-width: 900px)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  /** A mouse or trackpad: only then can cards be picked up. On a touch
+      screen, however wide, a swipe that starts on a card scrolls the page. */
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const EASE = 'cubic-bezier(.2,.7,.2,1)';
   /** Options for the deal; the same rules the build-time deal used. */
   const OPTS = { density: 0.74, margin: 14, maxTilt: 2.4, maxCover: 0.4, attempts: 8, candidates: 32, edgePull: 0.8 };
@@ -503,19 +618,28 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
   };
 
   /* ---- the entrance: the land first, then the cards laid on it ----
-     Every time the page is loaded: the land fades up on its own and is left
-     to be looked at for a moment, then the cards are laid on it one by one.
-     Any click, key or scroll in the meantime deals them at once. Not on
-     phones, and not for visitors who have asked their system for less
-     motion. */
+     The first time the page is opened in a browser session: the land fades
+     up on its own and is left to be looked at for a moment, then the cards
+     are laid on it one by one. Any click, key or scroll in the meantime deals
+     them at once. Coming back later in the same session, the cards are
+     simply there, over the land fading in. Not on phones, and not for
+     visitors who have asked their system for less motion. */
   /** How long the bare land is shown once it has fully faded in. */
   const LAND_ALONE_MS = 1600;
   /** The land's own fade-in (.pc-land transition), which has to finish first. */
   const LAND_FADE_MS = 1200;
+  const SEEN_KEY = 'pc-entered';
+  const seenThisSession = () => {
+    try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch { return false; }
+  };
+  const markSeen = () => {
+    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch { /* private mode: the entrance plays again */ }
+  };
   const enter = () => {
     const felt = document.querySelector<HTMLElement>('.pc-felt');
     if (!felt || felt.dataset.entered) return;
     felt.dataset.entered = '1';
+    markSeen();
     // bottom of the pile first, so each card lands on the ones before it
     const cards = Array.from(felt.querySelectorAll<HTMLElement>('.pc-card'))
       .sort((a, b) => Number(a.style.zIndex) - Number(b.style.zIndex));
@@ -552,6 +676,9 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     btn.setAttribute('aria-pressed', String(bare));
     btn.querySelector('[data-pc-view-text]')!.textContent = bare ? 'Show the publications' : 'View the land';
   };
+  // one listener for the life of the document, however many times the site's
+  // own links bring the page back
+  let escBound = false;
   const setupViewToggle = () => {
     const btn = document.querySelector<HTMLButtonElement>('[data-pc-view]');
     if (!btn || btn.dataset.bound) return;
@@ -561,10 +688,70 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
       const table = document.querySelector<HTMLElement>('.pc-table');
       setBare(!table?.classList.contains('pc-bare'));
     });
-    document.addEventListener('keydown', (ev) => {
-      if (ev.key !== 'Escape') return;
-      if (document.querySelector<HTMLDialogElement>('.pc-viewer')?.open) return;
-      setBare(false);
+    if (!escBound) {
+      escBound = true;
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Escape' || !document.querySelector('.pc')) return;
+        if (document.querySelector<HTMLDialogElement>('.pc-viewer')?.open) return;
+        setBare(false);
+      });
+    }
+  };
+
+  /* ---- the index: by kind, or most recent first ---- */
+  const setupIndexOrder = () => {
+    const sw = document.querySelector<HTMLElement>('[data-pc-order-switch]');
+    if (!sw || sw.dataset.bound) return;
+    sw.dataset.bound = '1';
+    sw.hidden = false;
+    const buttons = Array.from(sw.querySelectorAll<HTMLButtonElement>('[data-pc-order]'));
+    const lists = Array.from(document.querySelectorAll<HTMLElement>('[data-pc-list]'));
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const order = b.dataset.pcOrder;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      lists.forEach((l) => (l.hidden = l.dataset.pcList !== order));
+    }));
+  };
+
+  /* ---- copy the citation ----
+     One listener for the document: the plates move between the shelf and
+     the viewer, and the button goes with them. Plain text, Chicago style. */
+  let copyBound = false;
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // older browsers, or a page not allowed the clipboard
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+      (document.querySelector('.pc-viewer[open]') ?? document.body).append(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  };
+  const setupCopy = () => {
+    document.querySelectorAll<HTMLElement>('[data-pc-copyrow]').forEach((el) => (el.hidden = false));
+    if (copyBound) return;
+    copyBound = true;
+    document.addEventListener('click', async (ev) => {
+      const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-pc-copy]');
+      if (!btn) return;
+      const label = btn.querySelector<HTMLElement>('[data-pc-copy-text]');
+      const status = btn.parentElement?.querySelector<HTMLElement>('[data-pc-copy-status]');
+      const ok = await copyText(btn.dataset.pcCopy ?? '');
+      if (label) label.textContent = ok ? 'Copied' : 'Copy failed';
+      if (status) status.textContent = ok ? 'Citation copied to the clipboard.' : 'The citation could not be copied.';
+      window.clearTimeout(Number(btn.dataset.timer));
+      btn.dataset.timer = String(window.setTimeout(() => {
+        if (label) label.textContent = 'Copy citation';
+        if (status) status.textContent = '';
+      }, 1800));
     });
   };
 
@@ -572,8 +759,9 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
      Press and move more than a few pixels and the card is picked up: it
      straightens, lifts, follows the pointer and comes to the top of the
      pile. Let go and it stays there. A press that does not move is still a
-     click and opens the piece. Deal again (or resizing the window) deals a
-     fresh table. Desktop only - phones show the cards as a plain list. */
+     click and opens the piece. Resizing the window deals a fresh table.
+     Mouse and trackpad only - on a touch screen a swipe scrolls the page,
+     and phones show the cards as a plain list. */
   const DRAG_START = 6;
   let topZ = 0;
   const setupDrag = () => {
@@ -585,7 +773,7 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     felt.querySelectorAll<HTMLElement>('.pc-card').forEach((card) => {
       let sx = 0, sy = 0, left = 0, top = 0, moving = false, id = -1;
       card.addEventListener('pointerdown', (ev) => {
-        if (narrow.matches || ev.button !== 0 || !ev.isPrimary) return;
+        if (narrow.matches || !fine.matches || ev.button !== 0 || !ev.isPrimary) return;
         id = ev.pointerId;
         sx = ev.clientX;
         sy = ev.clientY;
@@ -692,6 +880,9 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     /** Each piece's plate, wherever it is: on the shelf or on the stage. */
     plates: Map<string, HTMLElement>;
     index: number;
+    /** What opened the viewer (a card or an index title): focus goes back
+        to it on close. */
+    returnTo: HTMLElement | null;
     /** Opening, closing and stepping run one after another, never at once:
         an Esc pressed mid-animation waits its turn instead of being lost. */
     queue: Promise<void>;
@@ -760,11 +951,12 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     return `translate(${c.left - p.left}px, ${c.top - p.top}px) scale(${c.width / p.width}, ${c.height / p.height})`;
   };
 
-  const doOpen = async (slug: string, card: HTMLElement | null) => {
+  const doOpen = async (slug: string, card: HTMLElement | null, from: HTMLElement | null) => {
     const v = V;
     if (!v || v.dialog.open) return;
     const i = v.order.indexOf(slug);
     if (i < 0) return;
+    v.returnTo = from;
     mount(i);
     lock(true);
     v.dialog.showModal();
@@ -818,7 +1010,12 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     unmount();
     lock(false);
     setHash(null);
-    card?.focus({ preventScroll: true });
+    // back to whatever opened it - the card, or the title in the index -
+    // unless the viewer has stepped to another piece since, when its card
+    // is the honest place to land
+    const back = v.returnTo && v.returnTo.isConnected && v.returnTo.dataset.slug === slug ? v.returnTo : card;
+    v.returnTo = null;
+    back?.focus({ preventScroll: true });
   };
 
   const doStep = async (d: number) => {
@@ -846,7 +1043,8 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     v.queued++;
     v.queue = v.queue.then(fn).catch(() => undefined).finally(() => { v.queued--; });
   };
-  const open = (slug: string, card: HTMLElement | null) => enqueue(() => doOpen(slug, card));
+  const open = (slug: string, card: HTMLElement | null, from: HTMLElement | null = card) =>
+    enqueue(() => doOpen(slug, card, from));
   const close = () => enqueue(doClose);
   const step = (d: number) => enqueue(() => doStep(d), true);
 
@@ -869,6 +1067,7 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
       slots,
       plates,
       index: 0,
+      returnTo: null,
       queue: Promise.resolve(),
       queued: 0,
     };
@@ -881,6 +1080,16 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
         if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
         ev.preventDefault();
         open(card.dataset.slug!, card);
+      });
+    });
+    // Titles in the index open their plate the same way. The card is passed
+    // along so the plate can settle back into it if it is in view; focus
+    // returns to the title.
+    document.querySelectorAll<HTMLAnchorElement>('.pc-ix').forEach((a) => {
+      a.addEventListener('click', (ev) => {
+        if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        open(a.dataset.slug!, cardOf(a.dataset.slug!), a);
       });
     });
     dialog.querySelector('[data-pc-close]')!.addEventListener('click', close);
@@ -910,19 +1119,27 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     resizeTimer = window.setTimeout(deal, 180);
   };
 
+  let relightTimer = 0;
+
   const start = () => {
-    if (!document.querySelector('.pc')) return;
+    const pc = document.querySelector<HTMLElement>('.pc');
+    // Under the site's own router, astro:page-load also fires on the first
+    // load, right after the call below: set the page up once.
+    if (!pc || pc.dataset.started) return;
+    pc.dataset.started = '1';
     document.documentElement.classList.add('pc-live');
     trackHeader();
     trackBleed();
     readFade();
     setupViewToggle();
+    setupIndexOrder();
+    setupCopy();
     // Deal once the web fonts are in, so text is measured at its real size.
     const go = () => {
       // The cards are dealt (placed, still unseen) at once; the land comes up
       // first, and then the cards are laid on it - see enter().
       const felt = document.querySelector<HTMLElement>('.pc-felt');
-      const entering = !!felt && !felt.dataset.entered && !narrow.matches && !reduce.matches;
+      const entering = !!felt && !felt.dataset.entered && !narrow.matches && !reduce.matches && !seenThisSession();
       if (entering) felt!.classList.add('pc-hold');
       deal();
       setupViewer();
@@ -948,7 +1165,9 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
             });
           }).catch(() => undefined);
         }
-        window.setInterval(() => { if (!lightAt_) paintGround(); }, 10 * 60 * 1000);
+        // one timer at a time, cleared when the page is left
+        window.clearInterval(relightTimer);
+        relightTimer = window.setInterval(() => { if (!lightAt_) paintGround(); }, 10 * 60 * 1000);
       }
       if (entering) {
         // the land, fully faded in and then on its own for a moment - but no
@@ -973,7 +1192,11 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
   start();
   document.addEventListener('astro:page-load', start);
   // Leaving the page by the site's own links: make sure scrolling is back on.
-  document.addEventListener('astro:before-swap', () => { lock(false); V = null; });
+  document.addEventListener('astro:before-swap', () => {
+    lock(false);
+    V = null;
+    window.clearInterval(relightTimer);
+  });
 </script>
 
 <style is:global>
@@ -1003,6 +1226,9 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     overflow-x: clip;
   }
   .pc a:focus-visible, .pc button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  /* these two set their own display, so `hidden` needs restating for them */
+  .pc-ix-order[hidden], .pc-copyrow[hidden] { display: none; }
+  .pc-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* ================= THE TABLE: one screen under the header ================= */
   .pc-table {
@@ -1027,12 +1253,30 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
   body:has(.pc-table) .caprock:not(.caprock--map) .sky {
     background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-top) 58%, var(--sky-horizon) 100%);
   }
-  /* THE HORIZON. The last stretch of land fades into the footer's sky
-     colour of this moment (--pc-fade, the footer's own --sky-top, kept in
-     step by the script), and on this page the footer's sky starts from that
-     colour instead of rising out of the bare page. Ground passes into sky
-     with no line between, at noon and at midnight. */
+  /* THE LAND'S EDGE. The last stretch of land fades into the paper of the
+     index below it, so the table ends without a line. */
   .pc-table::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(72px, 12vh, 120px);
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--paper) 0%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 55%, transparent) 55%,
+      var(--paper) 100%
+    );
+  }
+  /* THE HORIZON. The foot of the index fades into the footer's sky colour
+     of this moment (--pc-fade, the footer's own --sky-top, kept in step by
+     the script), and on this page the footer's sky starts from that colour
+     instead of rising out of the bare page. Page passes into sky with no
+     line between, at noon and at midnight. (Without JavaScript the plates
+     follow the index, so the fade is left off.) */
+  .pc-live .pc-index::after {
     content: '';
     position: absolute;
     left: 0;
@@ -1079,12 +1323,14 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     text-shadow: var(--title-glow);
     transition: color 900ms;
   }
-  /* the quiet control under the title */
+  /* the quiet controls under the title */
+  .pc-label-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: 12px 0 0; }
   .pc-view {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin: 12px 0 0;
+    margin: 0;
+    text-decoration: none;
     padding: 5px 0;
     border: 0;
     background: none;
@@ -1099,7 +1345,7 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
   }
   .pc-view[hidden] { display: none; }
   .pc-view:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-  .pc-view svg { fill: none; stroke: currentColor; stroke-width: 1.4; overflow: visible; filter: none; }
+  .pc-view svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; overflow: visible; filter: none; }
   .pc-view svg circle { fill: currentColor; stroke: none; }
   .pc-view[aria-pressed="true"] svg circle { fill: none; stroke: currentColor; }
 
@@ -1167,7 +1413,8 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
      so a lifted card can never come up over another card's text */
   /* picked up by hand: straight, lifted, following the pointer exactly */
   .pc-card { -webkit-user-drag: none; user-select: none; }
-  @media (min-width: 901px) { .pc-card { touch-action: none; cursor: grab; } }
+  /* only with a mouse or trackpad: on a touch screen a swipe over a card scrolls */
+  @media (min-width: 901px) and (hover: hover) and (pointer: fine) { .pc-card { touch-action: none; cursor: grab; } }
   .pc-card img { -webkit-user-drag: none; }
   .pc-felt[data-dealt] .pc-card.is-dragging, .pc-card.is-dragging { cursor: grabbing; transform: rotate(0deg) translateY(-6px) scale(1.035); transition: transform 180ms cubic-bezier(.2,.7,.2,1), box-shadow 180ms; box-shadow: 0 0 0 1px var(--line-deep), 0 4px 8px rgb(48 32 16 / .14), calc(var(--sx, 0px) * 2) calc(var(--sy, 18px) * 2 + 18px) calc(var(--sb, 30px) * 1.6) -8px rgb(var(--sc, 48 32 16) / calc(var(--sa, .45) + .1)); }
   .pc-card:hover, .pc-card:focus-visible { transform: rotate(0deg) translateY(-3px); box-shadow: 0 0 0 1px var(--line-deep), 0 2px 4px rgb(48 32 16 / .1), calc(var(--sx, 0px) * 1.5) calc(var(--sy, 18px) * 1.4) calc(var(--sb, 30px) * 1.3) -8px rgb(var(--sc, 48 32 16) / var(--sa, .45)); }
@@ -1193,6 +1440,37 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
   .pc-card-meta { font-family: var(--mono); font-size: clamp(9px, 4.4cqi, 10.5px); color: var(--link); letter-spacing: .03em; }
   .pc-card.t1 { padding: 10px 10px 0; }
   .pc-card.t1 .pc-card-text { padding: 14px 10px 18px; }
+
+  /* ================= THE INDEX ================= */
+  .pc-index {
+    position: relative;
+    background: var(--paper);
+    padding: 56px clamp(20px, 2.6vw, 40px) 88px;
+    scroll-margin-top: var(--header-h, 0px);
+  }
+  .pc-live .pc-index { padding-bottom: calc(88px + clamp(72px, 12vh, 120px)); }
+  .pc-ix-in { max-width: 1240px; margin: 0 auto; }
+  .pc-ix-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; margin-bottom: 36px; }
+  .pc-ix-k { margin: 0; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .pc-ix-h { margin: 10px 0 0; font-size: clamp(32px, 3.2vw, 44px); font-weight: 400; line-height: 1; }
+  .pc-ix-order { display: flex; padding: 3px; border: 1px solid var(--line-deep); border-radius: 999px; }
+  .pc-ix-order button { min-height: 36px; padding: 10px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background-color 200ms, color 200ms; }
+  .pc-ix-order button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .pc-ix-gh { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line-deep); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .pc-ix-list { margin: 0; padding: 0; list-style: none; }
+  .pc-ix-group--lead { margin-bottom: 44px; }
+  .pc-ix-group--lead .pc-ix-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+  .pc-ix-group--lead .pc-ix-t { font-size: 26px; }
+  .pc-ix-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; align-items: start; }
+  .pc-ix-bydate { columns: 3 280px; column-gap: 40px; border-top: 1px solid var(--line-deep); }
+  .pc-ix-bydate li { break-inside: avoid; }
+  .pc-ix-bydate .pc-ix-t { display: flex; align-items: baseline; gap: 10px; }
+  .pc-ix-bydate .pc-swatch { transform: translateY(-2px); }
+  .pc-ix-bydate .pc-ix-m { padding-left: 18px; }
+  .pc a.pc-ix { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid #e2d8c4; color: var(--ink); text-decoration: none; }
+  .pc-ix-t { font-size: 21px; line-height: 1.15; }
+  .pc a.pc-ix:hover .pc-ix-t { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+  .pc-ix-m { font-family: var(--mono); font-size: 10.5px; line-height: 1.35; letter-spacing: .03em; color: var(--link); }
 
   /* ================= THE PLATES ================= */
   /* Without JavaScript the plates read as a list below the table. */
@@ -1281,6 +1559,11 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
   .pc-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 20px 0 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 16px; }
   .pc-facts dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
   .pc-facts dd { margin: 0; color: var(--ink); }
+  .pc-copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .pc-copy { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 7px 14px; border: 1px solid var(--line-deep); border-radius: 999px; background: transparent; color: var(--link); font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color 200ms; }
+  .pc-copy:hover { background: rgb(126 70 50 / .07); }
+  .pc-copy svg { fill: none; stroke: currentColor; stroke-width: 1.3; }
+  .pc-copy-style { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
   .pc-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 14px 0 0; font-family: var(--mono); font-size: 12.5px; }
   .pc a.pc-read { color: var(--link); font-weight: 500; text-decoration: none; padding: 7px 0; }
   .pc a.pc-read:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -1330,6 +1613,12 @@ const sequence = [...PUBLICATIONS].sort((a, b) => dateKey(b.citation) - dateKey(
     .pc-label { position: static; width: auto; grid-column: 1 / -1; }
     .pc-label-h1 { font-size: 44px; }
     .pc-view { display: none; }
+    .pc-label-tools { display: none; }
+    .pc-index { padding: 40px 16px 56px; }
+    .pc-live .pc-index { padding-bottom: calc(56px + clamp(72px, 12vh, 120px)); }
+    .pc-ix-group--lead .pc-ix-list, .pc-ix-cols { grid-template-columns: 1fr; }
+    .pc-ix-group--lead .pc-ix-t { font-size: 23px; }
+    .pc-ix-group { margin-bottom: 32px; }
     .pc-card { position: static; width: auto !important; transform: none; }
     .pc-card.t1 { grid-column: 1 / -1; }
     .pc-live .pc-felt:not([data-dealt]) .pc-card { opacity: 1; }

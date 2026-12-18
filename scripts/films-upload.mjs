@@ -17,7 +17,9 @@
 // the image host. The hash is the encode's own, which changes whenever a reel
 // is re-encoded (new corners, say), so a new encode gets a new address and an
 // old one can never be served from a stale cache. That is why every upload can
-// be marked immutable, as the tiles are.
+// be marked immutable, as the tiles are. A poster picked by hand ("posterAt" in
+// reels.json) has its own name, poster-72.jpg, for the same reason; when only
+// the poster changed, only the poster is uploaded.
 //
 // PRIVATE REELS. Public by default. Put "private": true on a reel in
 // reels.json and it follows the same rules as a private scan in iiif-tiles.mjs:
@@ -287,7 +289,7 @@ for (const r of chosen) {
         }
         // Private files have no public address.
         for (const rung of Object.keys(v.files)) v.files[rung] = wantPrivate ? null : `${IIIF_BASE}/${folder}${rung}.mp4`;
-        v.poster = wantPrivate ? null : `${IIIF_BASE}/${folder}poster.jpg`;
+        v.poster = wantPrivate ? null : `${IIIF_BASE}/${folder}${v.posterName ?? 'poster.jpg'}`;
       }
       if (wantPrivate) entry.store = 'private';
       else delete entry.store;
@@ -308,12 +310,33 @@ for (const r of chosen) {
     const e = encoded[`${r.slug}/${v.id}`];
     if (!e) continue; // not encoded (an alternate take, say)
     const have = entry.versions[v.id];
-    if (have && have.hash === e.hash) { skipped++; continue; }
+    // "s-1950-4/own-x-poster-72.jpg" -> "poster-72.jpg"
+    const posterName = e.poster.split('/').pop().slice(`${v.id}-`.length);
+    if (have && have.hash === e.hash) {
+      if ((have.posterName ?? 'poster.jpg') === posterName) { skipped++; continue; }
+      // Same film, new poster frame: upload just the poster.
+      const file = join(ENCODED, e.poster);
+      const key = `${have.key}${posterName}`;
+      if (!existsSync(file)) { failed++; console.error(`✗ ${r.reel} · ${v.id}: missing ${file}`); continue; }
+      console.log(`${DRY ? '(dry run) ' : ''}↑ ${r.reel} (${r.slug}) · ${v.id}  new poster ${posterName}`);
+      if (DRY) continue;
+      try {
+        bytes += await uploadFile(file, key, bucket);
+        have.poster = wantPrivate ? null : `${IIIF_BASE}/${key}`;
+        have.posterName = posterName;
+        saveManifest(manifest);
+        uploaded++;
+      } catch (err) {
+        failed++;
+        console.error(`\n✗ ${r.reel} · ${v.id}: ${err.message}`);
+      }
+      continue;
+    }
 
     const folder = `${PREFIX}/${r.slug}/${v.id}-${e.hash}/`;
     const files = [
       ...Object.entries(e.files).map(([rung, f]) => [join(ENCODED, f), `${folder}${rung}.mp4`, rung]),
-      [join(ENCODED, e.poster), `${folder}poster.jpg`, 'poster'],
+      [join(ENCODED, e.poster), `${folder}${posterName}`, 'poster'],
     ];
     const missing = files.find(([f]) => !existsSync(f));
     if (missing) { failed++; console.error(`✗ ${r.reel} · ${v.id}: missing ${missing[0]}`); continue; }
@@ -330,7 +353,8 @@ for (const r of chosen) {
         kind: e.kind, source: e.source, note: e.note ?? null, hash: e.hash,
         width: e.width, height: e.height, fps: e.fps, duration: e.duration, bytes: size,
         files: Object.fromEntries(files.filter(([, , rung]) => rung !== 'poster').map(([, key, rung]) => [rung, url(key)])),
-        poster: url(`${folder}poster.jpg`),
+        poster: url(`${folder}${posterName}`),
+        posterName,
         key: folder,
       };
       // A re-encode of a version already up: the old files stay where they

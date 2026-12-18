@@ -105,13 +105,21 @@ const nextRun = next ? runtimeOf(next) : '';
    TURN THIS ON ONLY AFTER STEP 1: a video asked for with CORS from a bucket
    that does not answer with it will not play at all. Left false, the light
    round the screen is a fixed warm projector glow - nothing breaks. */
-const FILM_LIGHT = true;
+const FILM_LIGHT = false;
 
 const fps = (n: number) => (Number.isInteger(n) ? `${n}` : n.toFixed(2).replace(/0$/, ''));
 const tech = (t: (typeof film.transfers)[number]) =>
   `${t.width} \u00d7 ${t.height}, ${fps(t.fps)} frames a second, ${formatRuntime(t.duration)}`;
 const summary = (t: (typeof film.transfers)[number]) => `${t.label} \u00b7 ${formatRuntime(t.duration)}`;
 const srcOf = (t: (typeof film.transfers)[number]) => t.src960 ?? t.src480;
+/* A reel that plays here. Its title is shown on the picture until the film
+   starts (the title card), not above it - see .head--over. */
+const playable = !film.private && !!srcOf(first);
+/* The small line over the title. Above a written title, the reel's number;
+   above a bare "Reel 1947, 1" that would only say it twice, so the
+   collection instead. */
+const kicker = inscribed ? `Reel ${reelNo}` : c.title;
+const longTitle = item.title.length > 70;
 /** What the player's script reads off a transfer's button or menu entry. */
 const transferData = (t: (typeof film.transfers)[number]) => ({
   'data-kind': t.kind,
@@ -138,6 +146,17 @@ const SEAL_BEADS = Array.from({ length: 64 }, (_, i) => {
 });
 const SEAL_ROSETTE = Array.from({ length: 40 }, (_, i) => +((180 * i) / 40).toFixed(2));
 const SEAL_ROSETTE_INNER = Array.from({ length: 24 }, (_, i) => +((180 * i) / 24).toFixed(2));
+/* THE LOADING RING. The seal's beaded rim on its own: 18 gilt beads round a
+   circle, fading from full to faint so the ring reads as turning. Shown
+   only when the film has made someone wait (see `busy` in the script). */
+const LOAD_BEADS = Array.from({ length: 18 }, (_, i) => {
+  const a = (2 * Math.PI * i) / 18 - Math.PI / 2;
+  return {
+    x: +(30 + 21 * Math.cos(a)).toFixed(2),
+    y: +(30 + 21 * Math.sin(a)).toFixed(2),
+    o: +(0.12 + (0.88 * (i + 1)) / 18).toFixed(2),
+  };
+});
 
 /** 944.4 -> '15:44', as the player's clock shows it before the script runs. */
 const clock = (s: number) => {
@@ -206,9 +225,13 @@ const LINK = 'text-caprock hover:underline';
         )}
       </div>
 
-      <header class="head">
-        <p class="reel-no">Reel {reelNo} <span>&middot; {dateText}</span></p>
-        <h1 id="film-title" class:list={['title', { 'is-long': item.title.length > 70 }]}>
+      {/* THE HEADING. Where the reel plays and the screen is wider than a
+          phone, it is still here for screen readers, search and print, but
+          what the eye sees is the title card on the picture (.fs-head). On
+          a phone, or for a reel that does not play, it shows here as ever. */}
+      <header class:list={['head', { 'head--over': playable }]}>
+        <p class="reel-no">{kicker} <span>&middot; {dateText}</span></p>
+        <h1 id="film-title" class:list={['title', { 'is-long': longTitle }]}>
           {inscribed ? item.title : `Reel ${reelNo}`}
         </h1>
         {inscribed && (
@@ -225,7 +248,7 @@ const LINK = 'text-caprock hover:underline';
             <p>This reel is private, and private films cannot be played on the site yet.</p>
           </div>
         ) : (
-          <div class="player" data-player data-kind={first.kind} data-fps={first.fps} data-duration={first.duration}>
+          <div class="player" style={`--ar:${(first.width / first.height).toFixed(4)}`} data-player data-kind={first.kind} data-fps={first.fps} data-duration={first.duration}>
             {/* The film's light on the desk round the screen, behind the player. */}
             <div class="glow" aria-hidden="true" data-glow></div>
             {/* transition:name: arriving from the inventory, the clicked reel's
@@ -245,10 +268,16 @@ const LINK = 'text-caprock hover:underline';
               >
                 <a href={srcOf(first)!}>Download the film</a>
               </video>
-              {/* Shown only in full screen: which reel this is. */}
+              {/* THE TITLE CARD: which reel this is, across the top of the
+                  picture. On the page it shows until the film first starts
+                  and then fades for good (the end card takes over at the
+                  end); in full screen it comes and goes with the bar. The
+                  real heading is the <h1> above, so this is hidden from
+                  screen readers. */}
               <div class="fs-head" aria-hidden="true">
-                <span class="fs-no">Reel {reelNo} &middot; {dateText}</span>
-                <span class="fs-title">{inscribed ? item.title : `Reel ${reelNo}`}</span>
+                <span class="fs-no">{kicker} &middot; {dateText}</span>
+                <span class:list={['fs-title', { 'is-long': longTitle }]}>{inscribed ? item.title : `Reel ${reelNo}`}</span>
+                {inscribed && <span class="fs-attrib">Title as written by Harold Lamar Allison</span>}
               </div>
               <button type="button" class="big" aria-label="Play" hidden data-big>
                 <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -284,6 +313,18 @@ const LINK = 'text-caprock hover:underline';
                   <path d="M54.52 50.5v19l16.45-9.5z" fill="#2a1a12" />
                 </svg>
               </button>
+              {/* WAITING FOR THE FILM: the seal's beaded rim, turning, while
+                  the picture buffers. Clicks pass through it to the film. */}
+              <div class="loading" role="status" hidden data-loading>
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                  <circle cx="30" cy="30" r="28" fill="rgb(14 9 6 / 0.7)" />
+                  <circle cx="30" cy="30" r="27.4" fill="none" stroke="#d6c69b" stroke-opacity="0.35" stroke-width="0.6" />
+                  <g class="loading-ring">
+                    {LOAD_BEADS.map((b) => <circle cx={b.x} cy={b.y} r="2.4" fill="#e3d4a6" fill-opacity={b.o} />)}
+                  </g>
+                </svg>
+                <span class="sr-only">Loading the film</span>
+              </div>
               {/* THE END OF THE REEL: the next one offered, as a projectionist
                   threads the next reel. Its seal goes to the next page with
                   ?play=1, which starts it. On the last reel, only the way
@@ -412,7 +453,9 @@ const LINK = 'text-caprock hover:underline';
           </div>
         )}
       </div>
-      <p class="now" aria-live="polite" data-now>{summary(first)}</p>
+      {/* Which transfer is showing, for a screen reader when it changes. On
+          screen the bar already says it, so it is not printed twice. */}
+      <p class="sr-only" aria-live="polite" data-now>{summary(first)}</p>
       {!film.private && <p class="keys" data-js-only aria-hidden="true">Space play &middot; F full screen &middot; &larr; &rarr; five seconds &middot; , . one frame</p>}
     </section>
 
@@ -700,9 +743,30 @@ const LINK = 'text-caprock hover:underline';
     justify-content: center;
     margin-top: clamp(1.25rem, 3vw, 1.9rem);
   }
+  /* THE PICTURE'S SIZE. Up to 56rem across, whatever the file's own pixel
+     width, so a 640-wide Legacybox scan and a 1280-wide transfer show at
+     the same size and switching between them never jumps. Narrower when the
+     window is short: the third term keeps the whole picture and its bar on
+     screen (the same 11rem the picture always kept clear). --ar is the
+     picture's shape, set here and on each switch. */
+  /* THE LEATHER. One worn pebble-grain hide for every leather surface of the
+     player: the bar, the end card and the transfer menu. Top to bottom:
+     paler rubbing along the two long edges, where hands go; a darkening
+     toward the foot (the old plain bar ran #34231a to #231710, and this
+     keeps that fall); the grain itself, a seamless 640 px tile shown at
+     320 px so it is sharp on a 2x screen (scripts/grain-tile.py makes it,
+     baked over #34231a); and the flat brown, should the tile not load. A
+     plain picture, so no live filters or blending. */
   .player {
+    --leather:
+      linear-gradient(rgb(196 160 120 / 0.07), rgb(196 160 120 / 0) 22%, rgb(196 160 120 / 0) 78%, rgb(196 160 120 / 0.05)),
+      linear-gradient(rgb(16 9 5 / 0), rgb(16 9 5 / 0.4)),
+      url('/images/film/leather-grain.webp') 0 0 / 320px 320px,
+      #34231a;
     display: inline-flex;
     flex-direction: column;
+    width: min(calc(56rem + 14px), 100%);
+    width: min(calc(56rem + 14px), 100%, calc((100svh - var(--header-h, 5.5rem) - 11rem) * var(--ar, 1.3333) + 14px));
     max-width: 100%;
     position: relative;
     isolation: isolate;
@@ -730,6 +794,10 @@ const LINK = 'text-caprock hover:underline';
     max-height: calc(100vh - var(--header-h, 5.5rem) - 11rem);
     max-height: calc(100svh - var(--header-h, 5.5rem) - 11rem);
     background: #000;
+  }
+  .frame video {
+    width: 100%;
+    aspect-ratio: var(--ar, 4 / 3);
   }
   .player.is-custom video {
     cursor: pointer;
@@ -774,7 +842,7 @@ const LINK = 'text-caprock hover:underline';
     box-sizing: border-box;
     padding: 1.6rem 1.8rem 1.5rem;
     text-align: center;
-    background: linear-gradient(#34231a, #231710);
+    background: var(--leather, linear-gradient(#34231a, #231710));
     box-shadow:
       inset 0 0 0 1px rgb(214 198 155 / 0.6),
       0 30px 50px -20px rgb(0 0 0 / 0.8);
@@ -936,6 +1004,45 @@ const LINK = 'text-caprock hover:underline';
       0 3px 6px rgb(0 0 0 / 0.35),
       0 24px 38px -12px rgb(0 0 0 / 0.7);
   }
+  /* THE LOADING RING. Centred like the seal, smaller, and deaf to the
+     pointer so a click still reaches the film beneath. No `display` here:
+     [hidden] decides whether it shows. */
+  .loading {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: clamp(3.25rem, 7vw, 4.5rem);
+    height: clamp(3.25rem, 7vw, 4.5rem);
+    line-height: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: loading-in 0.35s ease both;
+  }
+  .loading svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .loading-ring {
+    transform-origin: 30px 30px;
+    animation: loading-turn 1.4s linear infinite;
+  }
+  @keyframes loading-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes loading-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes loading-breathe {
+    50% {
+      opacity: 0.45;
+    }
+  }
   .big:active {
     transform: translate(-50%, calc(-50% + 1px)) scale(0.96);
     box-shadow:
@@ -955,7 +1062,7 @@ const LINK = 'text-caprock hover:underline';
     min-width: 100%;
     box-sizing: border-box;
     padding: 0.7rem 1rem 0.6rem;
-    background: linear-gradient(#34231a, #231710);
+    background: var(--leather, linear-gradient(#34231a, #231710));
     box-shadow:
       inset 0 1px 0 rgb(214 198 155 / 0.6),
       inset 0 2px 0 rgb(0 0 0 / 0.35);
@@ -1202,9 +1309,12 @@ const LINK = 'text-caprock hover:underline';
     max-width: 14rem;
     padding: 0.15rem 1.5rem 0 0;
     border: 0;
-    border-bottom: 1px solid #d6c69b;
     border-radius: 0;
-    background: transparent;
+    /* The gilt underline as on the two-transfer buttons: under the words
+       only, stopping short of the caret's 1.5rem. field-sizing fits the
+       menu to the choice showing, not to its longest entry. */
+    background: linear-gradient(#d6c69b, #d6c69b) left bottom / calc(100% - 1.5rem) 1px no-repeat;
+    field-sizing: content;
     color: #d6c69b;
     font: 500 0.7rem/1.2 var(--mono);
     letter-spacing: 0.1em;
@@ -1240,7 +1350,7 @@ const LINK = 'text-caprock hover:underline';
       min-width: 15rem;
       padding: 0.45rem 0;
       border: 0;
-      background: linear-gradient(#34231a, #231710);
+      background: var(--leather, linear-gradient(#34231a, #231710));
       box-shadow:
         inset 0 0 0 1px rgb(214 198 155 / 0.5),
         0 24px 40px -16px rgb(0 0 0 / 0.85);
@@ -1343,6 +1453,70 @@ const LINK = 'text-caprock hover:underline';
     font-weight: 500;
     text-wrap: balance;
   }
+  .fs-attrib {
+    color: var(--m-quiet, #b3ab9c);
+    font: 0.66rem/1.5 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* THE TITLE CARD ON THE PAGE, wider than a phone. The heading above the
+     player steps out of sight (kept for screen readers, search and print)
+     and the title sits across the top of the picture over a dark fall-off,
+     the seal below it, until the film first plays. Then it fades out and
+     stays gone: .is-started is set by the script on the first play. With
+     no script it simply stays, and the browser's controls work beneath it,
+     since it takes no clicks. A phone keeps the heading above: on a picture
+     that narrow a two-line title would cover a third of it. */
+  @media screen and (min-width: 40.01rem) {
+    .head--over {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .player:not(.is-fs) .fs-head {
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      top: 7px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      padding: clamp(1.1rem, 2.6vw, 1.9rem) 2rem clamp(3.5rem, 8vw, 5.5rem);
+      background: linear-gradient(rgb(10 7 5 / 0.86), rgb(10 7 5 / 0.6) 50%, rgb(10 7 5 / 0));
+      color: var(--m-ink, #efe8da);
+      line-height: 1.2;
+      text-align: center;
+      pointer-events: none;
+      transition:
+        opacity 0.7s ease,
+        visibility 0s linear;
+    }
+    .player:not(.is-fs) .fs-title {
+      max-width: 44rem;
+      font-size: clamp(1.7rem, 1rem + 1.9vw, 2.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+    .player:not(.is-fs) .fs-title.is-long {
+      font-size: clamp(1.2rem, 0.9rem + 0.9vw, 1.6rem);
+      line-height: 1.25;
+    }
+    .player.is-started:not(.is-fs) .fs-head {
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.7s ease,
+        visibility 0s linear 0.7s;
+    }
+  }
+
   .player.is-fs .bar {
     position: absolute;
     left: 0;
@@ -1399,6 +1573,9 @@ const LINK = 'text-caprock hover:underline';
     .player.is-fs .fs-no {
       font-size: 0.62rem;
     }
+    .player.is-fs .fs-attrib {
+      display: none;
+    }
     .player.is-fs .bar {
       padding-top: 2rem;
       padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
@@ -1426,14 +1603,6 @@ const LINK = 'text-caprock hover:underline';
     cursor: none;
   }
 
-  .now {
-    margin: 0.75rem 0 0;
-    text-align: center;
-    color: var(--m-quiet, #b3ab9c);
-    font: 0.7rem/1.5 var(--mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
   .keys {
     display: none;
     margin: 0.3rem 0 0;
@@ -1502,6 +1671,7 @@ const LINK = 'text-caprock hover:underline';
     .glow,
     .topline,
     .head,
+    .fs-head,
     .reel-photo img,
     .end-seal {
       transition: none;
@@ -1513,6 +1683,13 @@ const LINK = 'text-caprock hover:underline';
     .big:hover,
     .big:active {
       transform: translate(-50%, -50%);
+    }
+    /* No turning: the ring stays still and breathes instead. */
+    .loading-ring {
+      animation: none;
+    }
+    .loading {
+      animation: loading-breathe 2.4s ease-in-out infinite;
     }
     .pp:hover,
     .pp:active {
@@ -1538,7 +1715,6 @@ const LINK = 'text-caprock hover:underline';
     }
     .topline,
     .screen,
-    .now,
     .keys {
       display: none;
     }
@@ -1822,11 +1998,36 @@ const LINK = 'text-caprock hover:underline';
       pp?.setAttribute('aria-label', playing ? 'Pause' : 'Play');
       if (playing) started = true;
       if (big) big.hidden = started;
+      // The title card goes with the seal, on the first play, for good.
+      player.classList.toggle('is-started', started);
       if (playing && !raf) raf = requestAnimationFrame(loop);
       paint();
       wake();
     };
     for (const ev of ['play', 'pause', 'ended']) video.addEventListener(ev, sync, { signal });
+
+    /* ---- Waiting for the film -------------------------------------- */
+    // The ring shows only after the film has kept someone waiting for 0.4 s,
+    // so a quick seek or a fast start never flickers it. It goes as soon as
+    // the picture moves, the viewer pauses, or there is enough to play on.
+    const loading = $<HTMLElement>('[data-loading]');
+    let loadingT = 0;
+    const busy = (on: boolean) => {
+      window.clearTimeout(loadingT);
+      if (!loading) return;
+      if (on) {
+        if (loading.hidden) loadingT = window.setTimeout(() => (loading.hidden = false), 400);
+      } else loading.hidden = true;
+    };
+    const settle = () => {
+      if (video.paused || video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) busy(false);
+    };
+    for (const ev of ['waiting', 'seeking']) video.addEventListener(ev, () => busy(true), { signal });
+    for (const ev of ['playing', 'pause', 'ended', 'error', 'abort']) {
+      video.addEventListener(ev, () => busy(false), { signal });
+    }
+    for (const ev of ['canplay', 'canplaythrough', 'seeked', 'loadeddata']) video.addEventListener(ev, settle, { signal });
+    signal.addEventListener('abort', () => window.clearTimeout(loadingT));
     for (const ev of ['timeupdate', 'durationchange', 'progress', 'seeked', 'loadedmetadata']) {
       video.addEventListener(ev, paint, { signal });
     }
@@ -1915,6 +2116,7 @@ const LINK = 'text-caprock hover:underline';
       if (b.dataset.w && b.dataset.h) {
         video.width = Number(b.dataset.w);
         video.height = Number(b.dataset.h);
+        player.style.setProperty('--ar', (video.width / video.height).toFixed(4));
       }
       video.poster = b.dataset.poster ?? '';
       if (video.getAttribute('src') !== src) {
