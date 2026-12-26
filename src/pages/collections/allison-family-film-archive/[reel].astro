@@ -734,7 +734,7 @@ const LINK = 'text-caprock hover:underline';
   }
 
   /* THE PLAYER (2026-12). The film on its dark ground, as large as the
-     window allows with the title above and the controls below in view.
+     window allows, with the controls below it in view.
      Width follows height, so nothing is squashed.
 
      The controls are the site's own, drawn over the browser's video. The
@@ -761,12 +761,6 @@ const LINK = 'text-caprock hover:underline';
        Clip it at the sides only, so it still spills above and below. */
     overflow-x: clip;
   }
-  /* THE PICTURE'S SIZE. Up to 56rem across, whatever the file's own pixel
-     width, so a 640-wide Legacybox scan and a 1280-wide transfer show at
-     the same size and switching between them never jumps. Narrower when the
-     window is short: the third term keeps the whole picture and its bar on
-     screen (the same 11rem the picture always kept clear). --ar is the
-     picture's shape, set here and on each switch. */
   /* THE LEATHER. One worn pebble-grain hide for every leather surface of the
      player: the bar, the end card and the transfer menu. Top to bottom:
      paler rubbing along the two long edges, where hands go; a darkening
@@ -791,8 +785,19 @@ const LINK = 'text-caprock hover:underline';
       #34231a;
     display: inline-flex;
     flex-direction: column;
+    /* THE PICTURE'S SIZE. Up to 56rem across, whatever the file's own pixel
+       width, so a 640-wide Legacybox scan and a 1280-wide transfer show at
+       the same size and switching between them never jumps. Narrower when the
+       window is short: the third term keeps the whole picture and its bar on
+       screen (the same 11rem the picture always kept clear). --ar is the
+       picture's shape, set here and on each switch. */
     width: min(calc(56rem + 14px), 100%);
-    width: min(calc(56rem + 14px), 100%, calc((100svh - var(--header-h, 5.5rem) - 11rem) * var(--ar, 1.3333) + 14px));
+    /* The height term has a floor: a phone on its side is too short for
+       picture, header and controls together, and without one the sum falls
+       to nothing and the player to a sliver. There the picture keeps at
+       least 22rem across (or the full width), and the bar sits a short
+       scroll below it. */
+    width: min(calc(56rem + 14px), 100%, max(22rem, calc((100svh - var(--header-h, 5.5rem) - 11rem) * var(--ar, 1.3333) + 14px)));
     max-width: 100%;
     position: relative;
     isolation: isolate;
@@ -817,8 +822,9 @@ const LINK = 'text-caprock hover:underline';
     width: auto;
     max-width: 100%;
     height: auto;
-    max-height: calc(100vh - var(--header-h, 5.5rem) - 11rem);
-    max-height: calc(100svh - var(--header-h, 5.5rem) - 11rem);
+    /* The same floor: 16.5rem is the height of a 22rem-wide 4:3 picture. */
+    max-height: max(16.5rem, calc(100vh - var(--header-h, 5.5rem) - 11rem));
+    max-height: max(16.5rem, calc(100svh - var(--header-h, 5.5rem) - 11rem));
     background: #000;
   }
   .frame video {
@@ -2275,6 +2281,60 @@ const LINK = 'text-caprock hover:underline';
       if (!canOwn && !(video as FsVideo).webkitEnterFullscreen) fsBtn.hidden = true;
       fsBtn.addEventListener('click', fullscreen, { signal });
     }
+    /* ---- Turning a phone ------------------------------------------ */
+    // ON A PHONE (a touch screen whose browser lets the page own full
+    // screen: Android, not an iPhone), two things:
+    //   1. The full-screen button also turns the picture sideways, as
+    //      YouTube's does (screen.orientation.lock, which works only in full
+    //      screen) and lets it go again on the way out.
+    //   2. Turning the phone sideways while a reel plays goes full screen,
+    //      and turning it back upright leaves it. Browsers allow a page to
+    //      go full screen only within a few seconds of a tap, so this works
+    //      when the tap on play was recent and otherwise quietly does
+    //      nothing - the button is the sure way.
+    type Lockable = ScreenOrientation & { lock?: (o: string) => Promise<void>; unlock?: () => void };
+    const orient = (screen as Screen & { orientation?: Lockable }).orientation;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const wide = () => (Number(video.width) || 4) >= (Number(video.height) || 3);
+    let byTurning = false;
+    let locked = false;
+    if (touch && canOwn) {
+      const onFsPhone = () => {
+        if (isFs() && !byTurning && wide() && orient?.lock) {
+          orient.lock('landscape').then(() => (locked = true)).catch(() => {});
+        }
+        if (!isFs()) {
+          if (locked) {
+            try {
+              orient?.unlock?.();
+            } catch {
+              // nothing to undo
+            }
+          }
+          locked = false;
+          byTurning = false;
+        }
+      };
+      document.addEventListener('fullscreenchange', onFsPhone, { signal });
+      document.addEventListener('webkitfullscreenchange', onFsPhone, { signal });
+      const landscape = window.matchMedia('(orientation: landscape)');
+      landscape.addEventListener(
+        'change',
+        () => {
+          if (landscape.matches && !isFs() && !video.paused && wide()) {
+            byTurning = true;
+            const p = el.requestFullscreen?.();
+            if (p) p.catch(() => (byTurning = false));
+            else el.webkitRequestFullscreen?.();
+          } else if (!landscape.matches && isFs() && byTurning) {
+            if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+            else doc.webkitExitFullscreen?.();
+          }
+        },
+        { signal }
+      );
+    }
+
     // Leaving the page in full screen leaves full screen too.
     signal.addEventListener('abort', () => {
       if (isFs()) {
