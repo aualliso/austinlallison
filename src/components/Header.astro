@@ -666,11 +666,23 @@ const navItems = [
 // 3200px; 9.8px at 2560). That is the largest of any route — publications
 // tops out at 8.8 — but still under PLATE_LIFT_MAX_PX of 13. Simulated
 // across 900-3200px before shipping.
+// COLLECTIONS — THE SANDHILLS AND BLACKWATER DRAW (added 2026-12-21). The
+// family collections are Bailey County material, so this is Bailey County
+// ground: the flat Llano, a hummocky field of the Muleshoe sandhills on the
+// west, and Blackwater Draw cut below the plain on the east. The dunes are
+// asymmetric the other way from the scarps - gentle windward slope, short
+// steep lee - and rise about 3.4 units at most, far less than any mesa. The
+// draw is the second place in the set where the land drops BELOW the
+// baseline (cv's playa is the first), about 1.8 units deep with low bluffs
+// either side; across it you see the far plain, which is what looking over
+// a draw on the Llano actually shows. Same 38-point, 20-unit x grid as the
+// rest, so the `d` morph still flows.
 const SILHOUETTES: Record<string, string> = {
   home:         "M0 19 H250 L280 18.63 L300 18.53 L320 18.13 L340 17.74 L360 17.33 L380 16.92 L400 16.62 L420 16.26 L440 15.89 L460 15.56 L480 15.4 L500 14.39 L520 13.55 L540 12.52 L560 11.4 L580 10.81 L600 9.75 L620 9.5 L640 9.5 L660 9.5 L680 9.5 L700 9.92 L720 10.31 L740 9.81 L760 9.57 L780 9.54 L800 9.5 L820 11.71 L840 13.78 L860 15.21 L880 16.5 L900 17.12 L920 17.64 L940 17.88 L960 18.29 L980 18.75 L1000 18.86 L1020 19 H1440",
   cv:           "M0 19 H250 L280 18.99 L300 18.95 L320 18.89 L340 18.88 L360 18.89 L380 18.85 L400 18.85 L420 18.84 L440 18.78 L460 18.76 L480 18.81 L500 18.82 L520 18.84 L540 18.91 L560 18.91 L580 18.89 L600 18.92 L620 18.99 L640 19.08 L660 19.17 L680 19.2 L700 19.18 L720 19.19 L740 19.11 L760 18.99 L780 18.96 L800 18.78 L820 18.64 L840 18.73 L860 18.87 L880 18.87 L900 18.9 L920 18.95 L940 18.97 L960 18.99 L980 19 L1000 18.99 L1020 19 H1440",
   publications: "M0 19 H250 L280 18.53 L300 18.27 L320 18.18 L340 17.64 L360 17.21 L380 16.88 L400 15.95 L420 15.03 L440 13.46 L460 11.45 L480 9.71 L500 8.2 L520 8.2 L540 8.2 L560 8.2 L580 8.2 L600 9.91 L620 11.93 L640 13.59 L660 15.29 L680 16.03 L700 16.8 L720 16.55 L740 15.67 L760 14.14 L780 12.12 L800 10.04 L820 8.8 L840 8.8 L860 8.8 L880 8.8 L900 10.59 L920 12.7 L940 14.51 L960 16.63 L980 17.73 L1000 18.52 L1020 19 H1440",
   about:        "M0 19 H250 L280 18.95 L300 18.8 L320 18.9 L340 18.72 L360 18.5 L380 18.22 L400 17.8 L420 17.05 L440 15.85 L460 14.2 L480 12.2 L500 10.05 L520 8.2 L540 7.15 L560 6.85 L580 6.8 L600 6.8 L620 6.8 L640 6.8 L660 6.8 L680 6.82 L700 6.8 L720 6.83 L740 6.8 L760 6.86 L780 6.98 L800 7.24 L820 7.78 L840 8.56 L860 9.56 L880 10.72 L900 11.96 L920 13.3 L940 14.72 L960 16.06 L980 17.3 L1000 18.36 L1020 19 H1440",
+  collections:  "M0 19 H250 L280 18.9 L300 18.16 L320 17.38 L340 17.39 L360 17.05 L380 15.69 L400 16.85 L420 15.6 L440 15.9 L460 16.78 L480 17.43 L500 17.66 L520 18.77 L540 18.9 L560 18.9 L580 18.9 L600 18.9 L620 18.9 L640 18.9 L660 19.8 L680 20.7 L700 20.75 L720 20.79 L740 20.82 L760 20.82 L780 20.79 L800 20.75 L820 20.7 L840 19.8 L860 18.9 L880 18.9 L900 18.9 L920 18.9 L940 18.9 L960 18.9 L980 18.9 L1000 18.95 L1020 19 H1440",
   photography:  "M0 19 H250 L280 18.04 L300 17.6 L320 17.23 L340 16.48 L360 15.61 L380 14.83 L400 14.01 L420 13.09 L440 12.34 L460 11.64 L480 10.72 L500 9.84 L520 9.47 L540 8.67 L560 8.6 L580 8.6 L600 8.6 L620 8.6 L640 8.6 L660 8.6 L680 8.6 L700 8.6 L720 8.6 L740 11.18 L760 13.23 L780 14.08 L800 14.12 L820 14.15 L840 15.51 L860 16.91 L880 17.58 L900 18.31 L920 17.82 L940 16.86 L960 16.7 L980 16.7 L1000 18.44 L1020 19 H1440",
 };
 
@@ -722,6 +734,7 @@ const FAR_PLANES: Record<string, string> = {
   cv:           "M0 18.35 H250 L280 18.34 L300 18.33 L320 18.32 L340 18.29 L360 18.29 L380 18.31 L400 18.29 L420 18.28 L440 18.29 L460 18.26 L480 18.25 L500 18.27 L520 18.28 L540 18.28 L560 18.28 L580 18.26 L600 18.24 L620 18.24 L640 18.25 L660 18.25 L680 18.27 L700 18.27 L720 18.25 L740 18.25 L760 18.24 L780 18.25 L800 18.28 L820 18.3 L840 18.3 L860 18.31 L880 18.3 L900 18.27 L920 18.3 L940 18.32 L960 18.32 L980 18.34 L1000 18.35 L1020 18.35 H1440",
   publications: "M0 18.35 H250 L280 18.23 L300 18.02 L320 17.92 L340 17.79 L360 17.59 L380 17.45 L400 17.35 L420 17.35 L440 17.35 L460 17.35 L480 17.35 L500 17.35 L520 17.35 L540 17.35 L560 17.35 L580 17.35 L600 17.35 L620 17.35 L640 17.35 L660 17.35 L680 17.35 L700 17.35 L720 17.35 L740 17.35 L760 17.35 L780 17.35 L800 17.35 L820 17.35 L840 17.35 L860 17.35 L880 17.35 L900 17.48 L920 17.71 L940 17.82 L960 17.91 L980 18.12 L1000 18.25 L1020 18.35 H1440",
   about:        "M0 18.35 H250 L280 18.28 L300 18.1 L320 17.98 L340 17.95 L360 17.95 L380 17.95 L400 17.95 L420 17.95 L440 17.95 L460 17.95 L480 17.95 L500 17.95 L520 17.95 L540 17.95 L560 17.95 L580 17.95 L600 17.95 L620 17.95 L640 17.95 L660 17.95 L680 17.95 L700 17.95 L720 17.95 L740 17.95 L760 17.95 L780 17.95 L800 17.95 L820 17.95 L840 17.95 L860 17.95 L880 17.95 L900 17.98 L920 18.04 L940 18.12 L960 18.2 L980 18.28 L1000 18.33 L1020 18.35 H1440",
+  collections:  "M0 18.35 H250 L280 18.35 L300 18.32 L320 18.28 L340 18.25 L360 18.25 L380 18.25 L400 18.25 L420 18.25 L440 18.25 L460 18.25 L480 18.25 L500 18.25 L520 18.25 L540 18.25 L560 18.25 L580 18.25 L600 18.25 L620 18.25 L640 18.25 L660 18.25 L680 18.25 L700 18.25 L720 18.25 L740 18.25 L760 18.25 L780 18.25 L800 18.25 L820 18.25 L840 18.25 L860 18.25 L880 18.25 L900 18.25 L920 18.25 L940 18.25 L960 18.25 L980 18.28 L1000 18.32 L1020 18.35 H1440",
   photography:  "M0 18.35 H250 L280 18.28 L300 18.12 L320 17.97 L340 17.94 L360 17.83 L380 17.71 L400 17.65 L420 17.62 L440 17.58 L460 17.55 L480 17.5 L500 17.5 L520 17.5 L540 17.5 L560 17.5 L580 17.5 L600 17.5 L620 17.5 L640 17.5 L660 17.5 L680 17.5 L700 17.5 L720 17.5 L740 17.5 L760 17.5 L780 17.65 L800 17.75 L820 17.73 L840 17.7 L860 17.7 L880 17.7 L900 17.7 L920 17.7 L940 17.7 L960 17.7 L980 17.8 L1000 18.2 L1020 18.35 H1440",
 };
 
@@ -736,9 +749,9 @@ const routeKey = (p: string): string => {
 };
 
 const key = routeKey(currentPath);
-const silhouette = SILHOUETTES[key];
+const silhouette = SILHOUETTES[key] ?? SILHOUETTES.home;
 const groundPath = `${silhouette} V22 H0 Z`;
-const farPlane = FAR_PLANES[key];
+const farPlane = FAR_PLANES[key] ?? FAR_PLANES.home;
 const farPlanePath = `${farPlane} V22 H0 Z`;
 
 // 2026-08-04: dev-only time override for testing dawn/dusk/night without
@@ -1024,7 +1037,7 @@ const isDev = import.meta.env.DEV;
       <!-- THE LANDMARK: signature + name + benchmark station plate -->
       <a
         href="/"
-        aria-label="Home"
+        aria-label="Austin Allison, home"
         aria-current={isActive('/') ? 'page' : undefined}
         class={`landmark group flex items-end gap-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C1AD8A] rounded-sm ${isActive('/') ? 'is-active' : ''}`}
       >
@@ -4635,7 +4648,7 @@ const isDev = import.meta.env.DEV;
      there. The transition matches the `d` morph exactly, so on a route
      change the plate rises with the land rather than after it. */
   .station-meta {
-    font-family: theme('fontFamily.mono', ui-monospace, Menlo, monospace);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
     font-size: 8.5px;
     letter-spacing: 0.14em;
     line-height: 1;
@@ -5224,6 +5237,7 @@ const isDev = import.meta.env.DEV;
   #horizon-nav .marker:nth-child(2) { animation-delay: 0.67s; }
   #horizon-nav .marker:nth-child(3) { animation-delay: 0.79s; }
   #horizon-nav .marker:nth-child(4) { animation-delay: 0.91s; }
+  #horizon-nav .marker:nth-child(5) { animation-delay: 1.03s; }
   /* The control REPLACES the marker set below 768px rather than joining it,
      so it takes the first marker's beat. Without this it would inherit the
      undelayed `both` from .marker's shorthand and rise in before the name. */

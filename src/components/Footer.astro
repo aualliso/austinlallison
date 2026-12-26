@@ -206,12 +206,11 @@ const {
   roles = ['Cataloging & Metadata Librarian', 'Historian', 'Photographer'],
   tagline = 'Cataloging, preserving, and capturing the history of the American West.',
   index = [
-    { label: 'Home', href: '/' },
-    { label: 'Curriculum vitae', href: '/cv' },
-    { label: 'Publications', href: '/publications' },
-    { label: 'Photography', href: '/photography' },
-    { label: 'Collections', href: '/collections' },
-    { label: 'About', href: '/about' },
+    { label: 'cv', href: '/cv' },
+    { label: 'publications', href: '/publications' },
+    { label: 'photography', href: '/photography' },
+    { label: 'collections', href: '/collections' },
+    { label: 'about', href: '/about' },
   ],
   contact = [
     { label: 'Email', href: 'mailto:hello@austinlallison.com' },
@@ -225,6 +224,16 @@ const {
 } = Astro.props;
 
 const year = new Date().getFullYear();
+
+// THE INDEX IS THE HEADER'S STATIONS (2026-12-21): the same five words, a
+// tick under each and the benchmark under the page you are on, standing
+// on a line drawn through the rock as the header's stand on the horizon.
+// On a phone they run down a route line, as the header's menu does.
+// There is no Home station, as there is none in the header: the name
+// above is the way home. "You are here" uses the header's own rule, an
+// exact match, so the two always agree.
+const herePath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHere = (href: string) => (href.replace(/\/$/, '') || '/') === herePath;
 
 // The home page runs its map down behind the drawing; every other page
 // gets the header's sky there instead. See THE SKY in the note above.
@@ -837,13 +846,26 @@ const runPath =
       <div class="cols">
         <nav class="col col--index" aria-label="Site index">
           <p class="label">Index</p>
-          <ul>
+          <ul class="stations">
             {index.map((l) => (
-              <li><a href={l.href}>{l.label}</a></li>
+              <li>
+                <a
+                  href={l.href}
+                  class:list={['station', { 'is-here': isHere(l.href) }]}
+                  aria-current={isHere(l.href) ? 'page' : undefined}
+                >
+                  <span class="station-label">{l.label}</span>
+                  <span class="station-tick" aria-hidden="true"></span>
+                  <svg class="station-mark" width="11" height="9" viewBox="0 0 11 9" aria-hidden="true">
+                    <path d="M5.5 0.8 L10.2 8.2 L0.8 8.2 Z"></path>
+                    <circle cx="5.5" cy="6" r="0.9"></circle>
+                  </svg>
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
-        <div class="col">
+        <div class="col col--contact">
           <p class="label">Contact</p>
           <ul>
             {contact.map((l) => (
@@ -1948,8 +1970,8 @@ const runPath =
 
   .cols {
     display: flex;
-    flex-wrap: wrap;
-    gap: clamp(2rem, 5vw, 4.5rem);
+    flex-direction: column;
+    gap: 1.9rem;
   }
   .label {
     font-size: 0.625rem;
@@ -1964,10 +1986,80 @@ const runPath =
     margin: 0;
     padding: 0;
   }
-  /* the index runs in two columns of three, so the footer stays low */
-  .col--index ul {
-    columns: 2;
-    column-gap: clamp(2rem, 4vw, 3.5rem);
+  /* THE STATIONS (see THE INDEX IS THE HEADER'S STATIONS in the
+     frontmatter). On a wide page they stand in a row on a line, label
+     above and tick below, as the header's mile markers do on the horizon;
+     the one you are at shows the benchmark instead of its tick. Hover
+     raises the tick, as the header's does. The underline the other links
+     draw on hover is not used here: the tick is the hover. */
+  .stations {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.25rem, 2.4vw, 1.9rem);
+    border-bottom: 1px solid rgba(232, 225, 209, 0.45);
+  }
+  .col .stations li {
+    margin: 0;
+  }
+  .col .station {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 24px;
+    padding-bottom: 0;
+    font-size: 1.0625rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    transition: color 0.25s ease;
+  }
+  .col .station::after {
+    display: none;
+  }
+  /* The tick grows on hover by STRETCHING, not by getting taller: its box
+     stays 9px, so the row and the line under it never move. (Growing its
+     height pushed the whole row, line and all, 4px down the page; the
+     header's markers can grow theirs because they stand on a line pinned
+     to the header's foot, and these are in the page's flow.) It stretches
+     up from its foot into the gap under the word. */
+  .station-tick {
+    display: block;
+    width: 1.5px;
+    height: 9px;
+    background: rgba(240, 232, 216, 0.7);
+    transform-origin: 50% 100%;
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .station-mark {
+    display: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+  .station-mark circle {
+    fill: var(--ink);
+    stroke: none;
+  }
+  .col .station.is-here,
+  .col .station:hover,
+  .col .station:focus-visible {
+    color: var(--ink);
+  }
+  .station:hover .station-tick,
+  .station:focus-visible .station-tick {
+    transform: scaleY(1.45);
+  }
+  .station.is-here .station-tick {
+    display: none;
+  }
+  .station.is-here .station-mark {
+    display: block;
+  }
+  /* the contact links on one line under the stations */
+  .col--contact ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
   }
   .col li {
     margin-bottom: 0.6rem;
@@ -2130,6 +2222,56 @@ const runPath =
     .cols {
       gap: 2rem 3rem;
     }
+    /* THE ROUTE: on a phone the stations run down a line, as the header's
+       menu does, each a row tall enough for a thumb. The line is drawn
+       first, the ticks lie on their sides across it, and the benchmark
+       stands on it at the page you are on. */
+    .stations {
+      position: relative;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      border-bottom: 0;
+    }
+    .stations::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(232, 225, 209, 0.4);
+    }
+    .col .station {
+      position: relative;
+      flex-direction: row;
+      align-items: center;
+      min-height: 44px;
+      padding-left: 26px;
+      font-size: 1.1875rem;
+      letter-spacing: 0.02em;
+    }
+    .station-tick {
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      width: 9px;
+      height: 1px;
+      background: rgba(240, 232, 216, 0.6);
+      transition: width 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .station:hover .station-tick,
+    .station:focus-visible .station-tick {
+      transform: none;
+      width: 13px;
+    }
+    .station-mark {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      fill: var(--redbed-low);
+    }
   }
 
   /* THE MOTION RESTS WHEN THE FOOTER IS OUT OF SIGHT. The script marks
@@ -2166,7 +2308,9 @@ const runPath =
     .mark-cross svg {
       transition: none;
     }
-    .col a::after {
+    .col a::after,
+    .col .station,
+    .station-tick {
       transition: none;
     }
   }
@@ -2592,6 +2736,7 @@ const runPath =
   }
 
   function initCaprock() {
+    watchHeader();
     dropMissingRock();
     fitCaprock();
     trimGrass();
@@ -2612,17 +2757,32 @@ const runPath =
       seatPivot();
     }).observe(document.documentElement);
   }
-  // The header writes the weather when its reading arrives and again
-  // every minute with the sky; either way the footer follows.
-  const horizon = document.getElementById('horizon-header');
-  if (horizon) {
-    new MutationObserver(readHeader).observe(horizon, { attributes: true, attributeFilter: ['style'] });
-  }
-  // The header writes the windmill's speed when the wind reading arrives,
-  // which is after this script first runs, so watch for it.
-  const windmill = document.getElementById('windmill');
-  if (windmill) {
-    new MutationObserver(pumpCaprock).observe(windmill, { attributes: true, attributeFilter: ['style'] });
+  /* THE FOOTER WATCHES WHICHEVER HEADER IS IN THE PAGE (fixed 2026-12-21).
+     The header writes the weather when its reading arrives and again every
+     minute with the sky, and the windmill's speed when the wind arrives;
+     the footer follows both by watching those two elements. They used to
+     be found once, when this script first ran. But the header is not
+     always the same element: coming back from the light table (which has
+     no header) the page gets a new one, and the footer went on watching
+     the old one, so after one visit there it stopped following the sky
+     and the wind until a full reload. They are found afresh on every page
+     now, and the old watchers let go. */
+  let horizonWatch: MutationObserver | null = null;
+  let millWatch: MutationObserver | null = null;
+  function watchHeader() {
+    horizonWatch?.disconnect();
+    millWatch?.disconnect();
+    horizonWatch = millWatch = null;
+    const horizon = document.getElementById('horizon-header');
+    if (horizon) {
+      horizonWatch = new MutationObserver(readHeader);
+      horizonWatch.observe(horizon, { attributes: true, attributeFilter: ['style'] });
+    }
+    const windmill = document.getElementById('windmill');
+    if (windmill) {
+      millWatch = new MutationObserver(pumpCaprock);
+      millWatch.observe(windmill, { attributes: true, attributeFilter: ['style'] });
+    }
   }
 
   initCaprock();

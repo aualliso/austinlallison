@@ -19,7 +19,9 @@
 // old one can never be served from a stale cache. That is why every upload can
 // be marked immutable, as the tiles are. A poster picked by hand ("posterAt" in
 // reels.json) has its own name, poster-72.jpg, for the same reason; when only
-// the poster changed, only the poster is uploaded.
+// the poster changed, only the poster is uploaded. The same goes for the
+// contact sheet of preview frames (sheet.jpg): a version that has none up
+// yet gets just its sheet, and film-media.json its address and layout.
 //
 // PRIVATE REELS. Public by default. Put "private": true on a reel in
 // reels.json and it follows the same rules as a private scan in iiif-tiles.mjs:
@@ -290,6 +292,7 @@ for (const r of chosen) {
         // Private files have no public address.
         for (const rung of Object.keys(v.files)) v.files[rung] = wantPrivate ? null : `${IIIF_BASE}/${folder}${rung}.mp4`;
         v.poster = wantPrivate ? null : `${IIIF_BASE}/${folder}${v.posterName ?? 'poster.jpg'}`;
+        if (v.sheet) v.sheet.url = wantPrivate ? null : `${IIIF_BASE}/${folder}${v.sheet.name}`;
       }
       if (wantPrivate) entry.store = 'private';
       else delete entry.store;
@@ -312,18 +315,32 @@ for (const r of chosen) {
     const have = entry.versions[v.id];
     // "s-1950-4/own-x-poster-72.jpg" -> "poster-72.jpg"
     const posterName = e.poster.split('/').pop().slice(`${v.id}-`.length);
+    // "s-1950-4/own-x-sheet.jpg" -> "sheet.jpg"; none if not made yet.
+    const sheetName = e.sheet ? e.sheet.file.split('/').pop().slice(`${v.id}-`.length) : null;
     if (have && have.hash === e.hash) {
-      if ((have.posterName ?? 'poster.jpg') === posterName) { skipped++; continue; }
-      // Same film, new poster frame: upload just the poster.
-      const file = join(ENCODED, e.poster);
-      const key = `${have.key}${posterName}`;
-      if (!existsSync(file)) { failed++; console.error(`✗ ${r.reel} · ${v.id}: missing ${file}`); continue; }
-      console.log(`${DRY ? '(dry run) ' : ''}↑ ${r.reel} (${r.slug}) · ${v.id}  new poster ${posterName}`);
+      const posterDue = (have.posterName ?? 'poster.jpg') !== posterName;
+      const sheetDue = !!sheetName && have.sheet?.name !== sheetName;
+      if (!posterDue && !sheetDue) { skipped++; continue; }
+      // Same film: upload only the poster or preview frames that are new.
+      const extras = [
+        ...(posterDue ? [[join(ENCODED, e.poster), `${have.key}${posterName}`, 'poster']] : []),
+        ...(sheetDue ? [[join(ENCODED, e.sheet.file), `${have.key}${sheetName}`, 'sheet']] : []),
+      ];
+      const gone = extras.find(([f]) => !existsSync(f));
+      if (gone) { failed++; console.error(`✗ ${r.reel} · ${v.id}: missing ${gone[0]}`); continue; }
+      console.log(`${DRY ? '(dry run) ' : ''}↑ ${r.reel} (${r.slug}) · ${v.id}  ${extras.map(([, , what]) => (what === 'poster' ? `new poster ${posterName}` : 'preview frames')).join(', ')}`);
       if (DRY) continue;
       try {
-        bytes += await uploadFile(file, key, bucket);
-        have.poster = wantPrivate ? null : `${IIIF_BASE}/${key}`;
-        have.posterName = posterName;
+        for (const [file, key, what] of extras) {
+          bytes += await uploadFile(file, key, bucket);
+          if (what === 'poster') {
+            have.poster = wantPrivate ? null : `${IIIF_BASE}/${key}`;
+            have.posterName = posterName;
+          } else {
+            const { interval, cols, count, w, h } = e.sheet;
+            have.sheet = { url: wantPrivate ? null : `${IIIF_BASE}/${key}`, name: sheetName, interval, cols, count, w, h };
+          }
+        }
         saveManifest(manifest);
         uploaded++;
       } catch (err) {
@@ -337,6 +354,7 @@ for (const r of chosen) {
     const files = [
       ...Object.entries(e.files).map(([rung, f]) => [join(ENCODED, f), `${folder}${rung}.mp4`, rung]),
       [join(ENCODED, e.poster), `${folder}${posterName}`, 'poster'],
+      ...(sheetName ? [[join(ENCODED, e.sheet.file), `${folder}${sheetName}`, 'sheet']] : []),
     ];
     const missing = files.find(([f]) => !existsSync(f));
     if (missing) { failed++; console.error(`✗ ${r.reel} · ${v.id}: missing ${missing[0]}`); continue; }
@@ -352,9 +370,12 @@ for (const r of chosen) {
       const next = {
         kind: e.kind, source: e.source, note: e.note ?? null, hash: e.hash,
         width: e.width, height: e.height, fps: e.fps, duration: e.duration, bytes: size,
-        files: Object.fromEntries(files.filter(([, , rung]) => rung !== 'poster').map(([, key, rung]) => [rung, url(key)])),
+        files: Object.fromEntries(files.filter(([, , rung]) => rung !== 'poster' && rung !== 'sheet').map(([, key, rung]) => [rung, url(key)])),
         poster: url(`${folder}${posterName}`),
         posterName,
+        sheet: sheetName
+          ? { url: url(`${folder}${sheetName}`), name: sheetName, interval: e.sheet.interval, cols: e.sheet.cols, count: e.sheet.count, w: e.sheet.w, h: e.sheet.h }
+          : null,
         key: folder,
       };
       // A re-encode of a version already up: the old files stay where they

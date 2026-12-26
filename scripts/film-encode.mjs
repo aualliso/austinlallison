@@ -29,6 +29,12 @@
 // or change posterAt and run again: only the poster is remade, never the
 // film. A hand-picked poster gets its own file name (poster-72.jpg), so it
 // gets a new address on the site and no cache can keep showing the old one.
+//
+// PREVIEW FRAMES. Each version also gets a contact sheet: one small frame
+// every few seconds (at most 120 of them), 160 px wide, in rows of ten on
+// one JPEG. The player shows the right one above the scrubber as the pointer
+// moves along it. Versions encoded before this existed get theirs on the
+// next run without being re-encoded; that pass only reads the 480 file.
 
 import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -133,6 +139,29 @@ function grabPoster(video, at, duration, out) {
   return fs.existsSync(out);
 }
 
+// The contact sheet. SHEET_W and SHEET_COLS are read by the player from
+// film-media.json, so they can change here alone; if they do, change
+// SHEET_NAME too, so the new sheets get new addresses past the caches.
+const SHEET_W = 160, SHEET_COLS = 10, SHEET_MAX = 120, SHEET_NAME = 'sheet';
+function makeSheet(video, duration, out) {
+  const interval = Math.max(2, Math.ceil(duration / SHEET_MAX));
+  // ffmpeg takes one frame from the middle of each interval-long stretch:
+  // frame k shows about k * interval + interval / 2, and covers the time
+  // from k * interval to (k + 1) * interval. A last stretch shorter than
+  // the interval gets no frame of its own.
+  const count = Math.max(1, Math.floor(duration / interval));
+  const rows = Math.ceil(count / SHEET_COLS);
+  fs.rmSync(out, { force: true });
+  spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', video,
+    '-vf', `fps=1/${interval},scale=${SHEET_W}:-2,tile=${SHEET_COLS}x${rows}`,
+    '-frames:v', '1', '-q:v', '6', out]);
+  if (!fs.existsSync(out)) return null;
+  const r = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=height', '-of', 'csv=p=0', out], { encoding: 'utf8' });
+  const h = Math.round(parseInt(r.stdout, 10) / rows);
+  if (!h) return null;
+  return { file: path.relative(outRoot, out).replace(/\\/g, '/'), interval, cols: SHEET_COLS, count, w: SHEET_W, h };
+}
+
 const x264 = (crf, gop) => ['-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-tune', 'film',
   '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', String(gop), '-keyint_min', String(gop),
   '-sc_threshold', '0', '-movflags', '+faststart', '-an'];
@@ -179,7 +208,7 @@ function run(args, total, label) {
 }
 
 // ---- main ------------------------------------------------------------------
-let encoded = 0, skipped = 0, failed = 0, postered = 0;
+let encoded = 0, skipped = 0, failed = 0, postered = 0, sheeted = 0;
 const started = Date.now();
 for (const reel of chosen) {
   for (const v of reel.versions) {
@@ -196,17 +225,32 @@ for (const reel of chosen) {
     const poster = path.join(dir, `${v.id}-poster${posterTag(at)}.jpg`);
     const posterRel = path.relative(outRoot, poster).replace(/\\/g, '/');
     const hash = crypto.createHash('sha1').update(JSON.stringify([p.chain, p.rungs, preset, v.source])).digest('hex').slice(0, 12);
+    const sheet = path.join(dir, `${v.id}-${SHEET_NAME}.jpg`);
     const prev = index[key];
     if (prev && prev.hash === hash && Object.values(files).every((f) => fs.existsSync(f))) {
-      if (prev.poster === posterRel && fs.existsSync(poster)) { skipped++; continue; }
-      // The film is unchanged; only the poster frame was set or moved.
-      console.log(`${reel.reel} (${reel.slug}) · ${v.id}: new poster at ${at == null ? '35%' : v.posterAt}`);
-      if (dryRun) continue;
-      if (!grabPoster(files[p.rungs[0]], at, prev.duration, poster)) { failed++; console.log('  FAILED: ffmpeg made no poster'); continue; }
-      prev.poster = posterRel;
-      prev.posterAt = at == null ? null : String(v.posterAt);
-      saveIndex();
-      postered++;
+      const posterOk = prev.poster === posterRel && fs.existsSync(poster);
+      const sheetOk = prev.sheet && prev.sheet.file === path.relative(outRoot, sheet).replace(/\\/g, '/') && fs.existsSync(sheet);
+      if (posterOk && sheetOk) { skipped++; continue; }
+      // The film is unchanged; only its poster or its preview frames are due.
+      if (!posterOk) {
+        console.log(`${reel.reel} (${reel.slug}) · ${v.id}: new poster at ${at == null ? '35%' : v.posterAt}`);
+        if (!dryRun) {
+          if (grabPoster(files[p.rungs[0]], at, prev.duration, poster)) {
+            prev.poster = posterRel;
+            prev.posterAt = at == null ? null : String(v.posterAt);
+            saveIndex();
+            postered++;
+          } else { failed++; console.log('  FAILED: ffmpeg made no poster'); }
+        }
+      }
+      if (!sheetOk) {
+        console.log(`${reel.reel} (${reel.slug}) · ${v.id}: preview frames`);
+        if (!dryRun) {
+          // The smallest file: the frames are 160 px wide, and it reads fastest.
+          const s = makeSheet(files[p.rungs[p.rungs.length - 1]], prev.duration, sheet);
+          if (s) { prev.sheet = s; saveIndex(); sheeted++; } else { failed++; console.log('  FAILED: ffmpeg made no preview frames'); }
+        }
+      }
       continue;
     }
 
@@ -220,11 +264,13 @@ for (const reel of chosen) {
       const info = Object.fromEntries(p.rungs.map((r) => [r, probe(files[r])]));
       const main = info['960'] || info['480'];
       grabPoster(files[p.rungs[0]], at, main.duration, poster);
+      const sheetInfo = makeSheet(files[p.rungs[p.rungs.length - 1]], main.duration, sheet);
       index[key] = {
         reel: reel.reel, slug: reel.slug, version: v.id, kind: v.kind, source: v.source,
         default: v.id === reel.default, note: v.note || null, hash,
         files: Object.fromEntries(p.rungs.map((r) => [r, path.relative(outRoot, files[r]).replace(/\\/g, '/')])),
         poster: posterRel, posterAt: at == null ? null : String(v.posterAt),
+        sheet: sheetInfo,
         width: main.width, height: main.height, fps: main.fps, duration: main.duration,
         bytes: Object.values(info).reduce((s, i) => s + (i?.bytes || 0), 0),
         encodedAt: new Date().toISOString(),
@@ -258,5 +304,5 @@ figure{margin:0;width:480px}video{width:100%;background:#000;display:block}figca
 <h1>${Object.keys(index).length} versions encoded · ${(totalMB / 1000).toFixed(2)} GB</h1>${cards}`);
 
 const mins = ((Date.now() - started) / 60000).toFixed(0);
-console.log(`\n${encoded} encoded, ${postered} new posters, ${skipped} already up to date, ${failed} problems · ${mins} min`);
+console.log(`\n${encoded} encoded, ${postered} new posters, ${sheeted} new preview sheets, ${skipped} already up to date, ${failed} problems · ${mins} min`);
 console.log(`Review: ${path.join(outRoot, 'review.html')}`);

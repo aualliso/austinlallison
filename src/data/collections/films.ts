@@ -30,6 +30,8 @@ type Version = {
   /** URL per rung; null while the reel is private. */
   files: Partial<Record<'960' | '480', string | null>>;
   poster: string | null;
+  /** The contact sheet of preview frames; absent before they were made. */
+  sheet?: Sheet | null;
   key: string;
 };
 
@@ -42,6 +44,17 @@ type Entry = {
 
 const ENTRIES = media as unknown as Record<string, Entry>;
 const BY_REEL = new Map(Object.values(ENTRIES).map((e) => [e.reel, e]));
+
+/** A contact sheet of preview frames: one frame every `interval` seconds,
+ *  `cols` to a row, each `w` x `h` pixels, `count` in all. */
+export type Sheet = {
+  url: string | null;
+  interval: number;
+  cols: number;
+  count: number;
+  w: number;
+  h: number;
+};
 
 export type Transfer = {
   id: string;
@@ -60,6 +73,8 @@ export type Transfer = {
   src960: string | null;
   src480: string | null;
   poster: string | null;
+  /** Preview frames for the scrubber; null where none are up (or private). */
+  sheet: (Sheet & { url: string }) | null;
   isDefault: boolean;
 };
 
@@ -125,6 +140,7 @@ function build(entry: Entry): Film {
       src960: v.files['960'] ?? null,
       src480: v.files['480'] ?? null,
       poster: v.poster,
+      sheet: v.sheet?.url ? { ...v.sheet, url: v.sheet.url } : null,
       isDefault: id === entry.default,
     };
   });

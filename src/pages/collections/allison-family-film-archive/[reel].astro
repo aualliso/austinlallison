@@ -131,6 +131,9 @@ const transferData = (t: (typeof film.transfers)[number]) => ({
   'data-w': t.width,
   'data-h': t.height,
   'data-summary': summary(t),
+  // The preview frames: a contact sheet, and how to find a moment on it.
+  'data-sheet': t.sheet?.url ?? '',
+  'data-sheet-layout': t.sheet ? `${t.sheet.interval} ${t.sheet.cols} ${t.sheet.count} ${t.sheet.w} ${t.sheet.h}` : '',
 });
 /* THE GILT SEAL (2026-12, "A. Engine-turned" from the mockups). The large
    play button is a disc in the ledger cover's dusty gilt - the same four-stop
@@ -248,7 +251,7 @@ const LINK = 'text-caprock hover:underline';
             <p>This reel is private, and private films cannot be played on the site yet.</p>
           </div>
         ) : (
-          <div class="player" style={`--ar:${(first.width / first.height).toFixed(4)}`} data-player data-kind={first.kind} data-fps={first.fps} data-duration={first.duration}>
+          <div class="player" style={`--ar:${(first.width / first.height).toFixed(4)}`} data-player data-kind={first.kind} data-fps={first.fps} data-duration={first.duration} data-sheet={transferData(first)['data-sheet']} data-sheet-layout={transferData(first)['data-sheet-layout']}>
             {/* The film's light on the desk round the screen, behind the player. */}
             <div class="glow" aria-hidden="true" data-glow></div>
             {/* transition:name: arriving from the inventory, the clicked reel's
@@ -372,6 +375,16 @@ const LINK = 'text-caprock hover:underline';
             </div>
 
             <div class="bar" hidden data-bar>
+              {/* THE PREVIEW: a frame of the film over the scrubber, at the
+                  moment under the pointer (or under the thumb, dragging on a
+                  phone), with its time. It is a looking-aid only, so it is
+                  hidden from screen readers: the slider already says where
+                  it is. */}
+              <div class="seek-wrap">
+              <div class="peek" hidden aria-hidden="true" data-peek>
+                <span class="peek-img" data-peek-img></span>
+                <span class="peek-t" data-peek-t></span>
+              </div>
               <input
                 type="range"
                 class="seek"
@@ -382,6 +395,7 @@ const LINK = 'text-caprock hover:underline';
                 aria-label="Position in the film"
                 data-seek
               />
+              </div>
               <div class="ctl-row">
                 {/* The seal again, small: at 42 pixels the engraving and beads
                     would be mush, so only the gilt, its keyline and the
@@ -742,6 +756,10 @@ const LINK = 'text-caprock hover:underline';
     display: flex;
     justify-content: center;
     margin-top: clamp(1.25rem, 3vw, 1.9rem);
+    /* The glow behind the player reaches past its sides; on a phone, where
+       the player is the screen's full width, that would widen the page.
+       Clip it at the sides only, so it still spills above and below. */
+    overflow-x: clip;
   }
   /* THE PICTURE'S SIZE. Up to 56rem across, whatever the file's own pixel
      width, so a 640-wide Legacybox scan and a 1280-wide transfer show at
@@ -757,7 +775,15 @@ const LINK = 'text-caprock hover:underline';
      320 px so it is sharp on a 2x screen (scripts/grain-tile.py makes it,
      baked over #34231a); and the flat brown, should the tile not load. A
      plain picture, so no live filters or blending. */
+  /* THE PLAYER IS ITS OWN MEASURE (container queries). Its controls,
+     end card and preview lay themselves out by the player's width, not the
+     window's: a short window makes a narrow player, and a narrow player
+     gets the narrow layout even on a wide screen. So does a player put
+     anywhere else later - a preview, two side by side, an embed. The title
+     card and heading are the page's, not the player's, and stay on the
+     window's width (@media) so the two always agree. */
   .player {
+    container: player / inline-size;
     --leather:
       linear-gradient(rgb(196 160 120 / 0.07), rgb(196 160 120 / 0) 22%, rgb(196 160 120 / 0) 78%, rgb(196 160 120 / 0.05)),
       linear-gradient(rgb(16 9 5 / 0), rgb(16 9 5 / 0.4)),
@@ -927,7 +953,7 @@ const LINK = 'text-caprock hover:underline';
     outline: 2px solid rgb(214 198 155 / 0.7);
     outline-offset: 3px;
   }
-  @media (max-width: 40rem) {
+  @container player (max-width: 40rem) {
     .endcard-in {
       padding: 1rem 1.1rem;
     }
@@ -1122,7 +1148,7 @@ const LINK = 'text-caprock hover:underline';
     display: inline;
   }
   .clock {
-    font: 0.75rem/1.2 var(--mono);
+    font: 0.8125rem/1.2 var(--mono);
     letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -1141,7 +1167,7 @@ const LINK = 'text-caprock hover:underline';
     border: 0;
     background: transparent;
     color: #e2dac9;
-    font: 500 0.75rem/1 var(--mono);
+    font: 500 0.8125rem/1 var(--mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -1167,44 +1193,118 @@ const LINK = 'text-caprock hover:underline';
     display: block;
   }
 
-  /* THE SCRUBBER. One range input, so it is a slider to a keyboard and a
-     screen reader with no extra work. Played and buffered are painted on
-     its track from two custom properties the script sets. */
+  /* THE PREVIEW over the scrubber: a small frame in a gilt keyline with its
+     time on a leather tab, riding along the line with the pointer. The
+     frame is one cell of the reel's contact sheet, picked out by
+     background-position; the script sets the sheet, the cell and --x. */
+  .seek-wrap {
+    position: relative;
+  }
+  .peek {
+    position: absolute;
+    left: var(--x, 50%);
+    bottom: calc(100% + 0.35rem);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+    line-height: 0;
+  }
+  .peek-img {
+    display: block;
+    width: var(--pw, 160px);
+    height: var(--ph, 120px);
+    background-color: #120c08;
+    background-repeat: no-repeat;
+    box-shadow:
+      0 0 0 1px rgb(214 198 155 / 0.7),
+      0 0 0 4px #120c08,
+      0 14px 28px -10px rgb(0 0 0 / 0.85);
+  }
+  .peek-t {
+    margin-top: 6px;
+    padding: 0.3rem 0.55rem 0.25rem;
+    background: var(--leather, #2b1d15);
+    box-shadow: inset 0 0 0 1px rgb(214 198 155 / 0.45);
+    color: var(--m-ink, #efe8da);
+    font: 0.7rem/1 var(--mono);
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  @container player (max-width: 40rem) {
+    .peek-img {
+      width: calc(var(--pw, 160px) * 0.75);
+      height: calc(var(--ph, 120px) * 0.75);
+    }
+  }
+
+  /* THE SCRUBBER (2026-12, made easier to see). One range input, so it is a
+     slider to a keyboard and a screen reader with no extra work. Played and
+     buffered are painted on its track from two custom properties the script
+     sets.
+
+     Seen: the unplayed track is cream at 40% - about 3:1 against the
+     leather, the least WCAG asks of a control's parts - and what has loaded
+     ahead at 60%; the played part is the gilt, about 8:1. A thin dark line
+     under the track seats it on the grain. The line is 4px at rest and
+     grows to 6px while the pointer is over it, it is being dragged or it
+     has the keyboard's focus (--th, eased: registered below so it can be).
+     The input itself is 28px tall, over WCAG's 24px target, though the line
+     drawn in it stays thin. To go back: --th 2px, the 0.12 / 0.26 alphas,
+     height 1.25rem and a 0.75rem bead. */
+  @property --th {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 4px;
+  }
   .seek {
     --p: 0%;
     --b: 0%;
+    --th: 4px;
     display: block;
     width: 100%;
-    height: 1.25rem;
+    height: 1.75rem;
     margin: 0;
     background: transparent;
     cursor: pointer;
+    transition: --th 0.15s ease;
     -webkit-appearance: none;
     appearance: none;
   }
+  .seek:hover,
+  .seek:focus-visible,
+  .seek.is-dragging {
+    --th: 6px;
+  }
   .seek::-webkit-slider-runnable-track {
-    height: 2px;
+    height: var(--th);
+    border-radius: 3px;
     background: linear-gradient(
       to right,
       #cfbf92 var(--p),
-      rgb(239 232 218 / 0.26) var(--p) var(--b),
-      rgb(239 232 218 / 0.12) var(--b)
+      rgb(239 232 218 / 0.6) var(--p) var(--b),
+      rgb(239 232 218 / 0.4) var(--b)
     );
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.45);
   }
   .seek::-moz-range-track {
-    height: 2px;
+    height: var(--th);
+    border-radius: 3px;
     background: linear-gradient(
       to right,
       #cfbf92 var(--p),
-      rgb(239 232 218 / 0.26) var(--p) var(--b),
-      rgb(239 232 218 / 0.12) var(--b)
+      rgb(239 232 218 / 0.6) var(--p) var(--b),
+      rgb(239 232 218 / 0.4) var(--b)
     );
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.45);
   }
   /* The handle is a gilt bead, like the beads round the seal's rim. */
   .seek::-webkit-slider-thumb {
-    width: 0.75rem;
-    height: 0.75rem;
-    margin-top: calc(1px - 0.375rem);
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: calc(var(--th) / 2 - 0.4375rem);
     border: 0;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #fbf5e6, #d6c69b 45%, #8d7f59);
@@ -1215,8 +1315,8 @@ const LINK = 'text-caprock hover:underline';
     appearance: none;
   }
   .seek::-moz-range-thumb {
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 0.875rem;
+    height: 0.875rem;
     border: 0;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #fbf5e6, #d6c69b 45%, #8d7f59);
@@ -1250,7 +1350,7 @@ const LINK = 'text-caprock hover:underline';
     border-bottom: 1px solid transparent;
     background: transparent;
     color: #b3ab9c;
-    font: 500 0.7rem/1.2 var(--mono);
+    font: 500 0.78rem/1.2 var(--mono);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
@@ -1273,10 +1373,11 @@ const LINK = 'text-caprock hover:underline';
     outline: 2px solid rgb(214 198 155 / 0.7);
     outline-offset: 2px;
   }
-  /* A PHONE: the transfer choice takes a line of its own, centred under the
-     rest, so the row never wraps into an unpredictable jumble. (order moves
-     it after the speed and full-screen buttons; the hairline goes.) */
-  @media (max-width: 40rem) {
+  /* A NARROW PLAYER (a phone, or a short window): the transfer choice takes
+     a line of its own, centred under the rest, so the row never wraps into
+     an unpredictable jumble. (order moves it after the speed and full-screen
+     buttons; the hairline goes.) */
+  @container player (max-width: 40rem) {
     .seg,
     .pick {
       order: 10;
@@ -1316,7 +1417,7 @@ const LINK = 'text-caprock hover:underline';
     background: linear-gradient(#d6c69b, #d6c69b) left bottom / calc(100% - 1.5rem) 1px no-repeat;
     field-sizing: content;
     color: #d6c69b;
-    font: 500 0.7rem/1.2 var(--mono);
+    font: 500 0.78rem/1.2 var(--mono);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     cursor: pointer;
@@ -1677,7 +1778,8 @@ const LINK = 'text-caprock hover:underline';
       transition: none;
     }
     .big,
-    .pp {
+    .pp,
+    .seek {
       transition: none;
     }
     .big:hover,
@@ -1896,7 +1998,9 @@ const LINK = 'text-caprock hover:underline';
 
     /* ---- Which file --------------------------------------------- */
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const small = () => window.matchMedia('(max-width: 40rem)').matches || conn?.saveData === true;
+    // Small means the PLAYER is narrow, not the window: a short window makes
+    // a narrow player too, and a 640-wide file fills it.
+    const small = () => player.getBoundingClientRect().width <= 640 || conn?.saveData === true;
     const pick = (b: HTMLElement) =>
       (small() && b.dataset.src480) || b.dataset.src960 || b.dataset.src480 || '';
 
@@ -1964,7 +2068,14 @@ const LINK = 'text-caprock hover:underline';
     };
     signal.addEventListener('abort', () => raf && cancelAnimationFrame(raf));
     if (seek) {
-      seek.addEventListener('pointerdown', () => (dragging = true), { signal });
+      seek.addEventListener(
+        'pointerdown',
+        () => {
+          dragging = true;
+          seek.classList.add('is-dragging'); // the line grows while held
+        },
+        { signal }
+      );
       seek.addEventListener(
         'input',
         () => {
@@ -1975,11 +2086,93 @@ const LINK = 'text-caprock hover:underline';
       );
       const done = () => {
         dragging = false;
+        seek.classList.remove('is-dragging');
         paint();
       };
       seek.addEventListener('change', done, { signal });
       seek.addEventListener('pointerup', done, { signal });
       seek.addEventListener('pointercancel', done, { signal });
+    }
+
+    /* ---- The preview over the scrubber ---------------------------- */
+    // The transfer showing has a contact sheet: one frame every `interval`
+    // seconds, `cols` to a row, each w x h. Frame k covers k*interval up to
+    // (k+1)*interval. The sheet itself is fetched the first time anyone
+    // points at the scrubber, not before, so watching costs nothing extra.
+    const peek = $<HTMLElement>('[data-peek]');
+    const peekImg = $<HTMLElement>('[data-peek-img]');
+    const peekT = $<HTMLElement>('[data-peek-t]');
+    type Sheet = { url: string; interval: number; cols: number; count: number; w: number; h: number };
+    let sheet: Sheet | null = null;
+    const sheetLoaded = new Set<string>();
+    const readSheet = (el: HTMLElement): Sheet | null => {
+      const url = el.dataset.sheet;
+      const n = (el.dataset.sheetLayout ?? '').split(' ').map(Number);
+      if (!url || n.length !== 5 || n.some((x) => !(x > 0))) return null;
+      return { url, interval: n[0], cols: n[1], count: n[2], w: n[3], h: n[4] };
+    };
+    sheet = readSheet(player);
+    const showPeek = (t: number, frac: number) => {
+      if (!peek || !peekImg || !peekT || !seek) return;
+      if (!total()) return;
+      peekT.textContent = clock(t);
+      // Shown first, so its size can be measured below.
+      peek.hidden = false;
+      peekImg.hidden = !sheet;
+      if (sheet) {
+        const s = sheet;
+        if (!sheetLoaded.has(s.url)) {
+          // Fetch it once; until it arrives the frame shows the dark mat.
+          sheetLoaded.add(s.url);
+          new Image().src = s.url;
+        }
+        peekImg.style.setProperty('--pw', `${s.w}px`);
+        peekImg.style.setProperty('--ph', `${s.h}px`);
+        const k = Math.min(s.count - 1, Math.max(0, Math.floor(t / s.interval)));
+        const rows = Math.ceil(s.count / s.cols);
+        // Drawn at the size the CSS gives the frame (smaller in a narrow player).
+        const scale = (peekImg.offsetWidth || s.w) / s.w;
+        peekImg.style.backgroundImage = `url("${s.url}")`;
+        peekImg.style.backgroundSize = `${s.cols * s.w * scale}px ${rows * s.h * scale}px`;
+        peekImg.style.backgroundPosition = `${-(k % s.cols) * s.w * scale}px ${-Math.floor(k / s.cols) * s.h * scale}px`;
+      }
+      // Keep the whole preview inside the player's width.
+      const track = seek.getBoundingClientRect();
+      const half = Math.max(peekImg.hidden ? 0 : peekImg.offsetWidth, peekT.offsetWidth) / 2 + 4;
+      const x = Math.min(track.width - half, Math.max(half, frac * track.width));
+      peek.style.setProperty('--x', `${x}px`);
+    };
+    const hidePeek = () => {
+      if (peek) peek.hidden = true;
+    };
+    if (seek && peek) {
+      // A mouse or pen: the moment under the pointer, before any click.
+      seek.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType === 'touch' && !dragging) return;
+          const r = seek.getBoundingClientRect();
+          const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+          showPeek(dragging ? Number(seek.value) : frac * total(), dragging ? Number(seek.value) / (total() || 1) : frac);
+        },
+        { signal }
+      );
+      // A finger: the moment under the thumb while it drags.
+      seek.addEventListener(
+        'input',
+        () => {
+          if (dragging) showPeek(Number(seek.value), Number(seek.value) / (total() || 1));
+        },
+        { signal }
+      );
+      for (const ev of ['pointerleave', 'pointercancel', 'change', 'blur']) seek.addEventListener(ev, hidePeek, { signal });
+      seek.addEventListener(
+        'pointerup',
+        (e) => {
+          if (e.pointerType !== 'mouse') hidePeek();
+        },
+        { signal }
+      );
     }
 
     /* ---- Play and pause ------------------------------------------ */
@@ -2119,6 +2312,7 @@ const LINK = 'text-caprock hover:underline';
         player.style.setProperty('--ar', (video.width / video.height).toFixed(4));
       }
       video.poster = b.dataset.poster ?? '';
+      sheet = readSheet(b);
       if (video.getAttribute('src') !== src) {
         video.src = src;
         if (keepPlace && t > 0) {

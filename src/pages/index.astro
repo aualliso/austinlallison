@@ -439,7 +439,7 @@ const foxingBack = FOXING_SEEDS.map((seed) =>
             <div class="leaf-inner leaf-inner--split leaf-inner--plate">
               <div class="leaf-text">
                 <h2 class="title title--sm ruled">
-                  Series I - IV
+                  Series I&ndash;IV
                 </h2>
                 <h3 class="heading heading--sm ruled">Visual Monographs of the American West</h3>
                 <p class="body ruled">
@@ -945,7 +945,7 @@ const foxingBack = FOXING_SEEDS.map((seed) =>
     box-shadow: 0 1px 2px rgba(30, 18, 6, 0.4), 0 6px 10px -6px rgba(30, 18, 6, 0.45);
   }
   .reg-tab {
-    font-family: theme('fontFamily.mono', ui-monospace, Menlo, monospace);
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -2712,7 +2712,7 @@ const foxingBack = FOXING_SEEDS.map((seed) =>
     .exlibris-mark { --mark-rows: 4; }
   }
   .exlibris-label {
-    font-family: theme('fontFamily.mono', ui-monospace, Menlo, monospace);
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
     font-size: 0.75rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -3227,7 +3227,7 @@ const foxingBack = FOXING_SEEDS.map((seed) =>
     margin: 0;
     padding: 1.6rem 0.95rem 0.8rem;
     background: linear-gradient(to top, rgba(20, 14, 8, 0.65), transparent);
-    font-family: theme('fontFamily.mono', ui-monospace, Menlo, monospace);
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -3645,10 +3645,17 @@ const foxingBack = FOXING_SEEDS.map((seed) =>
     // strip the turn uncovers — no fade needed, no flash, and no
     // self-updating region that would need a pause control.
     //
-    // Variant 0 of each list is what the server rendered. A random
-    // start offset per visit means the book opens on a different
-    // plate each time; from there each return to the leaf steps
-    // forward, so nothing repeats until the list has been through.
+    // Variant 0 of each list is what the server rendered.
+    //
+    // PHOTOGRAPHY is dealt from a shuffled deck of every plate: each
+    // return to the leaf draws one at random, none comes round twice
+    // until the whole deck has been shown, and a fresh shuffle never
+    // opens with the plate that is on the page. (Stepping through the
+    // list in order, as this used to, showed one album at a time,
+    // because the list runs album by album.)
+    //
+    // PUBLICATIONS start at a random row per visit and step forward:
+    // there are only a handful, so order there reads as a list.
     interface PhotoVariant {
       src: string; srcset?: string; width: number; height: number;
       alt: string; caption: string;
@@ -3671,9 +3678,26 @@ const foxingBack = FOXING_SEEDS.map((seed) =>
     const pubImg = document.getElementById('feature-pub-image') as HTMLImageElement | null;
 
     const startAt = (n: number) => (n > 1 ? Math.floor(Math.random() * n) : 0);
-    let photoNext = startAt(featurePhotos.length);
-    let pubNext = startAt(featurePubs.length);
+    let photoDeck: number[] = [];
     let photoShown = 0;
+    function drawPhoto(): number {
+      if (!photoDeck.length) {
+        photoDeck = featurePhotos.map((_, i) => i);
+        for (let i = photoDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [photoDeck[i], photoDeck[j]] = [photoDeck[j], photoDeck[i]];
+        }
+      }
+      const n = photoDeck.pop()!;
+      // never the plate already on the page: put it back at the bottom
+      if (n === photoShown && photoDeck.length) {
+        photoDeck.unshift(n);
+        return photoDeck.pop()!;
+      }
+      return n;
+    }
+    let photoNext = featurePhotos.length > 1 ? drawPhoto() : 0;
+    let pubNext = startAt(featurePubs.length);
     let pubShown = 0;
 
     // The swap is instant and hidden, which only works if the bytes
@@ -3726,7 +3750,7 @@ const foxingBack = FOXING_SEEDS.map((seed) =>
     function rotateFeature(index: number) {
       if (index === 2 && featurePhotos.length > 1) {
         showPhoto(photoNext);
-        photoNext = (photoNext + 1) % featurePhotos.length;
+        photoNext = drawPhoto();
         preloadPhoto(photoNext);
       } else if (index === 4 && featurePubs.length > 1) {
         showPublication(pubNext);
